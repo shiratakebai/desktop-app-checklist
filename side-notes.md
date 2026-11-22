@@ -116,6 +116,8 @@ The following product behaviors correspond to checklist items and can help expla
 - **1Password**: a diagnostic report can still be created when the app cannot be unlocked, and it notes which parts are missing. See HELP-05 Diagnostic logs and bundles.
 - **IrfanView**: when a file's extension does not match its content, the file is identified by its content, and the program offers to correct the extension. See FILE-07 Encoding and format detection.
 - **Dropbox, OneDrive**: staying over the storage quota leads to the remote copy becoming read-only, frozen, or deleted, and the interface states the deadlines. See NETWORK-04 Visible sync queue and NETWORK-10 Sync state follows confirmed versions.
+- **Discord**: in an experiment with the Windows app in December 2025, the app restarted automatically when its memory use exceeded 4 GB, only while the user was away and not in a call, after running for at least an hour, and at most once a day, keeping message drafts and open channels across the restart. See TASK-14 Keeping work through subsystem failures and resource exhaustion.
+- **Firefox**: on Windows, when system memory runs low, tabs are unloaded in least-recently-used order. The foreground tab is never unloaded, and tabs playing media, in picture-in-picture, in a call, or pinned are less likely to be unloaded. Reselecting an unloaded tab restores its scroll position and form data, and `about:processes` lists usage by process. See TASK-19 Adapting resource use to power, thermal, and memory conditions, TASK-14 Keeping work through subsystem failures and resource exhaustion, and TASK-13 Resource control during work.
 
 ## Similar checklists
 
