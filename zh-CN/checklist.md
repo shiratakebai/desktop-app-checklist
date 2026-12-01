@@ -8,7 +8,7 @@
 
 ## 目录
 
-26 个领域，258 个条目，其中基线 161 条、QoL 97 条。前 16 个是核心领域；后 10 个是条件领域，不符合适用条件的产品整节跳过。
+26 个领域，259 个条目，其中基线 162 条、QoL 97 条。前 16 个是核心领域；后 10 个是条件领域，不符合适用条件的产品整节跳过。
 
 | 领域 | 条目 | 基线 | 适用 |
 | --- | ---: | ---: | --- |
@@ -25,7 +25,7 @@
 | [TASK · 任务、响应与资源](#task--任务响应与资源) | 19 | 9 | 所有 |
 | [NETWORK · 网络、离线与同步](#network--网络离线与同步-联网) | 11 | 8 | `联网` |
 | [SYSTEM · 系统集成](#system--系统集成) | 21 | 14 | 所有；部分条目 `后台` `浮窗` |
-| [INSTALL · 安装、更新与卸载](#install--安装更新与卸载-分发) | 13 | 13 | `分发` |
+| [INSTALL · 安装、更新与卸载](#install--安装更新与卸载-分发) | 14 | 14 | `分发`；部分条目 `联网` |
 | [PRIVACY · 权限、账号与隐私](#privacy--权限账号与隐私) | 15 | 13 | 所有；部分条目 `联网` |
 | [HELP · 帮助、反馈与诊断](#help--帮助反馈与诊断) | 10 | 2 | 所有 |
 | [FIND · 搜索与筛选](#find--搜索与筛选) | 5 | 1 | 内容、对象、命令或记录较多的产品 |
@@ -41,7 +41,7 @@
 
 ## 阅读路径
 
-全文 258 条不需要一次读完。按下面的顺序，每一遍只看与产品相关的部分：
+全文 259 条不需要一次读完。按下面的顺序，每一遍只看与产品相关的部分：
 
 1. **核心领域中无标签的基线条目**，约 110 条。这是几乎所有桌面应用都该做到的部分。DATA、NETWORK、INSTALL 三个领域整节带标签，不持有用户数据、不联网、不关心分发方式的产品可以跳过，第一遍降到约 80 条。
 2. **与产品特征标签对应的条目**，约 30 条中与产品相关的部分。先在 [README.md](README.md) 的产品类型表里确定标签。
@@ -276,7 +276,7 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
 - [ ] **FILE-04 移动、重命名、删除与覆盖** · 基线 — 操作后界面与实际状态一致；删除时优先移入回收站，永久删除或回收站不可用时明确说明；失败时说明原因。应用内撤销与系统回收站是两种独立的恢复途径，分别提供。就地重命名文件时，默认只选中扩展名之前的部分。复制、移动或解压遇到同名文件时，并列显示两份文件的大小和修改时间，提供替换、跳过和保留两者。冲突有多项时，可对其余冲突套用同一选择。因同名冲突被替换的文件进入回收站或可通过撤销取回，无法做到时在选择替换处说明。撤销这类操作需要确认时，确认框写明撤销的是哪一步。会自动清空的应用内回收站，显示每项的删除时间和预计清除时间。
 - [ ] **FILE-05 网络驱动器、可移动介质与云盘占位文件** · 基线 — 存储断开时应用整体不失去响应，保留用户的工作，并提供重新连接或另存为。云盘中的仅联机文件路径存在但内容需要下载；打开、索引或批量处理这类文件时，不误报文件损坏，不在无反馈的情况下阻塞，不意外触发大量下载。库目录、同步目录或下载目录因外置盘拔出、盘符变化或网络盘未连接而不可达时，区分"未找到"与"已删除"：停止相关任务并提示重新连接或重新定位，不把缺失传播为删除，不新建空库覆盖配置；更换到空的同步目标前，明确是迁移、重新下载还是清空。说明哪些目录可以放在同步盘中：正在使用的数据库放在 Dropbox 或 OneDrive 中有损坏风险。
 - [ ] **FILE-06 在系统中定位** · QoL — 对象支持"在文件管理器中显示"、复制路径和用其他程序打开。"在文件管理器中显示"遵循用户设置的默认文件管理器，或允许指定第三方文件管理器。
-- [ ] **FILE-07 编码与格式识别** `文本` · 基线 — 识别文本编码和换行符，无法确定时由用户选择；正确处理 BOM；转换有损时给出提示。新建文件使用的编码、换行符和是否带 BOM 可以设置，或固定为已说明的默认值。保存已有文件时沿用其原有的编码、换行符和 BOM，用户主动更改的除外。
+- [ ] **FILE-07 文本编码与换行符** `文本` · 基线 — 识别文本编码和换行符，无法确定时由用户选择；正确处理 BOM；转换有损时给出提示。新建文件使用的编码、换行符和是否带 BOM 可以设置，或固定为已说明的默认值。保存已有文件时沿用其原有的编码、换行符和 BOM，用户主动更改的除外。
 - [ ] **FILE-08 文件锁与残留锁文件** · 基线 — 打开的文件默认不独占锁定，其他程序仍可读取和同步；确需锁定时说明。崩溃后残留的锁文件（`.lock`、`~$` 文件）在下次启动时被识别并清理，不误判为已有实例在运行。文件被其他程序占用时，提示占用者。文件或所在目录只读时，打开后即标明只读及原因；尝试编辑时提供解除只读或另存为的途径。\
   常见问题：崩溃后锁文件残留，应用拒绝启动，用户只能手动找到并删除锁文件。
 - [ ] **FILE-09 浏览同目录的相邻对象** · QoL — 查看器和播放器类产品打开单个文件后，可前后浏览同一目录中的同类对象，参与浏览的类型可见可调；到达首尾时停止、循环或进入下一目录由用户选择并有提示；删除或移动当前对象后定位到相邻对象。\
@@ -378,16 +378,17 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
   常见问题：只依赖 HTTPS 保护更新，被篡改的清单将用户降级到已知漏洞版本。
 - [ ] **INSTALL-08 更新的下载与安装** · 基线 — 下载前检查磁盘空间，中断后可续传，安装前校验哈希；能替换正在运行的程序文件，或在退出后、下次启动时完成替换；安装位置不可由当前用户写入时有提权或替代路径，不静默失败；通过应用商店或包管理器安装的副本是否自行更新，按渠道规则决定（见 INSTALL-02）。更新完成后清理旧版本的程序文件和下载的安装包，安装目录的占用不随更新次数增长。包管理器或后台更新替换了程序文件而应用仍在运行时，提示重新启动，在重启前不加载新版本的组件。应用本身或它依赖的、单独更新的运行时（如系统共享的网页视图运行时）已下载更新、需要重新启动才能生效时，待生效状态和重新启动以完成更新的入口在界面上持续可见。\
   常见问题：更新器试图覆盖正在运行的程序文件，报"文件被占用"后留下半套新文件。
-- [ ] **INSTALL-09 全新系统上的运行时依赖** · 基线 — 在声明支持的干净系统上，使用最终发行包安装后能完成首次核心任务；依赖的运行时（WebView2、VC++ 运行库、.NET、Java、Python、GTK）由安装程序检查并安装，或在缺失时给出名称、用途和获取路径。\
+- [ ] **INSTALL-09 全新系统上的运行时依赖** · 基线 — 在声明支持的干净系统上，使用最终发行包安装后能完成首次核心任务；依赖的运行时（WebView2、VC++ 运行库、.NET、Java、Python、GTK）由安装程序检查并安装，或在缺失时给出名称、用途和获取路径。不依赖系统已移除或已宣布移除的自带组件。缺少这类组件时，应用仍能启动，只停用依赖它的功能并说明原因。\
   常见问题：开发机装有 Python，发行包因此漏带运行时；用户双击后没有任何窗口出现。
 - [ ] **INSTALL-10 从只读或受保护位置运行** · 基线 — 从 DMG、网络共享、只读挂载或非管理员的 Program Files 启动时正常运行，运行状态写入用户可写的位置；需要移动或安装时说明原因和操作（macOS 上提示拖到 Applications）。\
   常见问题：直接从 DMG 启动，应用试图在程序旁创建数据库，首次启动永久停在加载画面。
-- [ ] **INSTALL-11 处理器架构** · 基线 — 在 Apple Silicon、Windows on ARM 和 Linux aarch64 上原生运行，或明确声明通过模拟运行；安装程序和更新器选择与系统匹配的架构；随附的辅助程序同样原生运行，或明确声明通过模拟运行。加载到系统进程中的扩展（右键菜单项、缩略图、输入法）与系统架构一致。\
+- [ ] **INSTALL-11 处理器架构** · 基线 — 在 Apple Silicon、Windows on ARM 和 Linux aarch64 上原生运行，或明确声明通过模拟运行；安装程序和更新器选择与系统匹配的架构；随附的辅助程序同样原生运行，或明确声明通过模拟运行。加载到系统进程中的扩展（右键菜单项、缩略图、输入法）与系统架构一致。平台已宣布停用某个兼容层时，主程序、辅助程序、安装脚本和装入其他程序的插件在停用前提供原生版本。插件因架构不符而未加载时，标明是哪个插件和原因。\
   常见问题：主程序是 arm64，随附的 x64 FFmpeg 在 Windows on ARM 上通过模拟运行，转码速度只有原生的几分之一。
 - [ ] **INSTALL-12 签名、来源核验与系统拦截** · 基线 — 下载来源和发布者可核验；Windows 和 macOS 上所有可执行文件（包括辅助程序、更新器和卸载器）均已签名，Linux 上软件包或软件源已签名；SmartScreen、Gatekeeper 等系统拦截有说明和正确的处理方式，已签名的新版本在积累信誉前仍可能触发 SmartScreen 警告；组件被安全软件隔离时说明受影响的组件和修复路径。\
   常见问题：主程序通过了 SmartScreen，首次调用未签名的转码辅助程序时弹出"未知发布者"警告。
-- [ ] **INSTALL-13 以普通权限运行，按需提权** · 基线 — 主程序默认以普通权限运行，只有需要管理员权限的操作才单独提权，入口上标出提权标记（Windows 为盾牌图标），操作完成后回到普通权限；需要持续系统权限的部分放在服务或辅助进程中。以管理员身份运行时提示其副作用：Windows 下从未提权的程序（如资源管理器）拖入会被阻止；以另一个管理员账户运行时，配置写入该账户的目录；标准权限下映射的网络驱动器在提权进程中不可见；从本应用启动的程序同样以管理员身份运行。\
+- [ ] **INSTALL-13 以普通权限运行，按需提权** · 基线 — 主程序默认以普通权限运行，只有需要管理员权限的操作才单独提权，入口上标出提权标记（Windows 为盾牌图标），操作完成后回到普通权限；需要持续系统权限的部分放在服务或辅助进程中。以管理员身份运行时提示其副作用：Windows 下从未提权的程序（如资源管理器）拖入会被阻止；以另一个管理员账户运行时，配置写入该账户的目录；标准权限下映射的网络驱动器在提权进程中不可见；从本应用启动的程序同样以管理员身份运行。在 Windows 管理员保护下，提权进程使用单独的用户配置，写入用户设置和按用户安装的操作以普通权限完成，结果在普通会话中生效。\
   常见问题：整个程序以管理员身份运行，用户无法把资源管理器中的文件拖进窗口。
+- [ ] **INSTALL-14 服务端停用旧版本后的更新入口** `联网` · 基线 — 服务端因客户端版本过旧而拒绝登录或连接时，应用说明所需的最低版本，并提供无需登录、符合分发渠道的更新入口，更新由管理员负责时说明联系谁。设备无法升级而服务有网页版等替代入口时，应用指出该入口。
 
 ## PRIVACY · 权限、账号与隐私
 
@@ -515,7 +516,7 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
 
 ## MANAGED · 组织部署与受管环境
 
-适用：会被公司、学校或机房批量安装、锁定配置或统一管理更新的产品。仅支持个人安装的产品可跳过本节；普通多用户计算机上的会话隔离见 WINDOW-05。代理见 NETWORK-05，企业证书见 NETWORK-08。
+适用：会被公司、学校或机房批量安装、锁定配置或统一管理更新的产品。仅支持个人安装的产品可跳过本节；普通多用户计算机上的会话隔离见 WINDOW-05。代理见 NETWORK-01、NETWORK-05，企业证书见 NETWORK-08。
 
 - [ ] **MANAGED-01 无人值守部署** `分发` · 基线 — 支持批量部署的产品，安装、升级和卸载可通过有文档的非交互方式完成；管理员可获得结果、失败原因和重启要求；无人登录的会话中不显示对话框。\
   常见问题：管理系统显示命令已执行，安装程序实际在隐藏窗口中等待点击"下一步"。
@@ -640,9 +641,9 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
 - NETWORK-11：Windows 存储感知不回收用户设为"始终保留在此设备上"的云文件。作为同步客户端时，离线保留使用 Cloud Files API 的固定状态（`CF_PIN_STATE_PINNED`，任何应用都可以通过 `CfSetPinState` 设置），平台拒绝对已固定的占位文件执行脱水。
 - SYSTEM-01：Windows 打包桌面应用的启动任务在任务管理器中显示清单里 `StartupTask` 的 `DisplayName`，可以声明多个启动任务；用户在任务管理器中禁用后，`RequestEnableAsync` 不会覆盖这一选择，需要用户手动重新启用。非打包应用写入 Run 键时，带空格的路径加引号，否则可能先执行 `C:\Program.exe`；注册名使用稳定的产品名，不含版本号。Linux 上用户目录中的 XDG Autostart 文件覆盖系统中的同名文件，`Hidden=true` 表示禁用；Flatpak 应用通过 Background 门户请求后台运行和登录启动，门户分别返回两项结果。macOS 13 起用 SMAppService 注册登录项和后台服务。放在应用包内的 LaunchAgent、LaunchDaemon 自动关联主应用。保留在应用包外的旧式 launchd plist 用 `AssociatedBundleIdentifiers` 关联，要求签名的 Team Identifier 与主应用一致，且主应用已被 Launch Services 识别。否则登录项列表显示签名证书中的组织名或可执行文件名。
 - SYSTEM-02：Windows 上 Win + B 把焦点移到通知区域。macOS 上 ⌃F8（部分键盘为 Fn + ⌃F8）把焦点移到菜单栏的状态菜单，未生效时在"键盘 > 键盘快捷键 > 键盘"中检查该快捷键是否启用。macOS 菜单栏中显示实时文字时，按可能出现的最宽文字定宽，并使用模板图像，避免每次刷新推挤相邻图标。
-- SYSTEM-03：Windows 按 AppUserModelID 判断系统通知的来源。未注册 AppUserModelID 的进程（例如开发版、便携版）发出的通知会显示为来自其他程序。打包应用从包标识获得该 ID；非打包应用通过 Windows App SDK 的 `AppNotificationManager.Register()` 注册（见下文），使用传统通知接口时自行设置该 ID，并提供带有此 ID 的开始菜单快捷方式。Windows App SDK 的 `AppNotificationManager.Default.Register()` 也可供非打包应用注册通知，调用进程注册为 COM 服务器。Linux 通知服务器可能忽略动作按钮；服务器不支持 `body-markup` 时，客户端自行去掉标记。依赖动作按钮的操作在应用内保留入口。
+- SYSTEM-03：Windows 按 AppUserModelID 判断系统通知的来源。未注册 AppUserModelID 的进程（例如开发版、便携版）发出的通知会显示为来自其他程序。打包应用从包标识获得该 ID；非打包应用通过 Windows App SDK 的 `AppNotificationManager.Default.Register()` 注册，调用进程注册为 COM 服务器，使用传统通知接口时自行设置该 ID，并提供带有此 ID 的开始菜单快捷方式。Linux 通知服务器可能忽略动作按钮；服务器不支持 `body-markup` 时，客户端自行去掉标记。依赖动作按钮的操作在应用内保留入口。
 - SYSTEM-04：GlobalShortcuts 门户返回实际绑定的组合及其可读描述，绑定变化时发出信号。Windows 上全局键鼠监听通常依赖低级键盘和鼠标钩子（`WH_KEYBOARD_LL`、`WH_MOUSE_LL`），回调应在 `LowLevelHooksTimeout` 指定的时间内返回。Windows 7 起，超时可能使钩子被静默移除。Windows 10 1709 起该值上限为 1 秒。Linux 上门户的 `ConfigureShortcuts` 打开系统的快捷键配置。
-- SYSTEM-05：Windows 上文件类型的图标由 ProgID 下 `DefaultIcon` 的默认值指定，类型名称写在 `FriendlyTypeName`（间接字符串 `@文件,-资源号`），同时为兼容设置 ProgID 的默认值。macOS 11 起在 `UTExportedTypeDeclarations` 中声明自有类型，`UTTypeDescription` 为可本地化的类型名称，`UTTypeIcons` 指定背景、中心徽标和底部文字，由系统合成文档图标，徽标省略时使用应用图标。Linux 上随包安装 shared-mime-info 的 XML 并运行 `update-mime-database`，`<comment>` 为类型名称；图标以 MIME 类型把"/"换成"-"后的名称安装到图标主题，规范只在用户的覆盖数据库中使用 `<icon>`，随包定义不靠它指定图标。
+- SYSTEM-05：Windows 上文件类型的图标由 ProgID 下 `DefaultIcon` 的默认值指定，类型名称写在 `FriendlyTypeName`（间接字符串 `@文件,-资源号`），同时为兼容设置 ProgID 的默认值。macOS 上在 `UTExportedTypeDeclarations` 中声明自有类型，`UTTypeDescription` 为可本地化的类型名称，macOS 11 起 `UTTypeIcons` 指定背景、中心徽标和底部文字，由系统合成文档图标，徽标省略时使用应用图标。Linux 上随包安装 shared-mime-info 的 XML 并运行 `update-mime-database`，`<comment>` 为类型名称；图标以 MIME 类型把"/"换成"-"后的名称安装到图标主题，规范只在用户的覆盖数据库中使用 `<icon>`，随包定义不靠它指定图标。
 - SYSTEM-06：Linux 上 URL 协议通过 `.desktop` 文件 `MimeType` 中的 `x-scheme-handler/<scheme>` 注册。
 - SYSTEM-08：macOS 新建电源断言前释放旧断言，泄漏的断言会让电脑在开关显示关闭后仍不睡眠。阻止显示器睡眠的断言不阻止合盖睡眠，防睡眠工具在界面上说明这一点。
 - SYSTEM-09：Windows 上作为分享目标需要包标识，在清单中声明 `windows.shareTarget`，非打包应用可使用带外部位置的包；PWA 在 Web 应用清单中声明 `share_target`。macOS 通过共享扩展接收。
@@ -660,9 +661,11 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
 - INSTALL-06：Windows Installer 把 `DisplayName`、`DisplayVersion`、`Publisher`、`EstimatedSize`、`UninstallString`、`ModifyPath` 等写入 `Uninstall\<ProductCode>` 键；自制安装程序写入同样的值，更新时同步改写 `DisplayVersion` 和 `EstimatedSize`。卸载时一并注销缩略图、预览、属性处理程序和 `ShellNew` 项，并以 `SHChangeNotify(SHCNE_ASSOCCHANGED, …)` 通知外壳刷新图标。
 - INSTALL-07：版本信息与更新包通过可验证的签名绑定，可以签名版本清单，也可以把版本信息与更新包一起签名；公钥随应用分发，私钥离线保管并准备轮换方案；拒绝版本号低于当前版本的更新，除非用户明确选择回退。Sparkle 比较 `CFBundleVersion`，构建号须单调递增。DMG 先公证装订，再用 `sign_update` 签名，顺序相反时签名失效。EdDSA 私钥离线备份。同时使用 Developer ID 签名和 EdDSA 的普通应用更新，丢失 EdDSA 私钥后可借 Sparkle 的密钥轮换换用新密钥，每次更新只能更换两者之一。安装包形式的更新和没有 Developer ID 签名的应用没有这条途径。
 - INSTALL-08：WebView2 的 Evergreen 运行时由系统单独更新，下载新版后，持续运行的应用仍使用旧版，释放所有旧环境的引用或重启应用后才采用新版。`NewBrowserVersionAvailable` 事件可用来提示用户重启。Chrome 的 `RelaunchNotification` 策略决定提示方式，提醒期限由 `RelaunchNotificationPeriod` 设定。macOS 上的 `UpdateOnZeroWindowEnabled`（Chrome 152 起）在有待安装的安全更新、所有窗口都已关闭而应用仍在运行时，于后台重新启动完成更新。
-- INSTALL-09：macOS 上启用 Hardened Runtime 时，按实际使用的能力配置 entitlement：摄像头为 `com.apple.security.device.camera`，音频输入为 `com.apple.security.device.audio-input`，JIT 为 `com.apple.security.cs.allow-jit`。配置之外仍需取得用户的隐私授权。缺少 entitlement 时的结果取决于所用 API，可能是拒绝访问、回退、崩溃或异常行为，因此用实际的发行签名和 entitlement 配置验证这些功能。
+- INSTALL-09：macOS 上启用 Hardened Runtime 时，按实际使用的能力配置 entitlement：摄像头为 `com.apple.security.device.camera`，音频输入为 `com.apple.security.device.audio-input`，JIT 为 `com.apple.security.cs.allow-jit`。配置之外仍需取得用户的隐私授权。缺少 entitlement 时的结果取决于所用 API，可能是拒绝访问、回退、崩溃或异常行为，因此用实际的发行签名和 entitlement 配置验证这些功能。Windows 11 在 2026 年 8 月和 9 月的更新中移除了 `wmic`，改用 WMI API 或 `Get-CimInstance`。
 - INSTALL-10：从 DMG 或下载目录直接运行时，macOS 对应用做路径随机化（App Translocation），更新器无法替换程序，登录项也会指向临时路径。
-- INSTALL-11：Windows on ARM 上，x64 的外壳扩展无法加载进 ARM64 的资源管理器，右键菜单项和缩略图随之消失；这类扩展需提供 ARM64 版本。
+- INSTALL-11：Windows on ARM 上，x64 的外壳扩展无法加载进 ARM64 的资源管理器，右键菜单项和缩略图随之消失；这类扩展需提供 ARM64 版本。macOS 27 是最后一个通过 Rosetta 运行 Intel 应用的版本，老游戏除外。升级到 macOS 27 后不恢复已安装的 Rosetta，未写 `hostArchitecture` 的安装包默认按 arm64 运行，设为使用 Rosetta 打开的应用改为原生启动。启动参数 `nox86exec=1` 使所有会用到 Rosetta 的进程在启动时崩溃，可在测试机上找出残留的依赖。
+- INSTALL-12：macOS 15 起，对签名不正确或未公证的软件，按住 Control 点按不再能绕过 Gatekeeper，由用户在系统设置的"隐私与安全性"中点击"仍要打开"。Windows 上，Smart App Control 拦截来历不明的未签名代码，且不能为单个应用放行。应用智能服务无法判断时，它允许由 Microsoft 受信任根计划中的证书颁发机构签发证书签名的代码。
+- INSTALL-13：启用管理员保护时，Windows 通过隐藏的、由系统生成的管理员账户提权，提权进程中的 `HKCU` 和用户目录属于该账户。普通会话中映射的网络驱动器和单点登录凭据在提权进程中不可用。
 - PRIVACY-01、SYSTEM-03：通知授权请求在无人操作时弹出，可能被系统记为拒绝，此后请求一直失败。只在用户触发相关功能时请求，并在设置中显示授权状态和打开系统通知设置的入口。
 - PRIVACY-02：macOS 的辅助功能、屏幕录制等授权按代码签名和安装路径记录。临时签名（ad hoc）每次构建都变，授权随之失效，而系统设置中的开关仍显示已开启；开发构建同样用固定证书签名，并安装到固定路径。开关显示已开启而接口仍失败时，从列表移除应用后重新添加。macOS 上唤醒后短时间内，辅助功能、屏幕录制等权限的检测可能误报未授权，连续两次检测到未授权才按撤销处理。
 - PRIVACY-03：Linux 上凭据的实际保护程度取决于可用的 secret store 后端。
@@ -688,7 +691,7 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
 
 **Electron / Chromium**
 
-- DISPLAY-03：Linux Wayland 下的分数缩放依赖 Ozone 相关启动参数，需实测。
+- DISPLAY-03：Electron 38.2 起，应用在 Wayland 会话中默认以原生 Wayland 运行，`--ozone-platform=x11` 可退回 XWayland；更早的版本依赖 Ozone 启动参数。按实际使用的显示后端实测分数缩放和跨屏移动。
 - DISPLAY-08：创建窗口时按当前主题设置 `backgroundColor`，并使用 `show: false` 配合 `ready-to-show` 事件显示窗口。
 - A11Y-03、INPUT-20：界面语言变化时更新 `<html lang>`，多语言内容按段落标注 `lang`。屏幕阅读器的发音、拼写检查、断字和中日韩字形的选择都依赖它。
 - A11Y-03、AUTOMATE-02：Electron 默认不启用 Chromium 的无障碍支持，检测到辅助技术时才启用，语音控制、UI 自动化测试和读取无障碍树的 Agent 可能读不到界面。在设置中提供开关，开启时在 `ready` 之后调用 `app.setAccessibilitySupportEnabled(true)`。渲染无障碍树会明显拖慢应用，因此不默认开启。
@@ -701,10 +704,11 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
 - INPUT-25：Electron 不提供默认右键菜单。应用在 `context-menu` 事件中按参数自己构建菜单：`editFlags` 决定哪些编辑项可用，`dictionarySuggestions` 和 `misspelledWord` 提供拼写建议。macOS 的写作工具和服务需要关联到目标框架；第三方的 electron-context-menu 中 `showServices` 默认关闭。
 - WINDOW-02：自绘标题栏会失去 Windows 11 贴靠布局菜单，需使用 `titleBarOverlay` 或自行处理命中测试。macOS 上系统窗口标签页默认关闭。
 - APPEARANCE-07：非正文区域设置 `user-select: none`，正文和需要复制的信息除外；生产环境中按业务需要处理 Ctrl/Cmd + R、F5、Ctrl/Cmd + P 的默认行为；外部链接先解析并检查协议，允许的网页链接再通过 `shell.openExternal` 打开，其他协议按 TRUST-04 处理；移除默认的"检查元素"菜单。
+- FILE-01：Electron 43 起，不传 `defaultPath` 的 `dialog.showOpenDialog` 和 `dialog.showSaveDialog` 一律打开"下载"文件夹，系统不再记录上次的目录。应用按用途记住目录，并作为 `defaultPath` 传入。
 - TASK-08、TASK-13：检查 `backgroundThrottling` 设置、隐藏时的渲染循环，以及多个渲染进程的常驻内存。`app.getAppMetrics()` 给出每个进程的类型、CPU 和内存，可用来实现应用内的进程列表。其中 `cpu.idleWakeupsPerSecond` 在 Windows 上始终为 0，首次调用也为 0，不能据此判断 Windows 上没有无效唤醒。
 - TASK-18：`BaseWindow` 关闭时不销毁其中 `WebContentsView` 的 `webContents`，需显式关闭，否则内存泄漏。
-- TASK-19：`powerMonitor` 提供 `on-battery`、`on-ac`、`speed-limit-change`（macOS、Windows）和 `thermal-state-change`（macOS）事件，Linux 上改读 Power Profile Monitor portal。用户发起的长任务在渲染进程中执行时，窗口隐藏后的计时器节流（`backgroundThrottling`）会使它变慢，长任务放到工作线程或辅助进程中执行。macOS 双显卡机型上，Chromium 创建 WebGL 上下文会切到独立显卡，上下文销毁后检查是否已切回（#9528）。
-- NETWORK-01：`net.fetch` 使用 Chromium 网络栈并跟随系统代理，Node.js 的 `fetch` 不使用系统代理；两者混用时代理行为不一致。
+- TASK-19：`powerMonitor` 提供 `on-battery`、`on-ac`、`speed-limit-change`（macOS、Windows）和 `thermal-state-change`（macOS）事件，Linux 上改读 Power Profile Monitor portal。用户发起的长任务在渲染进程中执行时，窗口隐藏后的计时器节流（`backgroundThrottling`）会使它变慢，长任务放到工作线程或辅助进程中执行。macOS 双显卡机型上，Chromium 创建 WebGL 上下文会切到独立显卡，上下文销毁后检查是否已切回。
+- NETWORK-01：`net.fetch` 使用 Chromium 网络栈并跟随系统代理，Node.js 的 `fetch` 不使用系统代理；两者混用时代理行为不一致。`net.fetch` 从默认会话发出请求，其他会话用 `ses.fetch()`。设置 `NODE_USE_ENV_PROXY` 或 `--use-env-proxy` 后，Node.js 读取代理环境变量（`fetch` 从 v22.21.0 和 v24.0.0 起），以所用 Electron 版本内嵌的 Node.js 为准。
 - NETWORK-08：`net` 和 `net.fetch` 走 Chromium 网络栈，主进程中 Node 的 `https` 和 `fetch` 走 Node 网络栈。两者的根证书来源分别核对，不假定相同。Node 一侧见通用一节的 NETWORK-08。
 - SYSTEM-01：经 Squirrel 的 `Update.exe` 启动的 Electron 应用，给 `Update.exe` 设置名称、发布者和图标，否则启动项显示为"Update"。Windows 上查询登录项时，传入与 `setLoginItemSettings` 相同的 `path` 和 `args`。`openAtLogin` 只核对注册的命令。系统是否允许启动，看 `executableWillLaunchAtLogin` 或匹配项的 `launchItems[].enabled`。其中 `executableWillLaunchAtLogin` 忽略 `args`，同一可执行文件的其他启动项也会使它为真。
 - SYSTEM-02：Linux 托盘依赖 StatusNotifierItem，GNOME 默认不显示，需要 AppIndicator 扩展；提供无托盘时的替代入口。
