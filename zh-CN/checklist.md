@@ -597,7 +597,7 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
 - A11Y-07、A11Y-02：Windows 上 `GetCaretBlinkTime` 返回闪烁间隔，返回 `INFINITE` 表示不闪烁；光标粗细通过 `SystemParametersInfo` 的 `SPI_GETCARETWIDTH` 读取。
 - INPUT-01、INPUT-26：macOS 上 ⌘` 在同一应用的窗口之间切换，由 AppKit 经窗口菜单处理；非美式键盘布局需单独测试。
 - INPUT-06、INPUT-12：Windows 上自绘文本区通过 UI Automation 暴露为编辑控件（Edit 控件类型，支持 Text 和 Value 模式），触摸键盘、Win + H 听写和第三方听写工具都依赖这一点。
-- INPUT-09、INPUT-10：macOS 14 起，应用读取其他开发者应用的数据容器中的文件时，系统向用户请求许可，授权持续到应用退出。经剪贴板或拖放接收其他应用的内容时，优先使用数据表示或文件承诺（file promise），不直接按路径读取对方容器中的文件。
+- INPUT-09、INPUT-10：macOS 14 至 26，应用读取其他开发者应用的数据容器中的文件时，系统向用户请求许可，授权持续到应用退出。macOS 27 起不再弹出提示，默认拒绝读取，由用户在系统设置的"隐私与安全性"中放行。经剪贴板或拖放接收其他应用的内容时，优先使用数据表示或文件承诺（file promise），不直接按路径读取对方容器中的文件。
 - INPUT-09、INPUT-13：工具包在 Flatpak 沙箱应用之间拖放文件时使用 FileTransfer 门户（`application/vnd.portal.filetransfer`），会话默认（`autostop`）在第一次 `RetrieveFiles()` 后关闭。macOS `NSItemProvider.loadFileRepresentation` 写出的临时文件在回调返回时删除，需要在回调内复制。
 - INPUT-12：Windows 上手写笔有 Windows Ink 与 WinTab 两套接口，驱动或应用只支持其一时压感丢失（Krita 的 Tablet Settings、Blender 的 Tablet API 均提供切换）；WinTab 坐标在多显示器下按虚拟桌面映射，需校正。
 - INPUT-19：`NSSecureTextField` 会自动启用安全输入。自绘的密码框在获得焦点时调用 `EnableSecureEventInput`，失去焦点或应用转入后台时调用 `DisableSecureEventInput`，两者成对出现；未解除时，通过事件监听读取按键的其他应用收不到键盘输入，用 `RegisterEventHotKey` 注册的热键仍然有效。Chromium 为网页中的密码框专门实现了这一机制。
@@ -609,7 +609,7 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
 - WINDOW-05、MANAGED-02：Windows 单实例 mutex 使用 `Local\` 前缀按会话隔离，`Global\` 会阻止其他用户启动；macOS 的 `LSMultipleInstancesProhibited` 同样影响快速用户切换。
 - WINDOW-08：Windows 上第二个实例在转交请求前调用 `AllowSetForegroundWindow`，不用模拟按键来抢占焦点。
 - WINDOW-08、WINDOW-10：Wayland 上由发起方（启动器、通知守护进程或第一个实例）取得 xdg-activation 令牌并转交给被激活的应用；单实例转发请求时，令牌一并传给已运行的实例。经全局热键或托盘唤起窗口时，把取得的令牌传给窗口激活请求。GlobalShortcuts 门户的 `Activated` 信号可在 `options` 中携带 `activation_token`（xdg-desktop-portal 1.21 起写入接口说明）。是否激活由合成器决定，令牌缺失、无效或激活未获准时，窗口可能出现却不获得焦点。
-- WINDOW-10：临时写入剪贴板的内容，在 macOS 上加 `org.nspasteboard.TransientType`；在 Windows 上加 `ExcludeClipboardContentFromMonitorProcessing` 格式，或把 `CanIncludeInClipboardHistory` 设为 0。保存和恢复原内容时遍历全部格式，延迟渲染的格式先取出数据。恢复前确认剪贴板仍是这次临时写入的内容，例如 Windows 上比对 `GetClipboardSequenceNumber`，macOS 上比对 `changeCount`。
+- WINDOW-10：临时写入剪贴板的内容，在 macOS 上加 `org.nspasteboard.TransientType`；在 Windows 上加 `ExcludeClipboardContentFromMonitorProcessing` 格式，或把 `CanIncludeInClipboardHistory` 和 `CanUploadToCloudClipboard` 都设为 0。保存和恢复原内容时遍历全部格式，延迟渲染的格式先取出数据。恢复前确认剪贴板仍是这次临时写入的内容，例如 Windows 上比对 `GetClipboardSequenceNumber`，macOS 上比对 `changeCount`。
 - APPEARANCE-01：Linux 上深色模式经 Settings 门户的 `color-scheme` 读取，不按主题名判断。
 - SETTINGS-04：设置的存放位置：Windows 为 `%APPDATA%` 或注册表，macOS 为 `~/Library/Application Support` 或 plist，Linux 为 `$XDG_CONFIG_HOME`。
 - LOCALE-01：macOS 本地化应用名需要 `LSHasLocalizedDisplayName`、`CFBundleLocalizations` 和各语言的 `InfoPlist.strings`，并让应用包的文件名与 `CFBundleName` 一致。
@@ -618,7 +618,7 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
 - LOCALE-07：表格类产品复制到剪贴板时，可以同时提供显示文本和完整精度的数值格式（例如 HTML 或应用私有格式），由目标应用选择。
 - DATA-02：持续输入时自动保存的等待有上限，每次按键都重新计时的防抖会让检查点无限推迟。提交、完成或替换会话后取消旧的计时器，避免恢复已完成的草稿。
 - DATA-06：SQLite 数据库使用 Online Backup API 或 `VACUUM INTO` 生成一致的副本；WAL 模式下只复制主数据库文件会遗漏尚未检查点的数据。
-- DATA-06、SETTINGS-04：写入同目录下的临时文件，对其执行 fsync，再原子替换目标文件。POSIX 使用 `rename`，随后对所在目录执行 fsync；macOS 上需要 `fcntl(F_FULLFSYNC)` 才能确保数据写入存储介质。Windows 先对临时文件调用 `FlushFileBuffers`，再用带 `MOVEFILE_REPLACE_EXISTING` 和 `MOVEFILE_WRITE_THROUGH` 的 `MoveFileEx` 替换；`ReplaceFile` 会保留原文件的属性，但其 `REPLACEFILE_WRITE_THROUGH` 标志在文档中标为不受支持。
+- DATA-06、SETTINGS-04：写入同目录下的临时文件，对其执行 fsync，再原子替换目标文件。POSIX 使用 `rename`，随后对所在目录执行 fsync；macOS 上需要 `fcntl(F_FULLFSYNC)` 才能确保数据写入存储介质。Windows 先对临时文件调用 `FlushFileBuffers`，再用带 `MOVEFILE_REPLACE_EXISTING` 和 `MOVEFILE_WRITE_THROUGH` 的 `MoveFileEx` 替换；`ReplaceFile` 会保留原文件的属性，但其 `REPLACEFILE_WRITE_THROUGH` 标志在文档中标为不受支持。调用 `ReplaceFile` 时给出同一卷上的备份文件名：没有备份名时，返回 `ERROR_UNABLE_TO_MOVE_REPLACEMENT`（1176）后原路径上不再有文件。返回 `ERROR_UNABLE_TO_MOVE_REPLACEMENT_2`（1177）后，原文件只以备份名存在，需移回原路径。使用 `REPLACEFILE_IGNORE_ACL_ERRORS` 或 `REPLACEFILE_IGNORE_MERGE_ERRORS` 时，调用可能成功而 ACL 没有保留。
 - DATA-06（元数据）：替换前将原文件的权限、所有者和扩展属性复制到临时文件；原文件是符号链接时写入其目标。原文件有多个硬链接时，原子替换会使其他链接仍指向旧内容：要么原子替换并告知用户链接将断开，要么先完成备份再就地更新。Windows 上替换因共享冲突失败时短暂重试，安全软件、索引器和同步客户端会短时占用文件。
 - DATA-09、SETTINGS-04：Windows 上，启用文件系统写入虚拟化的 MSIX 桌面应用在 AppData 中新建的文件，可能写入包的每用户私有位置（例如 `%LocalAppData%\Packages\<PFN>\LocalCache`）。Windows 10 1903 起，从真实 AppData 打开的已有文件不再虚拟化。Windows 11 起可在包清单中排除特定目录。"打开配置文件夹"一类的按钮指向实际写入的位置。
 - DATA-12、TASK-13：预览按显示尺寸乘以像素比解码。1200 万像素的图片仅像素缓冲就约 48 MB，压缩后的文件大小不代表内存峰值。限制同时进行的解码数。
@@ -647,7 +647,7 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
 - SYSTEM-08：macOS 新建电源断言前释放旧断言，泄漏的断言会让电脑在开关显示关闭后仍不睡眠。阻止显示器睡眠的断言不阻止合盖睡眠，防睡眠工具在界面上说明这一点。
 - SYSTEM-09：Windows 上作为分享目标需要包标识，在清单中声明 `windows.shareTarget`，非打包应用可使用带外部位置的包；PWA 在 Web 应用清单中声明 `share_target`。macOS 通过共享扩展接收。
 - SYSTEM-11：Windows 上收到注册消息 `TaskbarCreated` 时，假定托盘图标已被移除并重新添加，每次 `NIM_ADD` 后再次设置 `NIM_SETVERSION`。Linux 上监听 StatusNotifierWatcher 的宿主注册信号，宿主出现后重新注册。
-- SYSTEM-12：Windows 在 `WM_QUERYENDSESSION` / `WM_ENDSESSION` 中快速保存；只在保存进行中调用 `ShutdownBlockReasonCreate` 并给出原因；用 `RegisterApplicationRestart` 在系统更新重启后恢复。安装程序经 Restart Manager 关闭应用时，同样发送这两条消息并带 `ENDSESSION_CLOSEAPP`，关闭窗口时只隐藏到托盘的应用此时也保存并退出。macOS 在 `applicationShouldTerminate` 中保存，并支持登录时重新打开窗口。
+- SYSTEM-12：Windows 收到 `WM_QUERYENDSESSION` 时立即返回，保存和清理留到 `WM_ENDSESSION`。其 `wParam` 为 TRUE 时，不询问用户，直接保存并退出；为 FALSE 时关机已取消，应用继续运行。只在保存进行中调用 `ShutdownBlockReasonCreate` 并给出原因。用 `RegisterApplicationRestart` 在系统更新重启后恢复。安装程序经 Restart Manager 关闭应用时，同样发送这两条消息并带 `ENDSESSION_CLOSEAPP`，关闭窗口时只隐藏到托盘的应用此时也保存并退出。macOS 在 `applicationShouldTerminate` 中保存，并支持登录时重新打开窗口。
 - SYSTEM-13：修改前读取原值时，区分"未设置"与"设为默认值"。原本未设置的项，恢复时删除该项，不写入一个显式值。
 - SYSTEM-16：Windows 上自绘提示的显示时长取 `SPI_GETMESSAGEDURATION`。
 - SYSTEM-17：Windows 上进程和快捷方式设置同一个 AppUserModelID；只有需要多个版本并存时才在 ID 中加入版本信息，否则省略，升级后的版本沿用同一个 ID。按版本目录安装的更新器（例如 Squirrel）在更新后改写快捷方式的目标。Linux 上 `.desktop` 文件名、`StartupWMClass`、X11 的 `WM_CLASS` 与 Wayland 的 `app_id` 一致，图标以同名安装到 hicolor 主题；Flatpak 下 `app_id` 即应用 ID。
@@ -669,7 +669,7 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
 - PRIVACY-05：用户退出后调用 WidgetKit 的 `reloadAllTimelines()`。Core Spotlight 中 `deleteAllSearchableItems` 的完成回调可能只表示请求已记录；使用 Core Data 的 Spotlight 委托时，先停止索引再删除索引，否则索引会立即重建。
 - PRIVACY-07：macOS 剪贴板约定中，`org.nspasteboard.TransientType` 和 `org.nspasteboard.AutoGeneratedType` 表示内容是临时或自动生成的，剪贴板历史工具不记录；`ConcealedType` 表示内容需要保密。临时写入剪贴板的做法见 WINDOW-10。
 - PRIVACY-09：HTTP 和 WebSocket 服务只绑定回环地址，使用随机端口和访问令牌，并校验 Origin 和 Host；WebSocket 升级请求通常绕过 HTTP 中间件的 Origin 检查，需单独校验；允许的 Origin 不从 Host 头推导，否则可被 DNS 重绑定绕过。命名管道和 Unix 套接字的访问权限仅限当前用户，并在连接时校验对端进程的身份。本机 Web 界面默认禁止被其他网页嵌入（`X-Frame-Options` 或 CSP `frame-ancestors`），防止点击劫持。
-- PRIVACY-10：Windows 用 `ExcludeClipboardContentFromMonitorProcessing`、`CanIncludeInClipboardHistory`、`CanUploadToCloudClipboard` 三种格式标记剪贴板监视程序应跳过的内容，macOS 用 `org.nspasteboard.ConcealedType`。向剪贴板写入敏感内容的应用设置这些格式，记录剪贴板的应用读取并遵循它们。Windows 上 Excel 等应用对剪贴板采用延迟渲染，数据在接收方请求时才生成，生成之前读到的可能是占位文本。剪贴板也可能被其他程序短暂占用，此时 `OpenClipboard` 失败。macOS 每次按键时检查 `IsSecureEventInputEnabled()`；Windows 可经 UI Automation 读取焦点控件的 `IsPassword` 属性。结果为真时不显示、不记录该按键。
+- PRIVACY-10：Windows 上，以 `ExcludeClipboardContentFromMonitorProcessing` 格式放入任意数据，可使内容既不进入剪贴板历史，也不同步到其他设备。`CanIncludeInClipboardHistory` 设为 0 只排除历史，`CanUploadToCloudClipboard` 设为 0 只排除同步；设为 1 则明确要求收录或同步。macOS 用 `org.nspasteboard.ConcealedType`。向剪贴板写入敏感内容的应用使用第一种格式，或把后两种都设为 0，记录剪贴板的应用读取并遵循这些标记。Windows 上 Excel 等应用对剪贴板采用延迟渲染，数据在接收方请求时才生成，生成之前读到的可能是占位文本。剪贴板也可能被其他程序短暂占用，此时 `OpenClipboard` 失败。macOS 每次按键时检查 `IsSecureEventInputEnabled()`；Windows 可经 UI Automation 读取焦点控件的 `IsPassword` 属性。结果为真时不显示、不记录该按键。
 - HELP-01：功能提示可使用平台控件，例如 WinUI 的 TeachingTip、Apple 的 TipKit，它们自带关闭和显示频率控制。TeachingTip 找不到能容纳关闭按钮的位置时会自行关闭；应用取消其 Closing 事件时，提示可能留在界面上且无法关闭。
 - HELP-04：macOS 上帮助文档使用 Help Book 格式时，系统在帮助菜单顶部自动加入搜索框。
 - HELP-05：错误钩子在应用启动前初始化，否则漏掉启动阶段的崩溃。每个发行版本存档调试符号（PDB、dSYM、分离的调试文件），按 PDB 的签名（GUID）与 age、Mach-O 的 UUID、ELF 的 build ID 与最终发行包中的二进制核对；同一份源码重新构建得到的符号不一定匹配。
