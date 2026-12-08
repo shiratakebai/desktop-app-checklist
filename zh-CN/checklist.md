@@ -125,7 +125,8 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
 - [ ] **A11Y-03 辅助技术语义** · 基线 — 控件具备角色、状态和可相互区分的名称。无文字的图标按钮有可读的用途说明。带可见文字的控件，其无障碍名称与可见文字一致，以便语音控制用户按屏幕上的文字操作。自定义的树、表格、画布和编辑区提供导航方式或等效操作，虚拟化列表中的对象仍可定位。自绘的列表、树、表格、工具栏和标签栏各占一个 Tab 停靠，内部用方向键移动，Home 和 End 移到首项和末项，键入名称开头可定位到匹配项。树用右方向键展开、左方向键折叠或回到父级。再次进入时回到已选项。导出供他人阅读的文档时，在目标格式支持的范围内保留标题层级、阅读顺序、文字语言、链接和图片替代文字。会把内容转成图片或丢失这些结构的导出方式，在选择前说明。\
   常见问题：屏幕阅读器将整个工具栏读作"按钮、按钮、按钮"。
 - [ ] **A11Y-04 状态变化可播报** · 基线 — 保存失败、任务完成、校验错误可被辅助技术获知，且不重复打断。流式输出不逐字播报，完成后的内容可稳定导航和复制。
-- [ ] **A11Y-05 对比度与高对比度模式** · 基线 — 文字、焦点指示和关键控件满足产品选定的对比度标准。遵循系统高对比度模式。
+- [ ] **A11Y-05 对比度与高对比度模式** · 基线 — 文字、焦点指示和关键控件满足产品选定的对比度标准。遵循系统高对比度模式。在系统的对比度主题或强制颜色模式下，焦点、选中项和控件边界仍然可见，不只靠会被系统去掉或替换的阴影、背景图和背景色来区分。运行中切换主题后立即生效。\
+  常见问题：开启 Windows 对比度主题后，下拉列表中获得焦点的一项与其他项看起来一样，因为焦点只用背景色表示，焦点轮廓又被关掉了。
 - [ ] **A11Y-06 不单独依赖颜色** · 基线 — 成功、失败、选中、差异和图表分类同时以文字、形状或图标表达。说明和错误提示不只用位置、形状、颜色或声音指代控件，同时写出控件的名称。
 - [ ] **A11Y-07 遵循减少动态效果设置** · QoL — 系统开启"减少动态效果"后，关闭大面积位移和缩放过渡。信息不只通过动画传达。非必要的自动播放、轮播和持续动态内容可以暂停。自绘的文本光标遵循系统的闪烁速率，系统设为不闪烁时保持常亮。动画被关闭或取消时，导航、按钮启用、焦点返回和进度显示照常完成。
 - [ ] **A11Y-08 指针操作负担** · 基线 — 点击目标尺寸足够。拖动类操作（调整面板宽度、排序、移动对象、画布框选）有键盘、菜单或属性面板替代。需要精确数值或远距离日期时，滑块和日期选择器同时接受直接输入。不要求快速、精细或重复的动作。有时限的交互可延长时间。普通按钮在指针松开时触发，按下后移出目标再松开即取消。绘画、演奏等需要按下即响应的操作除外。操作按钮和必要说明不只在指针悬停时出现，键盘焦点和触屏同样能到达。悬停出现的说明在指针移入其中时不消失，遮挡其他内容时可在不移动指针或焦点的情况下关闭（例如按 Esc）。悬停或聚焦时出现的提示，在指针停留于触发元素或提示上、或焦点仍在触发元素上时一直显示，不按固定时长消失。
@@ -315,7 +316,7 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
 
 ## NETWORK · 网络、离线与同步 `联网`
 
-- [ ] **NETWORK-01 连接状态与代理** · 基线 — 区分离线、连接中、服务不可达和认证失败；提示与实际状态一致。需要门户登录的网络、名称解析失败和目标服务故障可区分。系统报告离线时，以实际请求的结果判断服务是否可达，或提供仍然尝试连接的入口。所有网络请求（登录、核心 API、图片、下载、插件市场和更新器）都遵循系统或用户设置的代理。用户限定了代理或网卡时，所选通路不可用则停止连接并说明，不改走直连。
+- [ ] **NETWORK-01 连接状态与代理** · 基线 — 区分离线、连接中、服务不可达和认证失败；提示与实际状态一致。需要门户登录的网络、名称解析失败和目标服务故障可区分。系统报告离线时，以实际请求的结果判断服务是否可达，或提供仍然尝试连接的入口。所有网络请求（登录、核心 API、图片、下载、插件市场和更新器）都遵循系统或用户设置的代理。用户限定了代理或网卡时，所选通路不可用则停止连接并说明，不改走直连。代理要求认证时，应用使用系统的集成认证或请用户输入代理凭据，提示与连接断开区分。主界面、更新器、插件安装、命令行入口和辅助进程都能通过同一代理的认证。用户取消或认证失败后，不再为每个待发请求重复弹出认证框。
 - [ ] **NETWORK-02 超时与重连** · 基线 — 请求设有超时。自动重试或重连期间，界面显示正在等待或再次尝试，并提供停止的方式。持续重连还是尝试若干次后停止，可在状态或设置中看出。用户停止的任务不因先前排定的重试再次执行。重试不重复提交，副作用保护见 TASK-05。
 - [ ] **NETWORK-03 离线边界** · 基线 — 离线或登录过期时，可用的数据和操作一目了然。已下载的缓存和本地历史可查看、可搜索。未提交的本地工作受到保护。本地数据不被全屏登录框阻挡。界面标明哪些内容来自缓存、可能不完整，以及离线期间哪些授权会过期。来自缓存或上次成功获取的数据标明获取时间。刷新失败时保留已有数据，同时标明未能更新，不显示为最新。行情、天气、位置等时效敏感的数据，标出的是数据本身的时间。可选账号的登录失效时，不需要账号的功能（检查公开更新、下载公开资源）照常进行，同时提示重新登录。
 - [ ] **NETWORK-04 待同步队列可见** · 基线 — 离线修改和待上传内容显示状态。退出前可看到尚未上传的内容。同步类产品提供活动记录，可以查到何时与哪台设备同步了哪些对象，以及哪些对象被跳过、原因是什么。因服务端存储配额、单个文件大小或文件数量上限而停止上传时，状态显示为受限而不是已同步，并说明原因、受影响的对象和解除办法。受限期间的本地修改保留在本机。限制解除后，此前被跳过的内容自动重新上传，无需重置同步。多设备同步时，每台设备有用户可改的名称，同步记录和冲突副本用这个名称标明来源。同步的确认、被拒绝的修改和删除见 NETWORK-10。
@@ -595,6 +596,7 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
 
 - DISPLAY-06：Windows 上处理 `UISettings.TextScaleFactorChanged`。WinUI 默认支持文字大小设置，DirectWrite、GDI 和 XAML SwapChainPanel 需要自行处理，Win32 程序只有菜单、图标和工具栏会自动变大。Linux 的 GNOME 上读取 `org.gnome.desktop.interface` 的 `text-scaling-factor`。
 - A11Y-01：Windows 原生树控件用小键盘 `*` 展开所选节点下的全部子级。网页实现遵循 WAI-ARIA APG，`*` 展开与当前节点同级的全部节点。
+- A11Y-05：Windows 的对比度主题以受限的系统调色板替换应用的颜色。WinUI 默认启用 `HighContrastAdjustment`，应用已使用随系统变化的画笔时才设为 `None`。
 - A11Y-07、A11Y-02：Windows 上 `GetCaretBlinkTime` 返回闪烁间隔，返回 `INFINITE` 表示不闪烁；光标粗细通过 `SystemParametersInfo` 的 `SPI_GETCARETWIDTH` 读取。
 - INPUT-01、INPUT-26：macOS 上 ⌘` 在同一应用的窗口之间切换，由 AppKit 经窗口菜单处理；非美式键盘布局需单独测试。
 - INPUT-06、INPUT-12：Windows 上自绘文本区通过 UI Automation 暴露为编辑控件（Edit 控件类型，支持 Text 和 Value 模式），触摸键盘、Win + H 听写和第三方听写工具都依赖这一点。
@@ -605,7 +607,7 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
 - INPUT-24、INPUT-07：macOS 上 ⌘C、⌘V、⌘A、⌘Z 经主菜单"编辑"菜单中的项分发给响应链。只有菜单栏图标、不显示主菜单的应用，需要安装含编辑项的主菜单，或在面板中把这些组合键转给主菜单。
 - INPUT-25：macOS 上除 ⌃K 外，⌃Y 取回删除的文字，用户的 `DefaultKeyBinding.dict` 同样生效。
 - WINDOW-01：Windows `GetWindowPlacement` 返回的位置可能是工作区坐标，不能直接传给 `SetWindowPos`。左侧或上方显示器上的窗口坐标为负，校验时不拒绝负值。常规尺寸与最大化状态分开保存。
-- WINDOW-02：Windows 上系统窗口菜单经 `WM_SYSCOMMAND` 的 `SC_KEYMENU` 触发，自绘标题栏的框架需转发这些消息，并在任务栏缩略图上保留菜单。macOS 上标题栏双击的动作取自用户偏好 `AppleActionOnDoubleClick`。Wayland 上合成器可以拒绝 xdg-decoration 的服务端装饰请求，此时由应用回退为客户端装饰；GTK 的 `gtk-decoration-layout` 决定显示哪些按钮。Linux 上右键自绘标题栏时调用 `xdg_toplevel.show_window_menu`，打开桌面环境的窗口菜单。
+- WINDOW-02：Windows 上系统窗口菜单经 `WM_SYSCOMMAND` 的 `SC_KEYMENU` 触发，自绘标题栏的框架需转发这些消息，并在任务栏缩略图上保留菜单。macOS 上标题栏双击的动作取自用户偏好 `AppleActionOnDoubleClick`。Wayland 上合成器可以拒绝 xdg-decoration 的服务端装饰请求，此时由应用回退为客户端装饰；GTK 的 `gtk-decoration-layout` 决定显示哪些按钮。Wayland 上右键自绘标题栏时调用 `xdg_toplevel.show_window_menu`，打开桌面环境的窗口菜单。
 - WINDOW-04、WINDOW-05：单写入者锁在打开存储、执行迁移和启动后台写入之前取得，持有到全部写入停止；不删除或替换正在使用的锁文件。转发启动请求与持有所有权分开，转发失败时不静默打开第二个写入者。
 - WINDOW-05、MANAGED-02：Windows 单实例 mutex 使用 `Local\` 前缀按会话隔离，`Global\` 会阻止其他用户启动；macOS 的 `LSMultipleInstancesProhibited` 同样影响快速用户切换。
 - WINDOW-08：Windows 上第二个实例在转交请求前调用 `AllowSetForegroundWindow`，不用模拟按键来抢占焦点。
@@ -663,7 +665,7 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
 - INSTALL-08：WebView2 的 Evergreen 运行时由系统单独更新，下载新版后，持续运行的应用仍使用旧版，释放所有旧环境的引用或重启应用后才采用新版。`NewBrowserVersionAvailable` 事件可用来提示用户重启。Chrome 的 `RelaunchNotification` 策略决定提示方式，提醒期限由 `RelaunchNotificationPeriod` 设定。macOS 上的 `UpdateOnZeroWindowEnabled`（Chrome 152 起）在有待安装的安全更新、所有窗口都已关闭而应用仍在运行时，于后台重新启动完成更新。
 - INSTALL-09：macOS 上启用 Hardened Runtime 时，按实际使用的能力配置 entitlement：摄像头为 `com.apple.security.device.camera`，音频输入为 `com.apple.security.device.audio-input`，JIT 为 `com.apple.security.cs.allow-jit`。配置之外仍需取得用户的隐私授权。缺少 entitlement 时的结果取决于所用 API，可能是拒绝访问、回退、崩溃或异常行为，因此用实际的发行签名和 entitlement 配置验证这些功能。Windows 11 在 2026 年 8 月和 9 月的更新中移除了 `wmic`，改用 WMI API 或 `Get-CimInstance`。
 - INSTALL-10：从 DMG 或下载目录直接运行时，macOS 对应用做路径随机化（App Translocation），更新器无法替换程序，登录项也会指向临时路径。
-- INSTALL-11：Windows on ARM 上，x64 的外壳扩展无法加载进 ARM64 的资源管理器，右键菜单项和缩略图随之消失；这类扩展需提供 ARM64 版本。macOS 27 是最后一个通过 Rosetta 运行 Intel 应用的版本，老游戏除外。升级到 macOS 27 后不恢复已安装的 Rosetta，未写 `hostArchitecture` 的安装包默认按 arm64 运行，设为使用 Rosetta 打开的应用改为原生启动。启动参数 `nox86exec=1` 使所有会用到 Rosetta 的进程在启动时崩溃，可在测试机上找出残留的依赖。
+- INSTALL-11：Windows on ARM 上，x64 的外壳扩展无法加载进 ARM64 的资源管理器，右键菜单项和缩略图随之消失；这类扩展需提供 ARM64 版本。macOS 27 是最后一个通过 Rosetta 运行 Intel 应用的版本，老游戏除外。升级到 macOS 27 后不恢复已安装的 Rosetta，未写 `hostArchitecture` 的安装包默认按 arm64 运行，设为使用 Rosetta 打开的应用改为原生启动。Intel 插件和加载器可能既不出现在系统设置中，也不触发不兼容提示，宿主应用自行检查插件架构，并报告无法加载的插件。启动参数 `nox86exec=1` 使所有会用到 Rosetta 的进程在启动时崩溃，可在测试机上找出残留的依赖。
 - INSTALL-12：macOS 15 起，对签名不正确或未公证的软件，按住 Control 点按不再能绕过 Gatekeeper，由用户在系统设置的"隐私与安全性"中点击"仍要打开"。Windows 上，Smart App Control 拦截来历不明的未签名代码，且不能为单个应用放行。应用智能服务无法判断时，它允许由 Microsoft 受信任根计划中的证书颁发机构签发证书签名的代码。
 - INSTALL-13：启用管理员保护时，Windows 通过隐藏的、由系统生成的管理员账户提权，提权进程中的 `HKCU` 和用户目录属于该账户。普通会话中映射的网络驱动器和单点登录凭据在提权进程中不可用。
 - PRIVACY-01、SYSTEM-03：通知授权请求在无人操作时弹出，可能被系统记为拒绝，此后请求一直失败。只在用户触发相关功能时请求，并在设置中显示授权状态和打开系统通知设置的入口。
@@ -695,6 +697,7 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
 - DISPLAY-08：创建窗口时按当前主题设置 `backgroundColor`，并使用 `show: false` 配合 `ready-to-show` 事件显示窗口。
 - A11Y-03、INPUT-20：界面语言变化时更新 `<html lang>`，多语言内容按段落标注 `lang`。屏幕阅读器的发音、拼写检查、断字和中日韩字形的选择都依赖它。
 - A11Y-03、AUTOMATE-02：Electron 默认不启用 Chromium 的无障碍支持，检测到辅助技术时才启用，语音控制、UI 自动化测试和读取无障碍树的 Agent 可能读不到界面。在设置中提供开关，开启时在 `ready` 之后调用 `app.setAccessibilitySupportEnabled(true)`。渲染无障碍树会明显拖慢应用，因此不默认开启。
+- A11Y-05：`forced-colors: active` 时，`box-shadow` 和 `text-shadow` 计算为 `none`，不含 `url()` 的 `background-image` 也计算为 `none`。焦点和选中用 `outline` 或边框表示，并在 `@media (forced-colors: active)` 中使用 `Highlight`、`CanvasText` 等系统颜色。
 - A11Y-07：减少动效时，流程不依赖 `transitionend`、`animationend` 推进。
 - INPUT-01：macOS 上自建应用菜单时，把顶层帮助菜单设为 `role: 'help'` 并提供非空的 `submenu`，帮助菜单才带有搜索其他菜单项的搜索框。原生 AppKit 应用通过 `NSApplication.helpMenu` 指定帮助菜单。macOS 上 ⌘` 的窗口切换在 Electron 3 至 12 期间失效。
 - INPUT-02：拖动区域不向网页派发指针事件，点击自绘标题栏不会自动关闭已打开的菜单，需要另行处理。
@@ -708,7 +711,7 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
 - TASK-08、TASK-13：检查 `backgroundThrottling` 设置、隐藏时的渲染循环，以及多个渲染进程的常驻内存。`app.getAppMetrics()` 给出每个进程的类型、CPU 和内存，可用来实现应用内的进程列表。其中 `cpu.idleWakeupsPerSecond` 在 Windows 上始终为 0，首次调用也为 0，不能据此判断 Windows 上没有无效唤醒。
 - TASK-18：`BaseWindow` 关闭时不销毁其中 `WebContentsView` 的 `webContents`，需显式关闭，否则内存泄漏。
 - TASK-19：`powerMonitor` 提供 `on-battery`、`on-ac`、`speed-limit-change`（macOS、Windows）和 `thermal-state-change`（macOS）事件，Linux 上改读 Power Profile Monitor portal。用户发起的长任务在渲染进程中执行时，窗口隐藏后的计时器节流（`backgroundThrottling`）会使它变慢，长任务放到工作线程或辅助进程中执行。macOS 双显卡机型上，Chromium 创建 WebGL 上下文会切到独立显卡，上下文销毁后检查是否已切回。
-- NETWORK-01：`net.fetch` 使用 Chromium 网络栈并跟随系统代理，Node.js 的 `fetch` 不使用系统代理；两者混用时代理行为不一致。`net.fetch` 从默认会话发出请求，其他会话用 `ses.fetch()`。设置 `NODE_USE_ENV_PROXY` 或 `--use-env-proxy` 后，Node.js 读取代理环境变量（`fetch` 从 v22.21.0 和 v24.0.0 起），以所用 Electron 版本内嵌的 Node.js 为准。
+- NETWORK-01：`net.fetch` 使用 Chromium 网络栈并跟随系统代理，Node.js 的 `fetch` 不使用系统代理；两者混用时代理行为不一致。`net.fetch` 从默认会话发出请求，其他会话用 `ses.fetch()`。设置 `NODE_USE_ENV_PROXY` 或 `--use-env-proxy` 后，Node.js 读取代理环境变量（`fetch` 从 v22.21.0 和 v24.0.0 起），以所用 Electron 版本内嵌的 Node.js 为准。`app` 的 `login` 事件默认取消所有认证，包括代理认证（`authInfo.isProxy`）。处理这一事件才能提供凭据，`firstAuthAttempt` 为假表示上次的凭据已被拒绝。使用 Node.js 网络栈的辅助进程和命令行入口不经过这一事件，需在需要认证的代理后单独测试。
 - NETWORK-08：`net` 和 `net.fetch` 走 Chromium 网络栈，主进程中 Node 的 `https` 和 `fetch` 走 Node 网络栈。两者的根证书来源分别核对，不假定相同。Node 一侧见通用一节的 NETWORK-08。
 - SYSTEM-01：经 Squirrel 的 `Update.exe` 启动的 Electron 应用，给 `Update.exe` 设置名称、发布者和图标，否则启动项显示为"Update"。Windows 上查询登录项时，传入与 `setLoginItemSettings` 相同的 `path` 和 `args`。`openAtLogin` 只核对注册的命令。系统是否允许启动，看 `executableWillLaunchAtLogin` 或匹配项的 `launchItems[].enabled`。其中 `executableWillLaunchAtLogin` 忽略 `args`，同一可执行文件的其他启动项也会使它为真。
 - SYSTEM-02：Linux 托盘依赖 StatusNotifierItem，GNOME 默认不显示，需要 AppIndicator 扩展；提供无托盘时的替代入口。

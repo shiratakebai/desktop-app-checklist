@@ -66,6 +66,7 @@ This file lists the sources behind the items in [checklist.md](checklist.md), ch
 - [bama · design-rules.md](https://github.com/daveebbelaar/bama/blob/22dc792ea040a35270c219c669f626594267aa1f/skills/design/mac-design/design-rules.md#L131): expanding all levels of a tree from the keyboard. Items: `A11Y-01`.
 - [swiftui-macos-skill · accessibility.md](https://github.com/kageroumado/swiftui-macos-skill/blob/35dd9e51bc4223be7d7ea98733369e2054bcbd2f/skills/swiftui-macos/references/accessibility.md#L124-L126): moving focus to a newly created object. Items: `A11Y-02`.
 - [cross-platform-app-checklist · display.md](https://github.com/agentx-icu/cross-platform-app-checklist/blob/4825c2398a4ffa6cd3507ac5295a76a07e7f71fd/references/display.md#L251-L280): flows that wait for `transitionend` stall when motion is reduced. Items: `A11Y-07`.
+- [W3C · CSS Color Adjustment Level 1](https://www.w3.org/TR/css-color-adjust-1/), [Microsoft · Contrast themes](https://learn.microsoft.com/en-us/windows/apps/design/accessibility/high-contrast-themes), [GitHub Desktop · #22949](https://github.com/desktop/desktop/issues/22949): forced colors remove shadows and background images, so focus and selection drawn only with them disappear. Items: `A11Y-05`.
 
 ## INPUT · Keyboard, mouse, IME, and clipboard
 
@@ -271,6 +272,7 @@ This file lists the sources behind the items in [checklist.md](checklist.md), ch
 - [Jan · Settings](https://docs.jan.ai/desktop/settings): turning off certificate verification offered as the remedy behind corporate proxies. Items: `NETWORK-08`.
 - [Zotero · Zotero data](https://www.zotero.org/support/zotero_data): newer remote changes can overwrite data restored locally. Items: `NETWORK-10`.
 - [mpv · Manual · --tls-ca-file](https://mpv.io/manual/stable/#options-tls-ca-file), [Raycast · Settings](https://manual.raycast.com/settings): adding a certificate authority instead of turning off certificate verification. Items: `NETWORK-08`.
+- [Electron · app `login` event](https://github.com/electron/electron/blob/v45.5.0/docs/api/app.md#event-login), [VS Code · #241683](https://github.com/microsoft/vscode/issues/241683), [Claude Code · #98631](https://github.com/anthropics/claude-code/issues/98631): authentication, including proxy authentication, is cancelled unless handled; a command-line entry point or a packaged desktop app fails behind an authenticating proxy. Items: `NETWORK-01`.
 
 ## SYSTEM · System integration
 
