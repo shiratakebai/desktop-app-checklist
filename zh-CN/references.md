@@ -273,6 +273,7 @@
 - [Zotero · Zotero data](https://www.zotero.org/support/zotero_data)：远端较新的变更可能覆盖本地恢复的数据。对应条目：`NETWORK-10`。
 - [mpv · Manual · --tls-ca-file](https://mpv.io/manual/stable/#options-tls-ca-file)、[Raycast · Settings](https://manual.raycast.com/settings)：添加证书颁发机构，而不是关闭证书验证。对应条目：`NETWORK-08`。
 - [Electron · app `login` event](https://github.com/electron/electron/blob/v45.5.0/docs/api/app.md#event-login)、[VS Code · #241683](https://github.com/microsoft/vscode/issues/241683)、[Claude Code · #98631](https://github.com/anthropics/claude-code/issues/98631)：未处理时包括代理认证在内的认证一律取消，命令行入口或打包的桌面应用在需要认证的代理后无法连接。对应条目：`NETWORK-01`。
+- [IETF · RFC 8446 §4.4.2](https://www.rfc-editor.org/rfc/rfc8446#section-4.4.2)、[Electron · app `select-client-certificate` event](https://github.com/electron/electron/blob/v45.7.0/docs/api/app.md#event-select-client-certificate)、[VS Code · #349895](https://github.com/microsoft/vscode/issues/349895)、[Mattermost Desktop · #3570](https://github.com/mattermost/desktop/issues/3570)：没有合适的证书时，客户端不带证书继续握手；不处理客户端证书请求的桌面应用无法连接，即使请求是可选的。对应条目：`NETWORK-08`。
 
 ## SYSTEM · 系统集成
 
@@ -442,6 +443,7 @@
 - [Microsoft · User-Mode Audio Components](https://learn.microsoft.com/en-us/windows/win32/coreaudio/user-mode-audio-components)：共享与独占访问对其他应用的影响。对应条目：`MEDIA-02`。
 - [Apple · Capturing screen content in macOS](https://developer.apple.com/documentation/screencapturekit/capturing-screen-content-in-macos)：窗口、应用与显示器的采集范围。对应条目：`MEDIA-05`。
 - [mpv · 手册 · --cursor-autohide](https://mpv.io/manual/stable/#options-cursor-autohide)、[IrfanView · Full screen properties](https://www.irfanview.net/help/guida/hlp_propertiesx_full_screen.htm)：一段无操作后隐藏指针，可只在全屏时隐藏；全屏中临时切换的显示选项不改写保存的设置。对应条目：`MEDIA-07`、`SETTINGS-05`。
+- [KDE · #526246](https://bugs.kde.org/show_bug.cgi?id=526246)、[OBS Studio · #14064](https://github.com/obsproject/obs-studio/pull/14064)：被采集的窗口关闭后，采集可能转到另一个从未选择的窗口。对应条目：`MEDIA-05`。
 
 ## TRANSFER · 传输结果的交付
 

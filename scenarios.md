@@ -165,9 +165,9 @@ Related items: HELP-07 Safe mode and self-recovery; HELP-05 Diagnostic logs and 
 
 ### S18 · Sign in, download, and update behind a proxy; cancel one authentication
 
-In a supported proxy environment, sign in, call the core API, load images, download a file, and check for updates, in that order. Behind a proxy that performs TLS inspection, with its root certificate deployed to the system, sign in, update, and install a plugin. Cancel a browser sign-in partway through, then complete a full sign-in. Behind a proxy that requires authentication, sign in, check for updates, and install a plugin from the interface and, where provided, from the command line, then cancel the proxy authentication prompt once.
+In a supported proxy environment, sign in, call the core API, load images, download a file, and check for updates, in that order. Behind a proxy that performs TLS inspection, with its root certificate deployed to the system, sign in, update, and install a plugin. Cancel a browser sign-in partway through, then complete a full sign-in. Behind a proxy that requires authentication, sign in, check for updates, and install a plugin from the interface and, where provided, from the command line, then cancel the proxy authentication prompt once. With no matching client certificate installed, connect from the interface and, where provided, from the command line to a server that requests an optional client certificate.
 
-Checkpoints: Every path goes through the proxy, and failures identify which service failed; after cancelling sign-in, the user returns to the original screen with input intact; after signing in, the user returns to the correct window and task; with the root certificate deployed to the system, sign-in, updates, and plugin installation connect without turning off certificate verification; behind the authenticating proxy, every entry point passes authentication, the message distinguishes a proxy authentication request from a lost connection, and after the prompt is cancelled it does not reappear for each pending request.
+Checkpoints: Every path goes through the proxy, and failures identify which service failed; after cancelling sign-in, the user returns to the original screen with input intact; after signing in, the user returns to the correct window and task; with the root certificate deployed to the system, sign-in, updates, and plugin installation connect without turning off certificate verification; behind the authenticating proxy, every entry point passes authentication, the message distinguishes a proxy authentication request from a lost connection, and after the prompt is cancelled it does not reappear for each pending request; when the client certificate request is optional and no matching certificate is installed, every entry point connects without one.
 
 Related items: NETWORK-05 Proxies and corporate networks; NETWORK-07 Sign-in return path; NETWORK-01 Connection state and proxies; NETWORK-08 Transport encryption and server identity
 
@@ -285,9 +285,9 @@ Related items: MEDIA-01 System media controls and now-playing information; MEDIA
 
 ### S33 · Confirm the capture source, then lose the capture target
 
-Select a muted or signal-less input, check the preview, then switch to a working input; capture a single window, close that window, then stop capturing.
+Select a muted or signal-less input, check the preview, then switch to a working input; capture a single window, close that window, watch the recording or the receiving side for a while, then stop capturing.
 
-Checkpoints: The missing signal is visible before starting; the actual capture state is shown throughout; the vanished window does not widen capture to the full screen; stopping releases the device.
+Checkpoints: The missing signal is visible before starting; the actual capture state is shown throughout; after the window closes, the output stays blank or capture ends, and no other window, application, or display appears in it unless the user picks a new target; stopping releases the device.
 
 Related items: MEDIA-03 Confirming the capture source; MEDIA-04 Actual capture state and stop control; MEDIA-05 Confirming the screen capture scope
 

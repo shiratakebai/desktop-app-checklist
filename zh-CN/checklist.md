@@ -323,7 +323,7 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
 - [ ] **NETWORK-05 代理与企业网络** · QoL — 可手动配置 HTTP / SOCKS5。自签名证书和受限网络有明确提示。代理设置可测试连接、可设不走代理的地址。多网卡环境下可指定出口网卡和 IP 协议族。帮助或管理员文档列出应用自身服务（更新、同步、遥测、扩展市场等）所用的域名及各自用途，并随版本更新。邮件服务器、接口地址等外部服务的设置同样可以当场测试连接，并显示具体的失败原因。跟随系统代理、各网络栈遵循代理和不改走直连见 NETWORK-01。
 - [ ] **NETWORK-06 流量与计费控制** · QoL — 大文件传输、后台更新和按流量计费的网络下，用户可控制触发条件。调用按量计费的服务（包括用户自带密钥调用的云端接口）时，用量和费用可以查看。估算值的标注见 TASK-13。用量可设上限，逼近上限时预警。自动触发的计费请求可以单独关闭。自动下载可以按内容类型和大小上限分别设置。
 - [ ] **NETWORK-07 登录回调** · 基线 — 使用第三方账号或单点登录时，登录页在系统浏览器或系统提供的认证界面中打开，网址可以核验。应用窗口内不出现索取其他服务密码的网页表单。通过浏览器登录后，返回原窗口和原任务，保留此前的输入。只接受与当前授权请求匹配的回调。处理取消、超时、回调失败、重复回调、多实例和账号选择等情况。
-- [ ] **NETWORK-08 传输加密与服务身份验证** · 基线 — 账号、私密内容和受保护服务通过验证服务身份的加密连接传输。证书验证失败时停止敏感操作并说明原因，不自动关闭验证继续发送凭据。服务身份按操作系统的证书信任库验证，组织部署到系统中的根证书无需在应用内另行配置即可生效。对特定服务固定了证书的连接不受此限，被 TLS 检查拦截时说明原因。无法使用系统信任库时，可以在应用内导入额外的根证书。用户手动信任的证书和主机例外集中列出，可以查看和逐项撤销。忽略证书错误的选项只作用于指定的主机。\
+- [ ] **NETWORK-08 传输加密与服务身份验证** · 基线 — 账号、私密内容和受保护服务通过验证服务身份的加密连接传输。证书验证失败时停止敏感操作并说明原因，不自动关闭验证继续发送凭据。服务身份按操作系统的证书信任库验证，组织部署到系统中的根证书无需在应用内另行配置即可生效。对特定服务固定了证书的连接不受此限，被 TLS 检查拦截时说明原因。无法使用系统信任库时，可以在应用内导入额外的根证书。用户手动信任的证书和主机例外集中列出，可以查看和逐项撤销。忽略证书错误的选项只作用于指定的主机。服务端要求客户端证书时，应用可以使用系统证书库中的证书。有多张可用证书时由用户选择，之后可以更换。证书请求是可选的，而本机没有合适证书或用户取消选择时，不带证书继续连接。\
   常见问题：公司代理环境中连接失败，应用自动关闭证书验证，此后账号凭据也通过该连接发送。
 - [ ] **NETWORK-09 IPv6 网络可用性** · 基线 — 在只有 IPv6 的网络中，登录、核心请求和下载正常工作，没有硬编码的 IPv4 地址依赖。\
   常见问题：登录正常，应用内下载却因硬编码的 IPv4 地址永久失败。
@@ -689,7 +689,7 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
 - MANAGED-02：Windows 上设置写入 `FOLDERID_RoamingAppData`，可重建的缓存、日志和索引写入 `FOLDERID_LocalAppData`。Linux 上可重建的缓存放在 `$XDG_CACHE_HOME`，不与配置放在一起。
 - COMPONENT-01：macOS 和 Linux 上从图形界面启动的进程不读取 shell 配置文件，PATH 只有系统默认值。可在启动时以交互登录 shell 运行一次取得用户环境（例如 `$SHELL -ilc env`），设置超时并缓存结果，同时允许用户指定工具路径。
 - COMPONENT-03：Windows 用带 `JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE` 的作业对象管理子进程；Linux 用 `prctl(PR_SET_PDEATHSIG)` 配合进程组；macOS 没有等价机制，由子进程监视父进程退出。子进程不得继承作业对象自身的句柄，因为作业对象的句柄全部关闭后 `JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE` 才会触发。`PR_SET_PDEATHSIG` 在创建子进程的线程退出时就会触发，不等整个父进程退出，因此由长期存在的线程创建子进程。
-- MEDIA-05：Linux 上 ScreenCast 门户的恢复令牌只能用一次，每次会话后换用新令牌。用户在选择器中取消时按取消处理，不报错。
+- MEDIA-05：Linux 上 ScreenCast 门户的恢复令牌只能用一次，每次会话后换用新令牌。用户在选择器中取消时按取消处理，不报错。PipeWire 的节点 ID 会被复用，被采集的窗口关闭后，按同一节点 ID 重新连接可能采集到另一个窗口。能取得节点的 serial 时，按 serial 选择流。
 
 **Electron / Chromium**
 
@@ -711,8 +711,8 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
 - TASK-08、TASK-13：检查 `backgroundThrottling` 设置、隐藏时的渲染循环，以及多个渲染进程的常驻内存。`app.getAppMetrics()` 给出每个进程的类型、CPU 和内存，可用来实现应用内的进程列表。其中 `cpu.idleWakeupsPerSecond` 在 Windows 上始终为 0，首次调用也为 0，不能据此判断 Windows 上没有无效唤醒。
 - TASK-18：`BaseWindow` 关闭时不销毁其中 `WebContentsView` 的 `webContents`，需显式关闭，否则内存泄漏。
 - TASK-19：`powerMonitor` 提供 `on-battery`、`on-ac`、`speed-limit-change`（macOS、Windows）和 `thermal-state-change`（macOS）事件，Linux 上改读 Power Profile Monitor portal。用户发起的长任务在渲染进程中执行时，窗口隐藏后的计时器节流（`backgroundThrottling`）会使它变慢，长任务放到工作线程或辅助进程中执行。macOS 双显卡机型上，Chromium 创建 WebGL 上下文会切到独立显卡，上下文销毁后检查是否已切回。
-- NETWORK-01：`net.fetch` 使用 Chromium 网络栈并跟随系统代理，Node.js 的 `fetch` 不使用系统代理；两者混用时代理行为不一致。`net.fetch` 从默认会话发出请求，其他会话用 `ses.fetch()`。设置 `NODE_USE_ENV_PROXY` 或 `--use-env-proxy` 后，Node.js 读取代理环境变量（`fetch` 从 v22.21.0 和 v24.0.0 起），以所用 Electron 版本内嵌的 Node.js 为准。`app` 的 `login` 事件默认取消所有认证，包括代理认证（`authInfo.isProxy`）。处理这一事件才能提供凭据，`firstAuthAttempt` 为假表示上次的凭据已被拒绝。使用 Node.js 网络栈的辅助进程和命令行入口不经过这一事件，需在需要认证的代理后单独测试。
-- NETWORK-08：`net` 和 `net.fetch` 走 Chromium 网络栈，主进程中 Node 的 `https` 和 `fetch` 走 Node 网络栈。两者的根证书来源分别核对，不假定相同。Node 一侧见通用一节的 NETWORK-08。
+- NETWORK-01：`net.fetch` 使用 Chromium 网络栈并跟随系统代理，Node.js 的 `fetch` 不使用系统代理；两者混用时代理行为不一致。`net.fetch` 从默认会话发出请求，其他会话用 `ses.fetch()`。设置 `NODE_USE_ENV_PROXY` 或 `--use-env-proxy` 后，Node.js 读取代理环境变量（`fetch` 从 v22.21.0 和 v24.0.0 起），以所用 Electron 版本内嵌的 Node.js 为准。`app` 的 `login` 事件接收网页内容和设了 `respondToAuthRequestsFromMainProcess: true` 的 utility process 的认证请求。处理函数调用 `event.preventDefault()` 并把凭据传给回调，否则所有认证都被取消，包括代理认证（`authInfo.isProxy`）。`firstAuthAttempt` 为假表示上次的凭据已被拒绝。主进程用 `net.request` 发出的请求触发请求自身的 `login` 事件，该事件没有监听器时取消认证。`net.fetch` 没有 `login` 事件，无法向它提供需要用户输入的凭据。使用 Node.js 网络栈的辅助进程和命令行入口不经过以上任何事件。这些路径分别在需要认证的代理后测试。
+- NETWORK-08：`net` 和 `net.fetch` 走 Chromium 网络栈，主进程中 Node 的 `https` 和 `fetch` 走 Node 网络栈。两者的根证书来源分别核对，不假定相同。Node 一侧见通用一节的 NETWORK-08。未处理 `select-client-certificate` 时，Electron 发送证书库中的第一张证书。处理函数调用 `event.preventDefault()`，有多张符合条件的证书时让用户选择。Electron 44 之前，主进程的 `net.request` 和 `net.fetch` 遇到服务端请求客户端证书，即使请求是可选的，也以 `ERR_SSL_CLIENT_AUTH_CERT_NEEDED` 失败。未设 `respondToAuthRequestsFromMainProcess: true` 的 utility process 不带证书继续，也不触发该事件。
 - SYSTEM-01：经 Squirrel 的 `Update.exe` 启动的 Electron 应用，给 `Update.exe` 设置名称、发布者和图标，否则启动项显示为"Update"。Windows 上查询登录项时，传入与 `setLoginItemSettings` 相同的 `path` 和 `args`。`openAtLogin` 只核对注册的命令。系统是否允许启动，看 `executableWillLaunchAtLogin` 或匹配项的 `launchItems[].enabled`。其中 `executableWillLaunchAtLogin` 忽略 `args`，同一可执行文件的其他启动项也会使它为真。
 - SYSTEM-02：Linux 托盘依赖 StatusNotifierItem，GNOME 默认不显示，需要 AppIndicator 扩展；提供无托盘时的替代入口。
 - SYSTEM-04：检查 `globalShortcut.register` 的返回值；快捷键已被占用时注册失败，且不抛出异常。Electron 应用的 `.desktop` 标识无效时，GNOME 会静默拒绝全部绑定，这与 SYSTEM-17 中的应用身份是同一项配置。

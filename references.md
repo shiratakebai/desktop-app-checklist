@@ -273,6 +273,7 @@ This file lists the sources behind the items in [checklist.md](checklist.md), ch
 - [Zotero · Zotero data](https://www.zotero.org/support/zotero_data): newer remote changes can overwrite data restored locally. Items: `NETWORK-10`.
 - [mpv · Manual · --tls-ca-file](https://mpv.io/manual/stable/#options-tls-ca-file), [Raycast · Settings](https://manual.raycast.com/settings): adding a certificate authority instead of turning off certificate verification. Items: `NETWORK-08`.
 - [Electron · app `login` event](https://github.com/electron/electron/blob/v45.5.0/docs/api/app.md#event-login), [VS Code · #241683](https://github.com/microsoft/vscode/issues/241683), [Claude Code · #98631](https://github.com/anthropics/claude-code/issues/98631): authentication, including proxy authentication, is cancelled unless handled; a command-line entry point or a packaged desktop app fails behind an authenticating proxy. Items: `NETWORK-01`.
+- [IETF · RFC 8446 §4.4.2](https://www.rfc-editor.org/rfc/rfc8446#section-4.4.2), [Electron · app `select-client-certificate` event](https://github.com/electron/electron/blob/v45.7.0/docs/api/app.md#event-select-client-certificate), [VS Code · #349895](https://github.com/microsoft/vscode/issues/349895), [Mattermost Desktop · #3570](https://github.com/mattermost/desktop/issues/3570): without a suitable certificate the client continues the handshake without one; desktop applications that do not handle a client certificate request fail to connect, even when the request is optional. Items: `NETWORK-08`.
 
 ## SYSTEM · System integration
 
@@ -442,6 +443,7 @@ This file lists the sources behind the items in [checklist.md](checklist.md), ch
 - [Microsoft · User-Mode Audio Components](https://learn.microsoft.com/en-us/windows/win32/coreaudio/user-mode-audio-components): how shared and exclusive access affect other applications. Items: `MEDIA-02`.
 - [Apple · Capturing screen content in macOS](https://developer.apple.com/documentation/screencapturekit/capturing-screen-content-in-macos): capture scope by window, application, or display. Items: `MEDIA-05`.
 - [mpv · Manual · --cursor-autohide](https://mpv.io/manual/stable/#options-cursor-autohide), [IrfanView · Full screen properties](https://www.irfanview.net/help/guida/hlp_propertiesx_full_screen.htm): hiding the pointer after a period of inactivity, optionally only in full screen; temporary display options in full screen do not change the saved option. Items: `MEDIA-07`, `SETTINGS-05`.
+- [KDE · #526246](https://bugs.kde.org/show_bug.cgi?id=526246), [OBS Studio · #14064](https://github.com/obsproject/obs-studio/pull/14064): after a captured window closes, capture can switch to another window that was never selected. Items: `MEDIA-05`.
 
 ## TRANSFER · Delivering transfer results
 
