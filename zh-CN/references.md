@@ -38,6 +38,7 @@
 - [Microsoft · CalculatePopupWindowPosition](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-calculatepopupwindowposition)：计算弹出窗口的位置，使其在桌面上完整可见。对应条目：`DISPLAY-04`。
 - [Microsoft · Text scaling](https://learn.microsoft.com/en-us/windows/apps/develop/input/text-scaling)、[Flutter · settings_plugin.cc](https://github.com/flutter/flutter/blob/e36b37012875b78fd8636d46b2ca68747d3b5800/engine/src/flutter/shell/platform/windows/settings_plugin.cc#L117-L130)：Windows 的文字大小设置独立于显示缩放，DirectWrite 和 GDI 不会自动跟随。对应条目：`DISPLAY-06`。
 - [Qt Forum · Windows text size](https://forum.qt.io/post/604360)：Qt Widgets 中只有标题栏和菜单随 Windows 的文字大小设置变大。对应条目：`DISPLAY-06`。
+- [Microsoft Learn · ICC profile behavior with Advanced Color](https://learn.microsoft.com/en-us/windows/win32/wcs/advanced-color-icc-profiles)、[ImageGlass · #2385](https://github.com/d2phap/ImageGlass/issues/2385)、[mpv · 62f1494](https://github.com/mpv-player/mpv/commit/62f1494661b362eac02e7d6c2f9173f53c0f278f)：开启自动颜色管理后，显示器配置文件的行为改变，做色彩管理的看图和播放软件因此被限制在 sRGB 或被重复色调映射。对应条目：`DISPLAY-10`。
 
 ## TYPO · 字体与文本
 
@@ -66,7 +67,9 @@
 - [bama · design-rules.md](https://github.com/daveebbelaar/bama/blob/22dc792ea040a35270c219c669f626594267aa1f/skills/design/mac-design/design-rules.md#L131)：用键盘一次展开树的全部层级。对应条目：`A11Y-01`。
 - [swiftui-macos-skill · accessibility.md](https://github.com/kageroumado/swiftui-macos-skill/blob/35dd9e51bc4223be7d7ea98733369e2054bcbd2f/skills/swiftui-macos/references/accessibility.md#L124-L126)：焦点移到新建的对象。对应条目：`A11Y-02`。
 - [cross-platform-app-checklist · display.md](https://github.com/agentx-icu/cross-platform-app-checklist/blob/4825c2398a4ffa6cd3507ac5295a76a07e7f71fd/references/display.md#L251-L280)：减少动效后，等待 `transitionend` 的流程停住不动。对应条目：`A11Y-07`。
-- [W3C · CSS Color Adjustment Level 1](https://www.w3.org/TR/css-color-adjust-1/)、[Microsoft · Contrast themes](https://learn.microsoft.com/en-us/windows/apps/design/accessibility/high-contrast-themes)、[GitHub Desktop · #22949](https://github.com/desktop/desktop/issues/22949)：强制颜色模式去掉阴影和背景图，只靠它们表示的焦点和选中随之消失。对应条目：`A11Y-05`。
+- [W3C · CSS Color Adjustment Level 1](https://www.w3.org/TR/css-color-adjust-1/)、[Microsoft · Contrast themes](https://learn.microsoft.com/en-us/windows/apps/design/accessibility/high-contrast-themes)、[GitHub Desktop · #22949](https://github.com/desktop/desktop/issues/22949)：强制颜色模式去掉阴影和大部分背景图，只靠它们表示的焦点和选中随之消失。对应条目：`A11Y-05`。
+- [Apple · accessibilityDisplayShouldIncreaseContrast](https://developer.apple.com/documentation/appkit/nsworkspace/accessibilitydisplayshouldincreasecontrast)、[XDG Desktop Portal · Settings](https://flatpak.github.io/xdg-desktop-portal/docs/doc-org.freedesktop.portal.Settings.html)：macOS 和 Linux 向应用提供高对比度和减少动态效果的设置。对应条目：`A11Y-05`、`A11Y-07`。
+- [Apple · AXAnimatedImagesEnabled()](https://developer.apple.com/documentation/accessibility/axanimatedimagesenabled())、[Electron · systemPreferences v45.5.0](https://github.com/electron/electron/blob/v45.5.0/docs/api/system-preferences.md)：macOS 14 新增动态图像的系统设置，应用可以读取并遵循。对应条目：`A11Y-07`。
 
 ## INPUT · 键盘、鼠标、输入法与剪贴板
 
@@ -119,6 +122,8 @@
 - [Flutter · #153895](https://github.com/flutter/flutter/issues/153895)：在 macOS 的重音字符面板中按方向键和 Esc 后出现多余字符。对应条目：`INPUT-26`。
 - [Apple HIG · Context menus](https://developer.apple.com/design/human-interface-guidelines/context-menus)：键盘快捷键显示在主菜单中，不显示在右键菜单中。对应条目：`INPUT-03`。
 - [Audacity · Errors FAQ](https://manual.audacityteam.org/man/faq_errors.html)：不同类型的音轨之间不能粘贴。对应条目：`INPUT-10`。
+- [freedesktop · Clipboard Manager](https://www.freedesktop.org/wiki/ClipboardManager/)、[Electron · #54645](https://github.com/electron/electron/issues/54645)：X11 上剪贴板内容要交给剪贴板管理器才能在应用退出后保留，Wayland 下写入可能失败且不报错。对应条目：`INPUT-10`。
+- [Electron · app.configureWebAuthn v45.7.0](https://github.com/electron/electron/blob/v45.7.0/docs/api/app.md)、[Atlassian · TRELLO-1899](https://jira.atlassian.com/browse/TRELLO-1899)、[Microsoft Entra · Passkeys from external identity providers](https://techcommunity.microsoft.com/blog/microsoft-entra-blog/sign-in-to-microsoft-apps-with-passkeys-from-external-identity-providers/4556448)：没有平台认证器的内嵌登录视图停在通行密钥验证，改在系统浏览器中登录后解决。对应条目：`INPUT-19`。
 
 ## WINDOW · 窗口
 
@@ -139,6 +144,7 @@
 - [Tauri · plugins-workspace PR #3592](https://github.com/tauri-apps/plugins-workspace/pull/3592)：第二个实例转交请求前允许已运行的实例来到前台。对应条目：`WINDOW-08`。
 - [GNOME HIG · Tabs](https://developer.gnome.org/hig/patterns/nav/tabs.html)：同名文档以所在文件夹区分。对应条目：`WINDOW-07`、`WINDOW-14`。
 - [Tauri · #6310](https://github.com/tauri-apps/tauri/issues/6310)：GNOME 上经全局快捷键或托盘显示的窗口，要先点一下才能输入。对应条目：`WINDOW-08`、`WINDOW-10`。
+- [wayland-protocols · xdg-session-management 1.48](https://gitlab.freedesktop.org/wayland/wayland-protocols/-/tree/1.48/staging/xdg-session-management)、[KWin · !7475](https://invent.kde.org/plasma/kwin/-/merge_requests/7475)、[Firefox · Bug 2022183](https://bugzilla.mozilla.org/show_bug.cgi?id=2022183)：Wayland 上窗口状态由合成器恢复，合成器可以只恢复会话的一部分。对应条目：`WINDOW-01`。
 
 ## APPEARANCE · 外观
 
@@ -274,6 +280,7 @@
 - [mpv · Manual · --tls-ca-file](https://mpv.io/manual/stable/#options-tls-ca-file)、[Raycast · Settings](https://manual.raycast.com/settings)：添加证书颁发机构，而不是关闭证书验证。对应条目：`NETWORK-08`。
 - [Electron · app `login` event](https://github.com/electron/electron/blob/v45.5.0/docs/api/app.md#event-login)、[VS Code · #241683](https://github.com/microsoft/vscode/issues/241683)、[Claude Code · #98631](https://github.com/anthropics/claude-code/issues/98631)：未处理时包括代理认证在内的认证一律取消，命令行入口或打包的桌面应用在需要认证的代理后无法连接。对应条目：`NETWORK-01`。
 - [IETF · RFC 8446 §4.4.2](https://www.rfc-editor.org/rfc/rfc8446#section-4.4.2)、[Electron · app `select-client-certificate` event](https://github.com/electron/electron/blob/v45.7.0/docs/api/app.md#event-select-client-certificate)、[VS Code · #349895](https://github.com/microsoft/vscode/issues/349895)、[Mattermost Desktop · #3570](https://github.com/mattermost/desktop/issues/3570)：没有合适的证书时，客户端不带证书继续握手；不处理客户端证书请求的桌面应用无法连接，即使请求是可选的。对应条目：`NETWORK-08`。
+- [GLib · GNetworkMonitor:network-metered](https://docs.gtk.org/gio/property.NetworkMonitor.network-metered.html)、[Microsoft Learn · OneDrive group policy](https://learn.microsoft.com/en-us/sharepoint/use-group-policy)、[Nextcloud Desktop · #6611](https://github.com/nextcloud/desktop/issues/6611)：系统会报告按流量计费的网络，同步客户端在这类网络上暂停并通知用户，用户可以选择继续。对应条目：`NETWORK-06`。
 
 ## SYSTEM · 系统集成
 
@@ -310,6 +317,9 @@
 - [exelban/stats · Issue #2807](https://github.com/exelban/stats/issues/2807)：桌面小组件停在旧值，菜单栏正常。对应条目：`SYSTEM-21`。
 - [XDG Desktop Portal · GlobalShortcuts](https://flatpak.github.io/xdg-desktop-portal/docs/doc-org.freedesktop.portal.GlobalShortcuts.html)：桌面返回实际绑定的快捷键。对应条目：`SYSTEM-04`。
 - [Microsoft · Message duration](https://learn.microsoft.com/en-us/windows/win32/winauto/message-duration)：通知显示时长的系统设置。对应条目：`SYSTEM-16`。
+- [Apple HIG · App icons](https://developer.apple.com/design/human-interface-guidelines/app-icons)、[Microsoft Learn · Construct your Windows app's icon](https://learn.microsoft.com/en-us/windows/apps/design/style/iconography/app-icon-construction)、[heise · Icons in macOS 26](https://heise.de/-11075561)：不符合平台外形或缺少主题变体的图标会被系统垫上底板。对应条目：`SYSTEM-07`。
+- [KDE · #436388](https://bugs.kde.org/show_bug.cgi?id=436388)、[Electron · webContents](https://github.com/electron/electron/blob/main/docs/api/web-contents.md)：所选的页码范围被忽略，打印出整份文档。对应条目：`SYSTEM-09`。
+- [Electron · #56066](https://github.com/electron/electron/issues/56066)：Linux 上全局菜单服务消失后，窗口菜单栏没有恢复。对应条目：`SYSTEM-11`。
 
 ## INSTALL · 安装、更新与卸载
 
@@ -337,6 +347,7 @@
 - [Microsoft · Administrator protection](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/administrator-protection/)：提权使用单独的用户配置，映射的驱动器和单点登录不可用。对应条目：`INSTALL-13`。
 - [Apple · Upcoming changes to Rosetta support](https://developer.apple.com/news/?id=w5ngl9k2)、[macOS 26 Release Notes](https://developer.apple.com/documentation/macos-release-notes/macos-26-release-notes)、[Microsoft · WMIC removal](https://support.microsoft.com/en-us/topic/windows-management-instrumentation-command-line-wmic-removal-from-windows-e9e83c7f-4992-477f-ba1d-96f694b8665d)：兼容层的停用与系统自带工具的移除。对应条目：`INSTALL-11`、`INSTALL-09`。
 - [Microsoft · Smart App Control](https://learn.microsoft.com/en-us/windows/apps/develop/smart-app-control/overview)、[What is Smart App Control](https://support.microsoft.com/en-us/topic/what-is-smart-app-control-285ea03d-fa88-4d56-882e-6698afdb7003)、[Apple · Safely open apps on your Mac](https://support.apple.com/en-us/102445)、[Updates to runtime protection in macOS Sequoia](https://developer.apple.com/news/?id=saqachfa)：系统如何拦截未签名的代码，以及用户如何放行。对应条目：`INSTALL-12`。
+- [Windows IT Pro Blog · A unified future for app updates](https://techcommunity.microsoft.com/blog/windows-itpro-blog/introducing-a-unified-future-for-app-updates-on-windows/4416354)、[microsoft/windows-uop](https://github.com/microsoft/windows-uop/blob/8278913d76a077dd82dd04db843f89b044e7a8c1/README.md)：自行更新的 Windows 应用可以把更新的安排交给系统。对应条目：`INSTALL-03`。
 
 ## PRIVACY · 权限、账号与隐私
 
@@ -358,6 +369,8 @@
 - [Telegram · FAQ](https://telegram.org/faq)：活动会话可以查看，并可从其他设备结束。对应条目：`PRIVACY-05`。
 - [Clibor · 设置](https://chigusa-web.com/clibor/howto/settings/)、[Q&A](https://chigusa-web.com/clibor/qa/receiving-data-in-history/)：延迟入库，以及历史中留下的占位文本。对应条目：`PRIVACY-10`。
 - [Quicker · 常见问题](https://getquicker.net/KC/Manual/Doc/faq)、[秀丸エディタ · トラブル対策](https://help.maruo.co.jp/hidemaru/html/070_Env_Trouble.html)：与其他剪贴板监视程序的冲突，以及切换监视方式。对应条目：`PRIVACY-10`。
+- [Microsoft Learn · Recall for developers](https://learn.microsoft.com/en-us/windows/apps/develop/windows-integration/recall/)、[Microsoft Learn · SetWindowDisplayAffinity](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setwindowdisplayaffinity)、[Signal · By default, Signal doesn't Recall](https://signal.org/blog/signal-doesnt-recall/)、[Brave · Blocking Recall](https://brave.com/privacy-updates/35-block-recall/)、[Electron · setContentProtection v45.7.0](https://github.com/electron/electron/blob/v45.7.0/docs/api/browser-window.md)：把窗口排除在截屏之外也能挡住 Recall，但可能影响辅助软件和远程协助，各平台能做到的范围也不同。对应条目：`PRIVACY-07`。
+- [Apple · builtInSensorInaccessible](https://developer.apple.com/documentation/localauthentication/laenvironment/mechanismbiometry/builtinsensorinaccessible)、[Cryptomator · #4220](https://github.com/cryptomator/cryptomator/issues/4220)、[Electron · #37889](https://github.com/electron/electron/issues/37889)：合盖时内置生物识别传感器不可用，只用生物识别的解锁选项从设置中消失。对应条目：`PRIVACY-13`。
 
 ## HELP · 帮助、反馈与诊断
 
@@ -444,6 +457,7 @@
 - [Apple · Capturing screen content in macOS](https://developer.apple.com/documentation/screencapturekit/capturing-screen-content-in-macos)：窗口、应用与显示器的采集范围。对应条目：`MEDIA-05`。
 - [mpv · 手册 · --cursor-autohide](https://mpv.io/manual/stable/#options-cursor-autohide)、[IrfanView · Full screen properties](https://www.irfanview.net/help/guida/hlp_propertiesx_full_screen.htm)：一段无操作后隐藏指针，可只在全屏时隐藏；全屏中临时切换的显示选项不改写保存的设置。对应条目：`MEDIA-07`、`SETTINGS-05`。
 - [KDE · #526246](https://bugs.kde.org/show_bug.cgi?id=526246)、[OBS Studio · #14064](https://github.com/obsproject/obs-studio/pull/14064)：被采集的窗口关闭后，采集可能转到另一个从未选择的窗口。对应条目：`MEDIA-05`。
+- [BigBlueButton · #25622](https://github.com/bigbluebutton/bigbluebutton/issues/25622)、[Voxtype · #556](https://github.com/peteonrails/voxtype/issues/556)：焦点或修饰键变化、输入设备重新枚举后，松开按住说话键麦克风仍然开着。对应条目：`MEDIA-04`。
 
 ## TRANSFER · 传输结果的交付
 
@@ -457,6 +471,6 @@
 - **Tauri**：[Security](https://v2.tauri.app/security/)、[Capabilities](https://v2.tauri.app/security/capabilities/)。对应条目：`TRUST-07`。
 - **Qt**：[QSaveFile](https://doc.qt.io/qt-6/qsavefile.html)、[QFileSystemWatcher](https://doc.qt.io/qt-6/qfilesystemwatcher.html)、[Qt::TimerType](https://doc.qt.io/qt-6/qt.html#TimerType-enum)。对应条目：`DATA-06`、`DATA-07`、`TASK-08`。
 - **Apple**：[Updating helper executables from earlier versions of macOS](https://developer.apple.com/documentation/servicemanagement/updating-helper-executables-from-earlier-versions-of-macos)、[Configuring the hardened runtime](https://developer.apple.com/documentation/xcode/configuring-the-hardened-runtime)、[NSApplication.helpMenu](https://developer.apple.com/documentation/appkit/nsapplication/helpmenu)、[Mac keyboard shortcuts](https://support.apple.com/102650)、[ProcessInfo](https://developer.apple.com/documentation/foundation/processinfo)、[macOS 27 Release Notes](https://developer.apple.com/documentation/macos-release-notes/macos-27-release-notes)。对应条目：`SYSTEM-01`、`INSTALL-09`、`INPUT-01`、`SYSTEM-02`、`TASK-19`、`INPUT-09`、`INPUT-10`、`INSTALL-11`。
-- **Node.js**：[Enterprise network configuration](https://nodejs.org/learn/http/enterprise-network-configuration#certificate-authority-configuration)、[CLI v22.23.0](https://nodejs.org/download/release/v22.23.0/docs/api/cli.html#--use-system-ca)。对应条目：`NETWORK-08`。
+- **Node.js**：[Enterprise network configuration](https://nodejs.org/learn/http/enterprise-network-configuration)、[CLI v22.23.0](https://nodejs.org/download/release/v22.23.0/docs/api/cli.html#--use-system-ca)。对应条目：`NETWORK-01`、`NETWORK-08`。
 - **Python**：[ssl](https://docs.python.org/3.14/library/ssl.html#ssl.SSLContext.load_default_certs)、[truststore v0.10.4](https://github.com/sethmlarson/truststore/blob/v0.10.4/README.md)。对应条目：`NETWORK-08`。
 - **Java**：[JSSE Reference Guide](https://docs.oracle.com/en/java/javase/25/security/java-secure-socket-extension-jsse-reference-guide.html)。对应条目：`NETWORK-08`。

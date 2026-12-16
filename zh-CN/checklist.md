@@ -125,10 +125,10 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
 - [ ] **A11Y-03 辅助技术语义** · 基线 — 控件具备角色、状态和可相互区分的名称。无文字的图标按钮有可读的用途说明。带可见文字的控件，其无障碍名称与可见文字一致，以便语音控制用户按屏幕上的文字操作。自定义的树、表格、画布和编辑区提供导航方式或等效操作，虚拟化列表中的对象仍可定位。自绘的列表、树、表格、工具栏和标签栏各占一个 Tab 停靠，内部用方向键移动，Home 和 End 移到首项和末项，键入名称开头可定位到匹配项。树用右方向键展开、左方向键折叠或回到父级。再次进入时回到已选项。导出供他人阅读的文档时，在目标格式支持的范围内保留标题层级、阅读顺序、文字语言、链接和图片替代文字。会把内容转成图片或丢失这些结构的导出方式，在选择前说明。\
   常见问题：屏幕阅读器将整个工具栏读作"按钮、按钮、按钮"。
 - [ ] **A11Y-04 状态变化可播报** · 基线 — 保存失败、任务完成、校验错误可被辅助技术获知，且不重复打断。流式输出不逐字播报，完成后的内容可稳定导航和复制。
-- [ ] **A11Y-05 对比度与高对比度模式** · 基线 — 文字、焦点指示和关键控件满足产品选定的对比度标准。遵循系统高对比度模式。在系统的对比度主题或强制颜色模式下，焦点、选中项和控件边界仍然可见，不只靠会被系统去掉或替换的阴影、背景图和背景色来区分。运行中切换主题后立即生效。\
+- [ ] **A11Y-05 对比度与高对比度模式** · 基线 — 文字、焦点指示和关键控件满足产品选定的对比度标准。遵循系统的高对比度设置（Windows 的对比度主题、macOS 的"增强对比度"、GNOME 的高对比度）。在这些设置下，焦点、选中项和控件边界仍然可见。运行中更改这些设置后立即生效。\
   常见问题：开启 Windows 对比度主题后，下拉列表中获得焦点的一项与其他项看起来一样，因为焦点只用背景色表示，焦点轮廓又被关掉了。
 - [ ] **A11Y-06 不单独依赖颜色** · 基线 — 成功、失败、选中、差异和图表分类同时以文字、形状或图标表达。说明和错误提示不只用位置、形状、颜色或声音指代控件，同时写出控件的名称。
-- [ ] **A11Y-07 遵循减少动态效果设置** · QoL — 系统开启"减少动态效果"后，关闭大面积位移和缩放过渡。信息不只通过动画传达。非必要的自动播放、轮播和持续动态内容可以暂停。自绘的文本光标遵循系统的闪烁速率，系统设为不闪烁时保持常亮。动画被关闭或取消时，导航、按钮启用、焦点返回和进度显示照常完成。
+- [ ] **A11Y-07 遵循减少动态效果设置** · QoL — 系统开启"减少动态效果"后，关闭大面积位移和缩放过渡。信息不只通过动画传达。非必要的自动播放、轮播和持续动态内容可以暂停。系统关闭动态图像自动播放时（macOS），消息、文档和预览中的动图以静帧显示，由用户选择播放。自绘的文本光标遵循系统的闪烁速率，系统设为不闪烁时保持常亮。动画被关闭或取消时，导航、按钮启用、焦点返回和进度显示照常完成。
 - [ ] **A11Y-08 指针操作负担** · 基线 — 点击目标尺寸足够。拖动类操作（调整面板宽度、排序、移动对象、画布框选）有键盘、菜单或属性面板替代。需要精确数值或远距离日期时，滑块和日期选择器同时接受直接输入。不要求快速、精细或重复的动作。有时限的交互可延长时间。普通按钮在指针松开时触发，按下后移出目标再松开即取消。绘画、演奏等需要按下即响应的操作除外。操作按钮和必要说明不只在指针悬停时出现，键盘焦点和触屏同样能到达。悬停出现的说明在指针移入其中时不消失，遮挡其他内容时可在不移动指针或焦点的情况下关闭（例如按 Esc）。悬停或聚焦时出现的提示，在指针停留于触发元素或提示上、或焦点仍在触发元素上时一直显示，不按固定时长消失。
 - [ ] **A11Y-09 多感官等效** · 基线 — 必要的声音、视频和视觉提示按需提供字幕、文字记录或文字替代。仅以声音传达的信息有其他感知途径。配对、登录或初始化流程显示二维码时，同时提供可复制的文本或可手动输入的代码。
 - [ ] **A11Y-10 光敏风险与闪烁控制** · 基线 — 应用自身的提示和动效不做大面积快速闪烁。非必要的持续闪动可以停止。\
@@ -160,7 +160,7 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
 - [ ] **INPUT-17 浏览与激活分离** · QoL — 用方向键在列表、标签和预览间浏览时，不触发不可逆或有外部副作用的操作。预览随选择加载时，不阻塞继续浏览。加载延迟或流量开销明显时，改为按 Enter 或空格显式激活。连续浏览时在同一位置预览，开始编辑或显式保留后才固定为常驻标签。用 Esc 退出浏览或临时查找时，回到浏览前的选择和阅读位置。
 - [ ] **INPUT-18 输入约束与就地纠错** · 基线 — 表单说明必填项和格式要求。校验错误定位到具体字段并给出修正方式。修正时保留其他已填的有效输入。格式说明和示例在开始输入后仍可见，不只写在占位符中。同一流程中已填写的信息在后续步骤可带入，返回上一步再前进时已填内容保留。以尺寸、坐标、时长等数值为主的产品，数值框接受简单算式和单位（例如 `10cm + 3in`），无法计算时就地提示并保留原值。格式错误在离开字段或提交时提示，不在输入尚未完成时报错。自动格式化（例如插入分组符号）不移动插入点。分段输入框只在一段填满后才自动跳到下一段。电话、邮编等编号字段接受全角字符和有无连字符、空格的写法，保存前规范为所需格式。粘贴超长内容时提示，不静默截断。\
   常见问题：填完十个字段后只弹出"参数无效"，关闭弹窗后整个表单被清空。
-- [ ] **INPUT-19 可辅助完成的身份验证** · 基线 — 登录和验证流程接受凭据管理器的自动填充、粘贴完整密码和验证码。分格的验证码输入框接受整段粘贴。密码输入框可以切换显示明文，切换控件可用键盘操作。密码和 PIN 输入框获得焦点且大写锁定开启时，旁边显示提示，大写锁定关闭后提示随即消失。自绘的密码框在 macOS 上获得焦点时启用系统的安全输入，失去焦点或应用转入后台时解除。\
+- [ ] **INPUT-19 可辅助完成的身份验证** · 基线 — 登录和验证流程接受凭据管理器的自动填充、粘贴完整密码和验证码。分格的验证码输入框接受整段粘贴。密码输入框可以切换显示明文，切换控件可用键盘操作。密码和 PIN 输入框获得焦点且大写锁定开启时，旁边显示提示，大写锁定关闭后提示随即消失。自绘的密码框在 macOS 上获得焦点时启用系统的安全输入，失去焦点或应用转入后台时解除。登录页提供通行密钥或安全密钥时，应用内的网页视图能调出系统的通行密钥界面。内嵌视图做不到时，改在系统浏览器中完成登录，不停在等待界面。\
   常见问题：六位验证码分成六个输入框，粘贴只填入第一位，用户只能逐位抄写。
 - [ ] **INPUT-20 拼写检查与词典** `文本` · QoL — 面向自然语言写作的区域按所选语言提供拼写检查。可关闭、可选择词典、可管理个人词汇。校对语言与界面语言相互独立。用于多语言写作的产品，可同时启用多个词典，或为文档、段落、选中文字指定语言。\
   常见问题：英文界面下输入另一种语言，所有词都被标红，设置中既不能换语言也不能关闭。
@@ -321,7 +321,7 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
 - [ ] **NETWORK-03 离线边界** · 基线 — 离线或登录过期时，可用的数据和操作一目了然。已下载的缓存和本地历史可查看、可搜索。未提交的本地工作受到保护。本地数据不被全屏登录框阻挡。界面标明哪些内容来自缓存、可能不完整，以及离线期间哪些授权会过期。来自缓存或上次成功获取的数据标明获取时间。刷新失败时保留已有数据，同时标明未能更新，不显示为最新。行情、天气、位置等时效敏感的数据，标出的是数据本身的时间。可选账号的登录失效时，不需要账号的功能（检查公开更新、下载公开资源）照常进行，同时提示重新登录。
 - [ ] **NETWORK-04 待同步队列可见** · 基线 — 离线修改和待上传内容显示状态。退出前可看到尚未上传的内容。同步类产品提供活动记录，可以查到何时与哪台设备同步了哪些对象，以及哪些对象被跳过、原因是什么。因服务端存储配额、单个文件大小或文件数量上限而停止上传时，状态显示为受限而不是已同步，并说明原因、受影响的对象和解除办法。受限期间的本地修改保留在本机。限制解除后，此前被跳过的内容自动重新上传，无需重置同步。多设备同步时，每台设备有用户可改的名称，同步记录和冲突副本用这个名称标明来源。同步的确认、被拒绝的修改和删除见 NETWORK-10。
 - [ ] **NETWORK-05 代理与企业网络** · QoL — 可手动配置 HTTP / SOCKS5。自签名证书和受限网络有明确提示。代理设置可测试连接、可设不走代理的地址。多网卡环境下可指定出口网卡和 IP 协议族。帮助或管理员文档列出应用自身服务（更新、同步、遥测、扩展市场等）所用的域名及各自用途，并随版本更新。邮件服务器、接口地址等外部服务的设置同样可以当场测试连接，并显示具体的失败原因。跟随系统代理、各网络栈遵循代理和不改走直连见 NETWORK-01。
-- [ ] **NETWORK-06 流量与计费控制** · QoL — 大文件传输、后台更新和按流量计费的网络下，用户可控制触发条件。调用按量计费的服务（包括用户自带密钥调用的云端接口）时，用量和费用可以查看。估算值的标注见 TASK-13。用量可设上限，逼近上限时预警。自动触发的计费请求可以单独关闭。自动下载可以按内容类型和大小上限分别设置。
+- [ ] **NETWORK-06 流量与计费控制** · QoL — 大文件传输、后台更新和按流量计费的网络下，用户可控制触发条件。系统将网络标为按流量计费或低数据模式时，非紧急的后台同步、预加载和自动更新暂停或推迟，说明原因，用户可以选择仍然继续。调用按量计费的服务（包括用户自带密钥调用的云端接口）时，用量和费用可以查看。估算值的标注见 TASK-13。用量可设上限，逼近上限时预警。自动触发的计费请求可以单独关闭。自动下载可以按内容类型和大小上限分别设置。
 - [ ] **NETWORK-07 登录回调** · 基线 — 使用第三方账号或单点登录时，登录页在系统浏览器或系统提供的认证界面中打开，网址可以核验。应用窗口内不出现索取其他服务密码的网页表单。通过浏览器登录后，返回原窗口和原任务，保留此前的输入。只接受与当前授权请求匹配的回调。处理取消、超时、回调失败、重复回调、多实例和账号选择等情况。
 - [ ] **NETWORK-08 传输加密与服务身份验证** · 基线 — 账号、私密内容和受保护服务通过验证服务身份的加密连接传输。证书验证失败时停止敏感操作并说明原因，不自动关闭验证继续发送凭据。服务身份按操作系统的证书信任库验证，组织部署到系统中的根证书无需在应用内另行配置即可生效。对特定服务固定了证书的连接不受此限，被 TLS 检查拦截时说明原因。无法使用系统信任库时，可以在应用内导入额外的根证书。用户手动信任的证书和主机例外集中列出，可以查看和逐项撤销。忽略证书错误的选项只作用于指定的主机。服务端要求客户端证书时，应用可以使用系统证书库中的证书。有多张可用证书时由用户选择，之后可以更换。证书请求是可选的，而本机没有合适证书或用户取消选择时，不带证书继续连接。\
   常见问题：公司代理环境中连接失败，应用自动关闭证书验证，此后账号凭据也通过该连接发送。
@@ -341,7 +341,7 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
 - [ ] **SYSTEM-04 全局快捷键** `后台` `浮窗` · 基线 — 可配置、可关闭。检查系统返回的注册结果，分别显示"设置已启用"和"实际已生效"。能确定原因时才提示冲突，否则提供更换按键、重试或替代入口。前台窗口以管理员身份运行或启用了安全输入时热键失效，能检测到时说明原因和替代做法。已生效的热键或全局键鼠监听（例如鼠标手势）在运行中失效时状态随之更新，应用自动重新注册，并提供手动重新加载的入口。由桌面环境分配按键时（Wayland 全局快捷键门户），显示实际绑定的组合。双击修饰键类热键的间隔可调，期间按下其他键时不触发。应用内快捷键可以逐条设为全局生效。按前台情境暂停见 SYSTEM-15。
 - [ ] **SYSTEM-05 文件关联与打开方式** · 基线 — 用户可选择关联的文件类型。从外部打开文件时的窗口路由见 WINDOW-05。应用出现在系统的"打开方式"列表中。关联到本应用的每种文件类型有自己的文档图标和类型名称，在文件管理器的各种图标尺寸和深浅色主题下清晰可辨，与应用图标及其他类型区分得开，不显示为空白或通用图标。关联被其他程序接管或指向已移动、已卸载的副本时，可从应用内重新关联，或跳转到系统的默认应用设置。向外打开链接、邮件和文件时遵循用户设定的默认程序。
 - [ ] **SYSTEM-06 协议与深度链接** · 基线 — 支持的链接可定位到正确内容。校验参数，安全处理未知或恶意参数。外部参数不会被解释为额外命令、启动选项或文件操作。
-- [ ] **SYSTEM-07 任务栏与 Dock** · QoL — 图标和名称易于辨认。长任务在任务栏或 Dock 上显示进度。未读或待处理项以徽标显示，计数与清除见 SYSTEM-14。跳转列表或 Dock 菜单提供常用入口（Linux 视桌面环境而定）。图标在任务栏、Alt + Tab、开始菜单和文件关联等处的各种尺寸下清晰。应用可以在开始菜单和启动器中按名称和通用名称搜到（例如用"Markdown 编辑器"找到具体产品）。运行窗口与固定图标的归组见 SYSTEM-17。
+- [ ] **SYSTEM-07 任务栏与 Dock** · QoL — 图标和名称易于辨认。长任务在任务栏或 Dock 上显示进度。未读或待处理项以徽标显示，计数与清除见 SYSTEM-14。跳转列表或 Dock 菜单提供常用入口（Linux 视桌面环境而定）。图标在任务栏、Alt + Tab、开始菜单和文件关联等处的各种尺寸下清晰。图标符合平台的图标外形，在系统的各种图标外观下（macOS 的深色和着色图标，Windows 的浅色和深色主题）都可辨认，不被系统垫上底板。应用可以在开始菜单和启动器中按名称和通用名称搜到（例如用"Markdown 编辑器"找到具体产品）。运行窗口与固定图标的归组见 SYSTEM-17。
 - [ ] **SYSTEM-08 阻止睡眠** · 基线 — 仅在长时间渲染、大文件传输、播放、放映、同步或批量任务期间阻止系统空闲睡眠；暂停、失败、完成或退出时释放。该请求仅针对空闲睡眠，合盖、手动睡眠和关机照常进行。视频播放和放映期间同时阻止显示器关闭；音频播放、下载和同步只阻止系统睡眠，不让屏幕常亮。持久修改系统设置的情况见 SYSTEM-13。
 - [ ] **SYSTEM-09 共享、打印与系统服务** · QoL — 适用时接入系统分享、打印和快速预览；服务不可用或用户取消时正确处理。能接收文字、链接或文件的产品出现在系统分享面板的目标中，接收后定位到新建或更新的对象。打印前可确认目标、纸张和范围；区分已提交到系统队列与实际完成；失败后重试不重复提交。深色主题下打印内容时，使用适合纸张的浅色配色。复制为富文本时，配色可以与编辑区的主题分开选择。打印结果只包含内容，不包含工具栏、侧栏和按钮。
 - [ ] **SYSTEM-10 命令行入口** · QoL — 可从终端以 `app 文件` 或 `app .` 打开，`--help` 和 `--version` 可用。按产品的窗口模型转到合适的实例。需要新实例、等待完成或无界面执行时，参数和输出行为有文档说明。执行类自动化见 AUTOMATE。
@@ -389,7 +389,7 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
   常见问题：主程序通过了 SmartScreen，首次调用未签名的转码辅助程序时弹出"未知发布者"警告。
 - [ ] **INSTALL-13 以普通权限运行，按需提权** · 基线 — 主程序默认以普通权限运行，只有需要管理员权限的操作才单独提权，入口上标出提权标记（Windows 为盾牌图标），操作完成后回到普通权限。需要持续系统权限的部分放在服务或辅助进程中。以管理员身份运行时提示其副作用：Windows 下从未提权的程序（如资源管理器）拖入会被阻止；以另一个管理员账户运行时，配置写入该账户的目录；标准权限下映射的网络驱动器在提权进程中不可见；从本应用启动的程序同样以管理员身份运行。在 Windows 管理员保护下，提权进程使用单独的用户配置，写入用户设置和按用户安装的操作以普通权限完成，结果在普通会话中生效。\
   常见问题：整个程序以管理员身份运行，用户无法把资源管理器中的文件拖进窗口。
-- [ ] **INSTALL-14 服务端停用旧版本后的更新入口** `联网` · 基线 — 服务端因客户端版本过旧而拒绝登录或连接时，应用说明所需的最低版本，并提供无需登录、符合分发渠道的更新入口，更新由管理员负责时说明联系谁。设备无法升级而服务有网页版等替代入口时，应用指出该入口。
+- [ ] **INSTALL-14 服务端停用旧版本后的更新入口** `联网` · 基线 — 服务端因客户端版本过旧而拒绝登录或连接时，应用说明所需的最低版本，并提供无需登录、符合分发渠道的更新入口。更新由管理员负责时说明联系谁。设备无法升级而服务有网页版等替代入口时，应用指出该入口。
 
 ## PRIVACY · 权限、账号与隐私
 
@@ -399,7 +399,7 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
 - [ ] **PRIVACY-04 遥测透明、可关闭** · 基线 — 说明发送的内容和目的。默认值合理。当前状态可查看，可随时关闭。不携带用户内容的自发连接（更新检查、扩展列表、在线资源）同样列出用途和关闭方式，以本地工作为主的产品提供联网总开关。由服务端控制的功能实验与遥测分开说明，可查看当前生效的实验并退出。错误报告、使用统计和含用户内容的数据分别说明、分别开关，含用户内容的类别默认关闭。发送的数据可以在发送前预览或在发送后查看。采集范围扩大时重新征求同意，用户作出选择前不按扩大后的范围采集。支持扩展的产品，在联网总开关和遥测开关旁说明它们是否约束扩展。崩溃报告的内容与脱敏见 HELP-05。
 - [ ] **PRIVACY-05 退出与切换账号或工作区** `联网` · 基线 — 草稿、待同步内容、下载和本地缓存的归属明确。切换前可看到未完成的工作。退出或切换账号后，旧账号已安排的提醒被取消，已显示的通知被撤回，点击残留的旧通知不会打开旧账号的内容。小组件、系统控件和系统搜索中旧账号的内容一并移除，后台重建的索引不把它们写回。账号当前登录的设备和会话可以查看，显示设备名和最近活动时间。可从其他已登录的设备或账号网页结束某台设备上的登录。旧账号延迟响应的处理见 TASK-11。
 - [ ] **PRIVACY-06 账号数据的查看、导出与删除** `联网` · 基线 — 在应用内或账号网页可以查看、导出和删除账号数据。删除前说明删除哪些数据、保留哪些及保留多久、本机数据是否一并删除，以及能否撤回。
-- [ ] **PRIVACY-07 敏感内容的显示与复制** · QoL — 通知预览、小组件、系统控件、历史记录和分享界面中的敏感内容可隐藏。复制密码或令牌后的定时清除只清除应用自己写入的内容，保留用户之后复制的内容。可按需将其排除在系统剪贴板历史和云同步之外，并说明保护范围。有明确隐私需求的窗口可按平台能力排除在屏幕共享和窗口预览之外，并说明生效范围。搜索、运行等历史记录可分类清除，可设为退出时自动清除；停止记录不删除已有记录，清除有独立入口。应用锁见 PRIVACY-13。
+- [ ] **PRIVACY-07 敏感内容的显示与复制** · QoL — 通知预览、小组件、系统控件、历史记录和分享界面中的敏感内容可隐藏。复制密码或令牌后的定时清除只清除应用自己写入的内容，保留用户之后复制的内容。可按需将其排除在系统剪贴板历史和云同步之外，并说明保护范围。有明确隐私需求的窗口可按平台能力排除在屏幕共享、窗口预览和系统定时截屏功能之外，并说明生效范围。保护同时挡住用户自己的截图、远程协助或辅助软件时，说明这一点，并且保护可以关闭。搜索、运行等历史记录可分类清除，可设为退出时自动清除；停止记录不删除已有记录，清除有独立入口。应用锁见 PRIVACY-13。
 - [ ] **PRIVACY-08 云端处理透明** `联网` · 基线 — 用户知道哪些内容会离开设备、发送到何处，并可选择或停止。处理方和处理区域可识别；第三方组件的外传同样包含在说明和控制范围内。
 - [ ] **PRIVACY-09 本机服务与进程通信的访问边界** · 基线 — 应用内部的本机服务和进程间通信只接受预期调用方的连接：网页、局域网设备和同一计算机的其他用户无法借此读取数据或执行操作。启动时不触发防火墙提示。用户主动开启、供其他程序或设备调用的服务（本机 API、局域网共享），在开启处显示当前可访问的范围以及是否要求身份验证。扩大访问范围的选项（监听所有网卡、允许任意网页跨域访问）在开启前说明后果。在路由器上自动映射端口（UPnP、NAT-PMP）的功能可以关闭，设置旁说明外网因此可以连入。关闭该功能或退出应用时撤销映射。\
   常见问题：连接界面与下载引擎的服务监听所有网卡且无认证，局域网内其他设备可以添加任务。
@@ -409,7 +409,7 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
   常见问题：用户删除了文档中的姓名，导出的文件仍保留作者信息和带姓名的批注。
 - [ ] **PRIVACY-12 条款与隐私政策持续可访问** · 基线 — 用户在接受条款或提供数据前能阅读完整文本，之后可从应用内重新访问，并能识别适用的版本。\
   常见问题：隐私政策只在首次启动时弹出一次，关闭后再无入口。
-- [ ] **PRIVACY-13 应用锁的保护范围** · 基线 — 提供应用锁的产品，锁定时主窗口、副窗口、快捷面板、窗口预览、通知预览、小组件和系统搜索结果一并受保护。空闲时间按系统级输入计算。系统锁屏或睡眠时应用一并锁定，解锁后回到原工作位置。应用锁可以使用系统身份验证（Windows Hello、Touch ID）解锁。忘记应用锁密码时的恢复途径及其代价（例如是否清除本地数据）事先说明。连续输错被临时锁定时，显示剩余的等待时间。\
+- [ ] **PRIVACY-13 应用锁的保护范围** · 基线 — 提供应用锁的产品，锁定时主窗口、副窗口、快捷面板、窗口预览、通知预览、小组件和系统搜索结果一并受保护。空闲时间按系统级输入计算。系统锁屏或睡眠时应用一并锁定，解锁后回到原工作位置。应用锁可以使用系统身份验证（Windows Hello、Touch ID）解锁。生物识别传感器暂时不可用时（例如笔记本合盖使用），解锁回退到系统密码或应用锁密码。设置中仍显示已选的解锁方式，并说明当前不可用的原因。忘记应用锁密码时的恢复途径及其代价（例如是否清除本地数据）事先说明。连续输错被临时锁定时，显示剩余的等待时间。\
   常见问题：主窗口已锁定，但快捷面板仍显示最近的对话，任务栏预览也仍是锁定前的画面。
 - [ ] **PRIVACY-14 分享范围与收回** `联网` · 基线 — 能生成分享链接、邀请他人或发布到网页的产品，分享时和分享后都可查看当前的访问范围（指定的人、组织内、任何获得链接的人）和权限（查看、编辑、下载）。同一内容有多条访问途径（直接邀请、分享链接、发布到网页）时，在一处列出，并可逐条停止。分享可设期限，到期后链接失效。停止分享、链接到期或禁止下载时，说明对方已下载或已复制的副本不受影响。用户可以在一处查看自己向组织外或任何获得链接的人分享的全部内容。\
   常见问题：用户取消了"发布到网页"，以为文档已转为私有，但"获得链接的任何人可查看"仍然开启，此前转发的链接照样能打开。
@@ -568,7 +568,7 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
   常见问题：仅打开附件预览就独占了声卡，其他应用突然没有声音。
 - [ ] **MEDIA-03 采集前的来源确认** · QoL — 开始录音、录像或通话前，用户可通过电平、画面预览或试录确认所选设备确实有信号。\
   常见问题：设备列表选中了麦克风，录完一小时才发现采集的是没有信号的虚拟输入。
-- [ ] **MEDIA-04 实际采集状态与停止入口** · 基线 — 麦克风、摄像头、屏幕或系统音频正在被采集时，用户持续看到来源和状态，并可明确停止。停止后实际释放设备。用户从系统界面停止共享，或被共享的显示器断开时，应用中的状态随之变为已停止。\
+- [ ] **MEDIA-04 实际采集状态与停止入口** · 基线 — 麦克风、摄像头、屏幕或系统音频正在被采集时，用户持续看到来源和状态，并可明确停止。停止后实际释放设备。用户从系统界面停止共享，或被共享的显示器断开时，应用中的状态随之变为已停止。按住说话或按住录制在松开按键后结束，按住期间焦点或修饰键变化也不例外。输入设备断开等情况下，应用无法确认按键仍被按住时，临时采集随之结束，界面状态同步更新。\
   常见问题：界面显示已退出通话，辅助进程仍占用摄像头，指示灯持续亮着。
 - [ ] **MEDIA-05 屏幕采集范围确认** · 基线 — 开始或切换屏幕采集前，用户确认采集的是窗口、应用还是整块显示器。目标窗口关闭后停止或重新选择，不自动扩大范围。共享整块屏幕期间，可以暂停本应用的通知横幅，共享结束后恢复。截图和录屏工具自身的选区框、倒计时和控制条默认不出现在结果中。\
   常见问题：被分享的窗口关闭后，应用自动改为采集整块屏幕，暴露了其他窗口。
@@ -595,18 +595,23 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
 **通用**
 
 - DISPLAY-06：Windows 上处理 `UISettings.TextScaleFactorChanged`。WinUI 默认支持文字大小设置，DirectWrite、GDI 和 XAML SwapChainPanel 需要自行处理，Win32 程序只有菜单、图标和工具栏会自动变大。Linux 的 GNOME 上读取 `org.gnome.desktop.interface` 的 `text-scaling-factor`。
+- DISPLAY-10：Windows 开启高级颜色（包括自动颜色管理）后，显示器 ICC 配置文件的行为与以往不兼容。恢复旧行为的兼容辅助只能由用户在可执行文件属性的"兼容性"页开启，无法用代码开启，因此做色彩管理的应用需在开启自动颜色管理时测试。scRGB 输出中 1.0 对应 80 尼特的 SDR 参考白。
 - A11Y-01：Windows 原生树控件用小键盘 `*` 展开所选节点下的全部子级。网页实现遵循 WAI-ARIA APG，`*` 展开与当前节点同级的全部节点。
-- A11Y-05：Windows 的对比度主题以受限的系统调色板替换应用的颜色。WinUI 默认启用 `HighContrastAdjustment`，应用已使用随系统变化的画笔时才设为 `None`。
+- A11Y-05：Windows 的对比度主题使用用户可自定义的受限调色板。应用在 `HighContrast` 主题字典中用系统颜色资源定义的颜色才随主题变化，硬编码的颜色不变。WinUI 默认启用 `HighContrastAdjustment`，强制文字以白字黑底显示。主题资源已正确定义时才设为 `None`。
+- A11Y-05、A11Y-07：macOS 上 `NSWorkspace.accessibilityDisplayShouldIncreaseContrast` 反映"增强对比度"设置，SwiftUI 中对应 `colorSchemeContrast`。Linux 上从 Settings 门户的 `org.freedesktop.appearance` 命名空间读取 `contrast`（1 表示较高对比度），xdg-desktop-portal 1.21.0 起还可读取 `reduced-motion`（1 表示减少动态效果）。
+- A11Y-07：macOS 14 起，`AXAnimatedImagesEnabled()` 返回系统的动态图像设置是否开启，设置变化时系统发出通知。
 - A11Y-07、A11Y-02：Windows 上 `GetCaretBlinkTime` 返回闪烁间隔，返回 `INFINITE` 表示不闪烁；光标粗细通过 `SystemParametersInfo` 的 `SPI_GETCARETWIDTH` 读取。
 - INPUT-01、INPUT-26：macOS 上 ⌘` 在同一应用的窗口之间切换，由 AppKit 经窗口菜单处理；非美式键盘布局需单独测试。
 - INPUT-06、INPUT-12：Windows 上自绘文本区通过 UI Automation 暴露为编辑控件（Edit 控件类型，支持 Text 和 Value 模式），触摸键盘、Win + H 听写和第三方听写工具都依赖这一点。
 - INPUT-09、INPUT-10：macOS 14 至 26，应用读取其他开发者应用的数据容器中的文件时，系统向用户请求许可，授权持续到应用退出。macOS 27 起不再弹出提示，默认拒绝读取，由用户在系统设置的"隐私与安全性"中放行。经剪贴板或拖放接收其他应用的内容时，优先使用数据表示或文件承诺（file promise），不直接按路径读取对方容器中的文件。
 - INPUT-09、INPUT-13：工具包在 Flatpak 沙箱应用之间拖放文件时使用 FileTransfer 门户（`application/vnd.portal.filetransfer`），会话默认（`autostop`）在第一次 `RetrieveFiles()` 后关闭。macOS `NSItemProvider.loadFileRepresentation` 写出的临时文件在回调返回时删除，需要在回调内复制。
+- INPUT-10：X11 上剪贴板内容由持有它的应用提供，应用退出后随之丢失。运行着剪贴板管理器时，应用在退出前按 freedesktop 的 Clipboard Manager 规范，经 `CLIPBOARD_MANAGER` 和 `SAVE_TARGETS` 把数据交给它。GTK 提供 `gtk_clipboard_store` 和 `gdk_clipboard_store_async`。
 - INPUT-12：Windows 上手写笔有 Windows Ink 与 WinTab 两套接口，驱动或应用只支持其一时压感丢失（Krita 的 Tablet Settings、Blender 的 Tablet API 均提供切换）；WinTab 坐标在多显示器下按虚拟桌面映射，需校正。
 - INPUT-19：`NSSecureTextField` 会自动启用安全输入。自绘的密码框在获得焦点时调用 `EnableSecureEventInput`，失去焦点或应用转入后台时调用 `DisableSecureEventInput`，两者成对出现；未解除时，通过事件监听读取按键的其他应用收不到键盘输入，用 `RegisterEventHotKey` 注册的热键仍然有效。Chromium 为网页中的密码框专门实现了这一机制。
 - INPUT-24、INPUT-07：macOS 上 ⌘C、⌘V、⌘A、⌘Z 经主菜单"编辑"菜单中的项分发给响应链。只有菜单栏图标、不显示主菜单的应用，需要安装含编辑项的主菜单，或在面板中把这些组合键转给主菜单。
 - INPUT-25：macOS 上除 ⌃K 外，⌃Y 取回删除的文字，用户的 `DefaultKeyBinding.dict` 同样生效。
 - WINDOW-01：Windows `GetWindowPlacement` 返回的位置可能是工作区坐标，不能直接传给 `SetWindowPos`。左侧或上方显示器上的窗口坐标为负，校验时不拒绝负值。常规尺寸与最大化状态分开保存。
+- WINDOW-01：Wayland 上应用不能自行设置窗口位置。合成器支持会话管理协议时（xdg-session-management，处于 staging 阶段，KWin 6.4 起支持），应用保存会话标识，在窗口映射前请求恢复，并处理会话缺失或只恢复一部分的情况。
 - WINDOW-02：Windows 上系统窗口菜单经 `WM_SYSCOMMAND` 的 `SC_KEYMENU` 触发，自绘标题栏的框架需转发这些消息，并在任务栏缩略图上保留菜单。macOS 上标题栏双击的动作取自用户偏好 `AppleActionOnDoubleClick`。Wayland 上合成器可以拒绝 xdg-decoration 的服务端装饰请求，此时由应用回退为客户端装饰；GTK 的 `gtk-decoration-layout` 决定显示哪些按钮。Wayland 上右键自绘标题栏时调用 `xdg_toplevel.show_window_menu`，打开桌面环境的窗口菜单。
 - WINDOW-04、WINDOW-05：单写入者锁在打开存储、执行迁移和启动后台写入之前取得，持有到全部写入停止；不删除或替换正在使用的锁文件。转发启动请求与持有所有权分开，转发失败时不静默打开第二个写入者。
 - WINDOW-05、MANAGED-02：Windows 单实例 mutex 使用 `Local\` 前缀按会话隔离，`Global\` 会阻止其他用户启动；macOS 的 `LSMultipleInstancesProhibited` 同样影响快速用户切换。
@@ -621,7 +626,7 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
 - LOCALE-07：表格类产品复制到剪贴板时，可以同时提供显示文本和完整精度的数值格式（例如 HTML 或应用私有格式），由目标应用选择。
 - DATA-02：持续输入时自动保存的等待有上限，每次按键都重新计时的防抖会让检查点无限推迟。提交、完成或替换会话后取消旧的计时器，避免恢复已完成的草稿。
 - DATA-06：SQLite 数据库使用 Online Backup API 或 `VACUUM INTO` 生成一致的副本；WAL 模式下只复制主数据库文件会遗漏尚未检查点的数据。
-- DATA-06、SETTINGS-04：写入同目录下的临时文件，对其执行 fsync，再原子替换目标文件。POSIX 使用 `rename`，随后对所在目录执行 fsync；macOS 上需要 `fcntl(F_FULLFSYNC)` 才能确保数据写入存储介质。Windows 先对临时文件调用 `FlushFileBuffers`，再用带 `MOVEFILE_REPLACE_EXISTING` 和 `MOVEFILE_WRITE_THROUGH` 的 `MoveFileEx` 替换；`ReplaceFile` 会保留原文件的属性，但其 `REPLACEFILE_WRITE_THROUGH` 标志在文档中标为不受支持。调用 `ReplaceFile` 时给出同一卷上的备份文件名：没有备份名时，返回 `ERROR_UNABLE_TO_MOVE_REPLACEMENT`（1176）后原路径上不再有文件。返回 `ERROR_UNABLE_TO_MOVE_REPLACEMENT_2`（1177）后，原文件只以备份名存在，需移回原路径。使用 `REPLACEFILE_IGNORE_ACL_ERRORS` 或 `REPLACEFILE_IGNORE_MERGE_ERRORS` 时，调用可能成功而 ACL 没有保留。
+- DATA-06、SETTINGS-04：写入同目录下的临时文件，对其执行 fsync，再原子替换目标文件。POSIX 使用 `rename`，随后对所在目录执行 fsync；macOS 上需要 `fcntl(F_FULLFSYNC)` 才能确保数据写入存储介质。Windows 先对临时文件调用 `FlushFileBuffers`，再用带 `MOVEFILE_REPLACE_EXISTING` 和 `MOVEFILE_WRITE_THROUGH` 的 `MoveFileEx` 替换。`MoveFileEx` 不保留原文件的 ACL，需按下一条先复制权限。`ReplaceFile` 会保留原文件的创建时间、ACL 和加密属性，但其 `REPLACEFILE_WRITE_THROUGH` 标志在文档中标为不受支持。调用 `ReplaceFile` 时给出同一卷上的备份文件名：没有备份名时，返回 `ERROR_UNABLE_TO_MOVE_REPLACEMENT`（1176）后原路径上不再有文件。返回 `ERROR_UNABLE_TO_MOVE_REPLACEMENT_2`（1177）后，原文件只以备份名存在，需移回原路径。使用 `REPLACEFILE_IGNORE_ACL_ERRORS` 或 `REPLACEFILE_IGNORE_MERGE_ERRORS` 时，调用可能成功而 ACL 没有保留。
 - DATA-06（元数据）：替换前将原文件的权限、所有者和扩展属性复制到临时文件；原文件是符号链接时写入其目标。原文件有多个硬链接时，原子替换会使其他链接仍指向旧内容：要么原子替换并告知用户链接将断开，要么先完成备份再就地更新。Windows 上替换因共享冲突失败时短暂重试，安全软件、索引器和同步客户端会短时占用文件。
 - DATA-09、SETTINGS-04：Windows 上，启用文件系统写入虚拟化的 MSIX 桌面应用在 AppData 中新建的文件，可能写入包的每用户私有位置（例如 `%LocalAppData%\Packages\<PFN>\LocalCache`）。Windows 10 1903 起，从真实 AppData 打开的已有文件不再虚拟化。Windows 11 起可在包清单中排除特定目录。"打开配置文件夹"一类的按钮指向实际写入的位置。
 - DATA-12、TASK-13：预览按显示尺寸乘以像素比解码。1200 万像素的图片仅像素缓冲就约 48 MB，压缩后的文件大小不代表内存峰值。限制同时进行的解码数。
@@ -637,6 +642,7 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
 - TASK-19：Windows 上用 `SetProcessInformation(ProcessPowerThrottling)` 的 `PROCESS_POWER_THROTTLING_EXECUTION_SPEED` 把自发的维护工作标为 EcoQoS。系统会把最小化或完全遮挡窗口的进程及其子进程归为低 QoS，用户发起的计算在没有窗口的工作进程中运行时，对该进程关闭执行速度节流。`CreateMemoryResourceNotification` 提供系统级的低内存通知。WebView2 的 `MemoryUsageTargetLevel` 设为低可降低后台页面的内存目标，这是尽力而为，恢复正常由应用处理。macOS 上用户发起的长任务用 `NSProcessInfo` 的 `beginActivity(options:reason:)` 声明，避免 App Nap。`DispatchSourceMemoryPressure` 提供 normal、warning、critical 三级内存压力事件。`NSCache` 的限额不是硬上限，可清除内存由系统在内存紧张时回收。热状态由 `NSProcessInfo` 的 `thermalState` 报告。Linux 上 GLib 的 `GMemoryMonitor`（2.64 起）发出 `low-memory-warning`，后端是 Low Memory Monitor（级别 50、100、255）或 Flatpak 的 Memory Monitor portal。省电配置由 Power Profile Monitor portal 报告，普通应用不修改整机电源方案。
 - NETWORK-01：Windows 上网络连接状态指示器（NCSI）的探测失败不代表无法上网，代理、PAC、VPN 或探测地址受限都可能使它显示"无 Internet"。连接状态以实际目标请求的结果为准。
 - NETWORK-02：重试使用退避加随机抖动；只在一层重试，请求库、业务层和任务队列各自重试会把请求量成倍放大；停止任务时一并取消已排定的重试计时器。
+- NETWORK-06：Linux 上 GLib 的 `GNetworkMonitor` 提供 `network-metered` 属性。GLib 文档建议在这类网络上，未经用户许可每小时的数据用量不超过几百 KB。
 - NETWORK-07：使用带 PKCE 的授权码流程；回调中的 `state` 与当前请求一致，重定向地址与登记的地址完全匹配，只有回环地址的端口可在发起请求时选定，回调须到达所选端口；已使用或已过期的回调一律拒绝。macOS 使用 `ASWebAuthenticationSession`；Windows 使用系统浏览器加回环地址或自定义协议回调，或使用 Web Account Manager（WAM）。RFC 8252 要求原生应用通过外部 user-agent 发起授权。
 - NETWORK-08：根证书的来源取决于实际使用的 TLS 库和发行配置。Node.js 默认使用随版本提供的 Mozilla 根证书，不读系统证书库，可用 `NODE_EXTRA_CA_CERTS` 追加证书。`--use-system-ca` 自 v23.8.0（Windows、macOS）和 v23.9.0（其他平台）起提供，并回移到 v22.15.0。请求中显式设置的 `ca` 会替换默认列表，而不是追加。Python 中，标准库 `ssl` 的 `load_default_certs()` 在 Windows 上加载系统的 CA 和 ROOT 库，`certifi` 是自带的 Mozilla 列表，`truststore` 由应用显式接入后才使用系统信任库。Java（SunJSSE）未指定信任库时先找 `jssecacerts`，否则使用 `cacerts`。Windows 上可以显式选用 SunMSCAPI 的 `Windows-ROOT` 系统库，它不会被自动使用。
 - NETWORK-10：版本号可由服务端分配。点对点同步用版本向量判断因果先后，没有因果关系的并发修改按冲突处理（见 DATA-07）。删除以墓碑记录保留，晚联网的设备据此不再上传已删除的对象。
@@ -647,6 +653,7 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
 - SYSTEM-04：GlobalShortcuts 门户返回实际绑定的组合及其可读描述，绑定变化时发出信号。Windows 上全局键鼠监听通常依赖低级键盘和鼠标钩子（`WH_KEYBOARD_LL`、`WH_MOUSE_LL`），回调应在 `LowLevelHooksTimeout` 指定的时间内返回。Windows 7 起，超时可能使钩子被静默移除。Windows 10 1709 起该值上限为 1 秒。Linux 上门户的 `ConfigureShortcuts` 打开系统的快捷键配置。
 - SYSTEM-05：Windows 上文件类型的图标由 ProgID 下 `DefaultIcon` 的默认值指定，类型名称写在 `FriendlyTypeName`（间接字符串 `@文件,-资源号`），同时为兼容设置 ProgID 的默认值。macOS 上在 `UTExportedTypeDeclarations` 中声明自有类型，`UTTypeDescription` 为可本地化的类型名称，macOS 11 起 `UTTypeIcons` 指定背景、中心徽标和底部文字，由系统合成文档图标，徽标省略时使用应用图标。Linux 上随包安装 shared-mime-info 的 XML 并运行 `update-mime-database`，`<comment>` 为类型名称；图标以 MIME 类型把"/"换成"-"后的名称安装到图标主题，规范只在用户的覆盖数据库中使用 `<icon>`，随包定义不靠它指定图标。
 - SYSTEM-06：Linux 上 URL 协议通过 `.desktop` 文件 `MimeType` 中的 `x-scheme-handler/<scheme>` 注册。
+- SYSTEM-07：macOS 26 起，系统把应用图标裁成圆角方形，像素超出这一外形的图标会被缩小并垫上灰色底板。用户可以选择默认、深色、透明或着色图标，应用没有提供的变体由系统生成。Windows 打包应用为浅色和深色主题提供无底板图标，否则图标显示在系统底板上。
 - SYSTEM-08：macOS 新建电源断言前释放旧断言，泄漏的断言会让电脑在开关显示关闭后仍不睡眠。阻止显示器睡眠的断言不阻止合盖睡眠，防睡眠工具在界面上说明这一点。
 - SYSTEM-09：Windows 上作为分享目标需要包标识，在清单中声明 `windows.shareTarget`，非打包应用可使用带外部位置的包；PWA 在 Web 应用清单中声明 `share_target`。macOS 通过共享扩展接收。
 - SYSTEM-11：Windows 上收到注册消息 `TaskbarCreated` 时，假定托盘图标已被移除并重新添加，每次 `NIM_ADD` 后再次设置 `NIM_SETVERSION`。Linux 上监听 StatusNotifierWatcher 的宿主注册信号，宿主出现后重新注册。
@@ -659,13 +666,14 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
 - SYSTEM-20：Windows 用 `guidItem` 标识托盘图标时，显示设置与 GUID 和可执行文件路径绑定。文件移动后设置丢失，除非原文件和新文件由同一公司签名，所以按版本目录安装的更新器需要保持签名一致。显示在任务栏还是溢出区由用户在"设置 > 个性化 > 任务栏"中决定。Linux 的 StatusNotifierItem 提供 `Status`（Active、Passive、NeedsAttention）、`ToolTip` 和状态变化信号，如何显示由宿主决定。Linux 上 Background 门户的 `SetStatus` 在系统的后台应用列表中显示状态文字。
 - SYSTEM-21：WidgetKit 按时间线和系统刷新预算更新，时间线中的时间点只是刷新机会，不保证准时刷新。Windows 小组件提供程序可以被系统单独激活和释放，用户未登录时宿主上下文只允许打开链接。Windows 小组件和 App Actions 都要求包标识；非打包应用可以通过带外部位置的包获得身份，保留原有的安装程序。macOS 上系统控件（ControlWidget）背后的 App Intent 在 `perform()` 返回前完成并保存。
 - INSTALL-02：Windows Installer 以 UpgradeCode 识别同一产品族，改名后沿用原 UpgradeCode；ProductCode 按大版本升级规则变化，二者不能混为一个"永不改变"的标识。macOS 的钥匙串访问和隐私授权按代码签名的 designated requirement 识别，更换 Team ID 或 Bundle ID 会使之失效。
+- INSTALL-03：Windows 11 自 2026 年 8 月的非安全更新起，自行更新的 MSIX 和 Win32 应用可以注册到更新编排平台（Update Orchestration Platform），由系统按网络、电池和用户活动安排更新，并与系统更新协调重启。Store 应用无需注册。
 - INSTALL-04：Sparkle 的更新源可用 `sparkle:minimumSystemVersion` 和硬件要求筛掉当前系统不兼容的版本；自行实现的更新器在清单中写明每个版本的最低系统和架构。
 - INSTALL-06：Windows Installer 把 `DisplayName`、`DisplayVersion`、`Publisher`、`EstimatedSize`、`UninstallString`、`ModifyPath` 等写入 `Uninstall\<ProductCode>` 键；自制安装程序写入同样的值，更新时同步改写 `DisplayVersion` 和 `EstimatedSize`。卸载时一并注销缩略图、预览、属性处理程序和 `ShellNew` 项，并以 `SHChangeNotify(SHCNE_ASSOCCHANGED, …)` 通知外壳刷新图标。
 - INSTALL-07：版本信息与更新包通过可验证的签名绑定，可以签名版本清单，也可以把版本信息与更新包一起签名；公钥随应用分发，私钥离线保管并准备轮换方案；拒绝版本号低于当前版本的更新，除非用户明确选择回退。Sparkle 比较 `CFBundleVersion`，构建号须单调递增。DMG 先公证装订，再用 `sign_update` 签名，顺序相反时签名失效。EdDSA 私钥离线备份。同时使用 Developer ID 签名和 EdDSA 的普通应用更新，丢失 EdDSA 私钥后可借 Sparkle 的密钥轮换换用新密钥，每次更新只能更换两者之一。安装包形式的更新和没有 Developer ID 签名的应用没有这条途径。
 - INSTALL-08：WebView2 的 Evergreen 运行时由系统单独更新，下载新版后，持续运行的应用仍使用旧版，释放所有旧环境的引用或重启应用后才采用新版。`NewBrowserVersionAvailable` 事件可用来提示用户重启。Chrome 的 `RelaunchNotification` 策略决定提示方式，提醒期限由 `RelaunchNotificationPeriod` 设定。macOS 上的 `UpdateOnZeroWindowEnabled`（Chrome 152 起）在有待安装的安全更新、所有窗口都已关闭而应用仍在运行时，于后台重新启动完成更新。
 - INSTALL-09：macOS 上启用 Hardened Runtime 时，按实际使用的能力配置 entitlement：摄像头为 `com.apple.security.device.camera`，音频输入为 `com.apple.security.device.audio-input`，JIT 为 `com.apple.security.cs.allow-jit`。配置之外仍需取得用户的隐私授权。缺少 entitlement 时的结果取决于所用 API，可能是拒绝访问、回退、崩溃或异常行为，因此用实际的发行签名和 entitlement 配置验证这些功能。Windows 11 在 2026 年 8 月和 9 月的更新中移除了 `wmic`，改用 WMI API 或 `Get-CimInstance`。
 - INSTALL-10：从 DMG 或下载目录直接运行时，macOS 对应用做路径随机化（App Translocation），更新器无法替换程序，登录项也会指向临时路径。
-- INSTALL-11：Windows on ARM 上，x64 的外壳扩展无法加载进 ARM64 的资源管理器，右键菜单项和缩略图随之消失；这类扩展需提供 ARM64 版本。macOS 27 是最后一个通过 Rosetta 运行 Intel 应用的版本，老游戏除外。升级到 macOS 27 后不恢复已安装的 Rosetta，未写 `hostArchitecture` 的安装包默认按 arm64 运行，设为使用 Rosetta 打开的应用改为原生启动。Intel 插件和加载器可能既不出现在系统设置中，也不触发不兼容提示，宿主应用自行检查插件架构，并报告无法加载的插件。启动参数 `nox86exec=1` 使所有会用到 Rosetta 的进程在启动时崩溃，可在测试机上找出残留的依赖。
+- INSTALL-11：Windows on ARM 上，x64 的外壳扩展无法加载进 ARM64 的资源管理器，右键菜单项和缩略图随之消失；这类扩展需提供 ARM64 版本。macOS 27 是最后一个通过 Rosetta 运行 Intel 应用的版本，老游戏除外。升级前安装的 Rosetta 在升级到 macOS 27 后不会自动重新安装，未写 `hostArchitecture` 的安装包默认按 arm64 运行，设为使用 Rosetta 打开的应用改为原生启动。Intel 插件和加载器可能既不出现在系统设置中，也不触发不兼容提示，宿主应用自行检查插件架构，并报告无法加载的插件。启动参数 `nox86exec=1` 使所有会用到 Rosetta 的进程在启动时崩溃，可在测试机上找出残留的依赖。
 - INSTALL-12：macOS 15 起，对签名不正确或未公证的软件，按住 Control 点按不再能绕过 Gatekeeper，由用户在系统设置的"隐私与安全性"中点击"仍要打开"。Windows 上，Smart App Control 拦截来历不明的未签名代码，且不能为单个应用放行。应用智能服务无法判断时，它允许由 Microsoft 受信任根计划中的证书颁发机构签发证书签名的代码。
 - INSTALL-13：启用管理员保护时，Windows 通过隐藏的、由系统生成的管理员账户提权，提权进程中的 `HKCU` 和用户目录属于该账户。普通会话中映射的网络驱动器和单点登录凭据在提权进程中不可用。
 - PRIVACY-01、SYSTEM-03：通知授权请求在无人操作时弹出，可能被系统记为拒绝，此后请求一直失败。只在用户触发相关功能时请求，并在设置中显示授权状态和打开系统通知设置的入口。
@@ -673,8 +681,10 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
 - PRIVACY-03：Linux 上凭据的实际保护程度取决于可用的 secret store 后端。
 - PRIVACY-05：用户退出后调用 WidgetKit 的 `reloadAllTimelines()`。Core Spotlight 中 `deleteAllSearchableItems` 的完成回调可能只表示请求已记录；使用 Core Data 的 Spotlight 委托时，先停止索引再删除索引，否则索引会立即重建。
 - PRIVACY-07：macOS 剪贴板约定中，`org.nspasteboard.TransientType` 和 `org.nspasteboard.AutoGeneratedType` 表示内容是临时或自动生成的，剪贴板历史工具不记录；`ConcealedType` 表示内容需要保密。临时写入剪贴板的做法见 WINDOW-10。
+- PRIVACY-07：Windows 上 `SetWindowDisplayAffinity` 让窗口内容不出现在截屏中，包括 Recall。使用 `WDA_MONITOR` 时窗口在截屏中显示为无内容，使用 `WDA_EXCLUDEFROMCAPTURE`（Windows 10 2004 版起）时完全不出现。它只在 DWM 合成桌面时生效，文档不保证严格的保护。
 - PRIVACY-09：HTTP 和 WebSocket 服务只绑定回环地址，使用随机端口和访问令牌，并校验 Origin 和 Host；WebSocket 升级请求通常绕过 HTTP 中间件的 Origin 检查，需单独校验；允许的 Origin 不从 Host 头推导，否则可被 DNS 重绑定绕过。命名管道和 Unix 套接字的访问权限仅限当前用户，并在连接时校验对端进程的身份。本机 Web 界面默认禁止被其他网页嵌入（`X-Frame-Options` 或 CSP `frame-ancestors`），防止点击劫持。
 - PRIVACY-10：Windows 上，以 `ExcludeClipboardContentFromMonitorProcessing` 格式放入任意数据，可使内容既不进入剪贴板历史，也不同步到其他设备。`CanIncludeInClipboardHistory` 设为 0 只排除历史，`CanUploadToCloudClipboard` 设为 0 只排除同步；设为 1 则明确要求收录或同步。macOS 用 `org.nspasteboard.ConcealedType`。向剪贴板写入敏感内容的应用使用第一种格式，或把后两种都设为 0，记录剪贴板的应用读取并遵循这些标记。Windows 上 Excel 等应用对剪贴板采用延迟渲染，数据在接收方请求时才生成，生成之前读到的可能是占位文本。剪贴板也可能被其他程序短暂占用，此时 `OpenClipboard` 失败。macOS 每次按键时检查 `IsSecureEventInputEnabled()`；Windows 可经 UI Automation 读取焦点控件的 `IsPassword` 属性。结果为真时不显示、不记录该按键。
+- PRIVACY-13：macOS 上 `LAPolicy.deviceOwnerAuthentication` 接受生物识别、Apple Watch 或设备密码，只接受生物识别的策略在内置传感器不可达时失败。macOS 15 起 `LAEnvironment` 报告 `builtInSensorInaccessible`，目前只出现在合盖模式下，设置据此把已选方式显示为暂不可用，而不是隐藏。
 - HELP-01：功能提示可使用平台控件，例如 WinUI 的 TeachingTip、Apple 的 TipKit，它们自带关闭和显示频率控制。TeachingTip 找不到能容纳关闭按钮的位置时会自行关闭；应用取消其 Closing 事件时，提示可能留在界面上且无法关闭。
 - HELP-04：macOS 上帮助文档使用 Help Book 格式时，系统在帮助菜单顶部自动加入搜索框。
 - HELP-05：错误钩子在应用启动前初始化，否则漏掉启动阶段的崩溃。每个发行版本存档调试符号（PDB、dSYM、分离的调试文件），按 PDB 的签名（GUID）与 age、Mach-O 的 UUID、ELF 的 build ID 与最终发行包中的二进制核对；同一份源码重新构建得到的符号不一定匹配。
@@ -698,11 +708,12 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
 - A11Y-03、INPUT-20：界面语言变化时更新 `<html lang>`，多语言内容按段落标注 `lang`。屏幕阅读器的发音、拼写检查、断字和中日韩字形的选择都依赖它。
 - A11Y-03、AUTOMATE-02：Electron 默认不启用 Chromium 的无障碍支持，检测到辅助技术时才启用，语音控制、UI 自动化测试和读取无障碍树的 Agent 可能读不到界面。在设置中提供开关，开启时在 `ready` 之后调用 `app.setAccessibilitySupportEnabled(true)`。渲染无障碍树会明显拖慢应用，因此不默认开启。
 - A11Y-05：`forced-colors: active` 时，`box-shadow` 和 `text-shadow` 计算为 `none`，不含 `url()` 的 `background-image` 也计算为 `none`。焦点和选中用 `outline` 或边框表示，并在 `@media (forced-colors: active)` 中使用 `Highlight`、`CanvasText` 等系统颜色。
-- A11Y-07：减少动效时，流程不依赖 `transitionend`、`animationend` 推进。
+- A11Y-07：减少动效时，流程不依赖 `transitionend`、`animationend` 推进。Electron 45.5.0 起，`systemPreferences.getAnimationSettings()` 包含 `prefersAnimatedImagesStartPaused`，在 Windows 和 Linux 上总是 `false`。
 - INPUT-01：macOS 上自建应用菜单时，把顶层帮助菜单设为 `role: 'help'` 并提供非空的 `submenu`，帮助菜单才带有搜索其他菜单项的搜索框。原生 AppKit 应用通过 `NSApplication.helpMenu` 指定帮助菜单。macOS 上 ⌘` 的窗口切换在 Electron 3 至 12 期间失效。
 - INPUT-02：拖动区域不向网页派发指针事件，点击自绘标题栏不会自动关闭已打开的菜单，需要另行处理。
 - INPUT-06：`keydown` 处理中检查 `isComposing`（或 keyCode 229），组合期间不响应 Enter 等提交键。只拦截提交键；对 keyCode 229 一律直接返回会同时拦截 Ctrl 组合键和 Esc。Electron 在原生 Wayland 下需加 `--enable-wayland-ime` 才能使用输入法，以所用版本的说明为准。
-- INPUT-19：Web 技术栈在 `keydown` 和 `keyup` 上都读取 `getModifierState('CapsLock')`；macOS 关闭大写锁定时只产生 `keyup`，只监听 `keydown` 会让提示残留。
+- INPUT-10：Wayland 下没有近期输入事件的 serial 时，写入剪贴板可能失败且不报错，之后读取到的一直是应用自己之前写入的内容。
+- INPUT-19：Web 技术栈在 `keydown` 和 `keyup` 上都读取 `getModifierState('CapsLock')`；macOS 关闭大写锁定时只产生 `keyup`，只监听 `keydown` 会让提示残留。macOS 上调用 `app.configureWebAuthn()` 之前没有平台认证器。Electron 44 起支持的 Touch ID 需要 `keychain-access-groups` 权限。45 起支持的系统通行密钥需要 Associated Domains 权限，且不服务跨源 iframe。
 - INPUT-24：macOS 上在应用菜单中定义带 `role` 的编辑菜单（`role: 'editMenu'`，或逐项使用 `copy`、`paste` 等角色），否则文本框中的 ⌘C、⌘V 无效。不显示菜单栏的窗口同样需要这个菜单。
 - INPUT-25：Electron 不提供默认右键菜单。应用在 `context-menu` 事件中按参数自己构建菜单：`editFlags` 决定哪些编辑项可用，`dictionarySuggestions` 和 `misspelledWord` 提供拼写建议。macOS 的写作工具和服务需要关联到目标框架；第三方的 electron-context-menu 中 `showServices` 默认关闭。
 - WINDOW-02：自绘标题栏会失去 Windows 11 贴靠布局菜单，需使用 `titleBarOverlay` 或自行处理命中测试。macOS 上系统窗口标签页默认关闭。
@@ -716,13 +727,17 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
 - SYSTEM-01：经 Squirrel 的 `Update.exe` 启动的 Electron 应用，给 `Update.exe` 设置名称、发布者和图标，否则启动项显示为"Update"。Windows 上查询登录项时，传入与 `setLoginItemSettings` 相同的 `path` 和 `args`。`openAtLogin` 只核对注册的命令。系统是否允许启动，看 `executableWillLaunchAtLogin` 或匹配项的 `launchItems[].enabled`。其中 `executableWillLaunchAtLogin` 忽略 `args`，同一可执行文件的其他启动项也会使它为真。
 - SYSTEM-02：Linux 托盘依赖 StatusNotifierItem，GNOME 默认不显示，需要 AppIndicator 扩展；提供无托盘时的替代入口。
 - SYSTEM-04：检查 `globalShortcut.register` 的返回值；快捷键已被占用时注册失败，且不抛出异常。Electron 应用的 `.desktop` 标识无效时，GNOME 会静默拒绝全部绑定，这与 SYSTEM-17 中的应用身份是同一项配置。
+- SYSTEM-09：`webContents.print` 的 `pageRanges` 页码从 0 开始，macOS 只采用一个范围。`printToPDF` 的 `pageRanges` 是字符串，空字符串表示全部页。
+- SYSTEM-11：Linux 上全局菜单的注册服务（`com.canonical.AppMenu.Registrar`）消失后，Electron 窗口不恢复窗口内的菜单栏，按 Alt 也不显示。
 - SYSTEM-12：Chrome 在 `chrome/` 层调用 `RegisterApplicationRestart`，Electron 只在 MSIX 更新器中调用；其他 Electron 应用需要自行注册，系统更新重启后才会重新打开。
 - SYSTEM-21：Electron 没有直接的小组件方案，跨平台项目需要单独维护一个原生目标。
 - INSTALL-02：Electron 的 `userData` 默认路径由应用名决定，改名前用 `app.setPath('userData', …)` 固定原目录。
 - INSTALL-07：electron-updater 在 Windows 上通过 `verifyUpdateCodeSignature` 校验发布者名称；6.3.0-alpha.6 之前的默认校验可被篡改的清单绕过（CVE-2024-39698）。macOS 的 Squirrel.Mac 要求应用已签名。
 - PRIVACY-03：`safeStorage` 在 Linux 上的保护程度取决于 secret store 后端，`basic_text` 后端不提供有效保护；可用 `safeStorage.getSelectedStorageBackend()` 检测当前后端。
+- PRIVACY-07：`win.setContentProtection(true)` 在 Windows 上使用 `WDA_EXCLUDEFROMCAPTURE`，下一次桌面合成时才生效，紧接着开始的截屏仍可能包含窗口。在 Windows 远程会话中，靠截取桌面工作的远程访问软件也看不到窗口。macOS 上它设置 `NSWindowSharingNone`，通过 ScreenCaptureKit 截屏的应用不受其限制。
+- PRIVACY-13：macOS 上 `systemPreferences.promptTouchID` 使用只接受生物识别或 Apple Watch 的策略，不回退到设备密码，回退由应用自行提供。
 - TRUST-07：保持开启 `contextIsolation` 和 `sandbox`，关闭 `nodeIntegration`，为渲染外来内容的视图设置内容安全策略（CSP）。Joplin 的 CVE-2024-49362 中，相反的设置加上没有沙箱的预览 iframe，使笔记中的一个链接变成了命令执行。
-- MANAGED-02、DATA-15：默认把 `sessionData`（含 Chromium 磁盘缓存）放在 `userData` 下，在 Windows 上即 Roaming。在 `ready` 之前用 `app.setPath('sessionData', …)` 把它移到 Local 或单独的缓存目录，备份和同步配置时就不会带上缓存。
+- MANAGED-02、DATA-15：默认把 `sessionData` 放在 `userData` 下，在 Windows 上即 Roaming。它除了 Chromium 磁盘缓存，还存放 localStorage、Cookie、网络状态等会话数据。应用不靠浏览器存储保存用户数据时，可以在 `ready` 之前用 `app.setPath('sessionData', …)` 把它移到单独的缓存目录。否则只移到本机数据目录（Windows 的 Local），不当作可清理的缓存。
 
 **Tauri / 系统 WebView**
 

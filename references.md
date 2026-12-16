@@ -38,6 +38,7 @@ This file lists the sources behind the items in [checklist.md](checklist.md), ch
 - [Microsoft · CalculatePopupWindowPosition](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-calculatepopupwindowposition): positioning a pop-up so that it stays fully visible on the desktop. Items: `DISPLAY-04`.
 - [Microsoft · Text scaling](https://learn.microsoft.com/en-us/windows/apps/develop/input/text-scaling), [Flutter · settings_plugin.cc](https://github.com/flutter/flutter/blob/e36b37012875b78fd8636d46b2ca68747d3b5800/engine/src/flutter/shell/platform/windows/settings_plugin.cc#L117-L130): the Windows text size setting is separate from display scaling and is not followed automatically by DirectWrite or GDI. Items: `DISPLAY-06`.
 - [Qt Forum · Windows text size](https://forum.qt.io/post/604360): in Qt Widgets, only title bars and menus grow with the Windows text size setting. Items: `DISPLAY-06`.
+- [Microsoft Learn · ICC profile behavior with Advanced Color](https://learn.microsoft.com/en-us/windows/win32/wcs/advanced-color-icc-profiles), [ImageGlass · #2385](https://github.com/d2phap/ImageGlass/issues/2385), [mpv · 62f1494](https://github.com/mpv-player/mpv/commit/62f1494661b362eac02e7d6c2f9173f53c0f278f): with Auto Color Management on, display profiles behave differently, and color-managed viewers were limited to sRGB or tone-mapped twice. Items: `DISPLAY-10`.
 
 ## TYPO · Fonts and text
 
@@ -66,7 +67,9 @@ This file lists the sources behind the items in [checklist.md](checklist.md), ch
 - [bama · design-rules.md](https://github.com/daveebbelaar/bama/blob/22dc792ea040a35270c219c669f626594267aa1f/skills/design/mac-design/design-rules.md#L131): expanding all levels of a tree from the keyboard. Items: `A11Y-01`.
 - [swiftui-macos-skill · accessibility.md](https://github.com/kageroumado/swiftui-macos-skill/blob/35dd9e51bc4223be7d7ea98733369e2054bcbd2f/skills/swiftui-macos/references/accessibility.md#L124-L126): moving focus to a newly created object. Items: `A11Y-02`.
 - [cross-platform-app-checklist · display.md](https://github.com/agentx-icu/cross-platform-app-checklist/blob/4825c2398a4ffa6cd3507ac5295a76a07e7f71fd/references/display.md#L251-L280): flows that wait for `transitionend` stall when motion is reduced. Items: `A11Y-07`.
-- [W3C · CSS Color Adjustment Level 1](https://www.w3.org/TR/css-color-adjust-1/), [Microsoft · Contrast themes](https://learn.microsoft.com/en-us/windows/apps/design/accessibility/high-contrast-themes), [GitHub Desktop · #22949](https://github.com/desktop/desktop/issues/22949): forced colors remove shadows and background images, so focus and selection drawn only with them disappear. Items: `A11Y-05`.
+- [W3C · CSS Color Adjustment Level 1](https://www.w3.org/TR/css-color-adjust-1/), [Microsoft · Contrast themes](https://learn.microsoft.com/en-us/windows/apps/design/accessibility/high-contrast-themes), [GitHub Desktop · #22949](https://github.com/desktop/desktop/issues/22949): forced colors remove shadows and most background images, so focus and selection drawn only with them disappear. Items: `A11Y-05`.
+- [Apple · accessibilityDisplayShouldIncreaseContrast](https://developer.apple.com/documentation/appkit/nsworkspace/accessibilitydisplayshouldincreasecontrast), [XDG Desktop Portal · Settings](https://flatpak.github.io/xdg-desktop-portal/docs/doc-org.freedesktop.portal.Settings.html): macOS and Linux expose their high contrast and reduced motion settings to applications. Items: `A11Y-05`, `A11Y-07`.
+- [Apple · AXAnimatedImagesEnabled()](https://developer.apple.com/documentation/accessibility/axanimatedimagesenabled()), [Electron · systemPreferences v45.5.0](https://github.com/electron/electron/blob/v45.5.0/docs/api/system-preferences.md): macOS 14 adds a system setting for animated images, which applications can read and follow. Items: `A11Y-07`.
 
 ## INPUT · Keyboard, mouse, IME, and clipboard
 
@@ -119,6 +122,8 @@ This file lists the sources behind the items in [checklist.md](checklist.md), ch
 - [Flutter · #153895](https://github.com/flutter/flutter/issues/153895): stray characters after using arrow keys and Esc in the macOS accent menu. Items: `INPUT-26`.
 - [Apple HIG · Context menus](https://developer.apple.com/design/human-interface-guidelines/context-menus): keyboard shortcuts belong in the main menus rather than in context menus. Items: `INPUT-03`.
 - [Audacity · Errors FAQ](https://manual.audacityteam.org/man/faq_errors.html): pasting between tracks of different types is refused. Items: `INPUT-10`.
+- [freedesktop · Clipboard Manager](https://www.freedesktop.org/wiki/ClipboardManager/), [Electron · #54645](https://github.com/electron/electron/issues/54645): on X11, clipboard contents outlive the application only through a clipboard manager, and under Wayland a write can fail without an error. Items: `INPUT-10`.
+- [Electron · app.configureWebAuthn v45.7.0](https://github.com/electron/electron/blob/v45.7.0/docs/api/app.md), [Atlassian · TRELLO-1899](https://jira.atlassian.com/browse/TRELLO-1899), [Microsoft Entra · Passkeys from external identity providers](https://techcommunity.microsoft.com/blog/microsoft-entra-blog/sign-in-to-microsoft-apps-with-passkeys-from-external-identity-providers/4556448): an embedded sign-in view without a platform authenticator stops at the passkey challenge, and moving sign-in to the system browser resolves it. Items: `INPUT-19`.
 
 ## WINDOW · Windows
 
@@ -139,6 +144,7 @@ This file lists the sources behind the items in [checklist.md](checklist.md), ch
 - [Tauri · plugins-workspace PR #3592](https://github.com/tauri-apps/plugins-workspace/pull/3592): letting the running instance come to the front before a second instance hands over a request. Items: `WINDOW-08`.
 - [GNOME HIG · Tabs](https://developer.gnome.org/hig/patterns/nav/tabs.html): documents with the same name are told apart by their folders. Items: `WINDOW-07`, `WINDOW-14`.
 - [Tauri · #6310](https://github.com/tauri-apps/tauri/issues/6310): on GNOME, a window shown by a global shortcut or from the tray needs a click before it accepts typing. Items: `WINDOW-08`, `WINDOW-10`.
+- [wayland-protocols · xdg-session-management 1.48](https://gitlab.freedesktop.org/wayland/wayland-protocols/-/tree/1.48/staging/xdg-session-management), [KWin · !7475](https://invent.kde.org/plasma/kwin/-/merge_requests/7475), [Firefox · Bug 2022183](https://bugzilla.mozilla.org/show_bug.cgi?id=2022183): on Wayland, window state is restored through the compositor, which can restore a session only in part. Items: `WINDOW-01`.
 
 ## APPEARANCE · Appearance
 
@@ -274,6 +280,7 @@ This file lists the sources behind the items in [checklist.md](checklist.md), ch
 - [mpv · Manual · --tls-ca-file](https://mpv.io/manual/stable/#options-tls-ca-file), [Raycast · Settings](https://manual.raycast.com/settings): adding a certificate authority instead of turning off certificate verification. Items: `NETWORK-08`.
 - [Electron · app `login` event](https://github.com/electron/electron/blob/v45.5.0/docs/api/app.md#event-login), [VS Code · #241683](https://github.com/microsoft/vscode/issues/241683), [Claude Code · #98631](https://github.com/anthropics/claude-code/issues/98631): authentication, including proxy authentication, is cancelled unless handled; a command-line entry point or a packaged desktop app fails behind an authenticating proxy. Items: `NETWORK-01`.
 - [IETF · RFC 8446 §4.4.2](https://www.rfc-editor.org/rfc/rfc8446#section-4.4.2), [Electron · app `select-client-certificate` event](https://github.com/electron/electron/blob/v45.7.0/docs/api/app.md#event-select-client-certificate), [VS Code · #349895](https://github.com/microsoft/vscode/issues/349895), [Mattermost Desktop · #3570](https://github.com/mattermost/desktop/issues/3570): without a suitable certificate the client continues the handshake without one; desktop applications that do not handle a client certificate request fail to connect, even when the request is optional. Items: `NETWORK-08`.
+- [GLib · GNetworkMonitor:network-metered](https://docs.gtk.org/gio/property.NetworkMonitor.network-metered.html), [Microsoft Learn · OneDrive group policy](https://learn.microsoft.com/en-us/sharepoint/use-group-policy), [Nextcloud Desktop · #6611](https://github.com/nextcloud/desktop/issues/6611): the system reports metered networks, and a sync client pauses on them with a notification that lets the user continue. Items: `NETWORK-06`.
 
 ## SYSTEM · System integration
 
@@ -310,6 +317,9 @@ This file lists the sources behind the items in [checklist.md](checklist.md), ch
 - [exelban/stats · Issue #2807](https://github.com/exelban/stats/issues/2807): a desktop widget stuck on old values while the menu bar stays current. Items: `SYSTEM-21`.
 - [XDG Desktop Portal · GlobalShortcuts](https://flatpak.github.io/xdg-desktop-portal/docs/doc-org.freedesktop.portal.GlobalShortcuts.html): the desktop reporting the shortcuts actually bound. Items: `SYSTEM-04`.
 - [Microsoft · Message duration](https://learn.microsoft.com/en-us/windows/win32/winauto/message-duration): the system setting for how long notifications stay visible. Items: `SYSTEM-16`.
+- [Apple HIG · App icons](https://developer.apple.com/design/human-interface-guidelines/app-icons), [Microsoft Learn · Construct your Windows app's icon](https://learn.microsoft.com/en-us/windows/apps/design/style/iconography/app-icon-construction), [heise · Icons in macOS 26](https://heise.de/-11075561): icons that do not follow the platform shape or lack theme variants are placed on a system backing plate. Items: `SYSTEM-07`.
+- [KDE · #436388](https://bugs.kde.org/show_bug.cgi?id=436388), [Electron · webContents](https://github.com/electron/electron/blob/main/docs/api/web-contents.md): a selected page range is ignored and the whole document is printed. Items: `SYSTEM-09`.
+- [Electron · #56066](https://github.com/electron/electron/issues/56066): after the global menu service goes away on Linux, the window menu bar does not come back. Items: `SYSTEM-11`.
 
 ## INSTALL · Installation, updates, and uninstallation
 
@@ -337,6 +347,7 @@ This file lists the sources behind the items in [checklist.md](checklist.md), ch
 - [Microsoft · Administrator protection](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/administrator-protection/): elevation through a separate profile, with mapped drives and single sign-on unavailable. Items: `INSTALL-13`.
 - [Apple · Upcoming changes to Rosetta support](https://developer.apple.com/news/?id=w5ngl9k2), [macOS 26 Release Notes](https://developer.apple.com/documentation/macos-release-notes/macos-26-release-notes), [Microsoft · WMIC removal](https://support.microsoft.com/en-us/topic/windows-management-instrumentation-command-line-wmic-removal-from-windows-e9e83c7f-4992-477f-ba1d-96f694b8665d): the end of a compatibility layer and the removal of a built-in tool. Items: `INSTALL-11`, `INSTALL-09`.
 - [Microsoft · Smart App Control](https://learn.microsoft.com/en-us/windows/apps/develop/smart-app-control/overview), [What is Smart App Control](https://support.microsoft.com/en-us/topic/what-is-smart-app-control-285ea03d-fa88-4d56-882e-6698afdb7003), [Apple · Safely open apps on your Mac](https://support.apple.com/en-us/102445), [Updates to runtime protection in macOS Sequoia](https://developer.apple.com/news/?id=saqachfa): how the system blocks unsigned code and how the user overrides the block. Items: `INSTALL-12`.
+- [Windows IT Pro Blog · A unified future for app updates](https://techcommunity.microsoft.com/blog/windows-itpro-blog/introducing-a-unified-future-for-app-updates-on-windows/4416354), [microsoft/windows-uop](https://github.com/microsoft/windows-uop/blob/8278913d76a077dd82dd04db843f89b044e7a8c1/README.md): self-updating Windows apps can hand update scheduling to the system. Items: `INSTALL-03`.
 
 ## PRIVACY · Permissions, accounts, and privacy
 
@@ -358,6 +369,8 @@ This file lists the sources behind the items in [checklist.md](checklist.md), ch
 - [Telegram · FAQ](https://telegram.org/faq): active sessions can be viewed and ended from another device. Items: `PRIVACY-05`.
 - [Clibor · Settings](https://chigusa-web.com/clibor/howto/settings/), [Q&A](https://chigusa-web.com/clibor/qa/receiving-data-in-history/): delayed capture, and placeholder text left in the history. Items: `PRIVACY-10`.
 - [Quicker · FAQ](https://getquicker.net/KC/Manual/Doc/faq), [Hidemaru Editor · Troubleshooting](https://help.maruo.co.jp/hidemaru/html/070_Env_Trouble.html): conflicts with other clipboard monitors, and switching the monitoring method. Items: `PRIVACY-10`.
+- [Microsoft Learn · Recall for developers](https://learn.microsoft.com/en-us/windows/apps/develop/windows-integration/recall/), [Microsoft Learn · SetWindowDisplayAffinity](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setwindowdisplayaffinity), [Signal · By default, Signal doesn't Recall](https://signal.org/blog/signal-doesnt-recall/), [Brave · Blocking Recall](https://brave.com/privacy-updates/35-block-recall/), [Electron · setContentProtection v45.7.0](https://github.com/electron/electron/blob/v45.7.0/docs/api/browser-window.md): excluding a window from captures also keeps it from Recall, but it can affect assistive software and remote assistance, and its reach differs by platform. Items: `PRIVACY-07`.
+- [Apple · builtInSensorInaccessible](https://developer.apple.com/documentation/localauthentication/laenvironment/mechanismbiometry/builtinsensorinaccessible), [Cryptomator · #4220](https://github.com/cryptomator/cryptomator/issues/4220), [Electron · #37889](https://github.com/electron/electron/issues/37889): with the lid closed, the built-in biometric sensor is unavailable and a biometrics-only unlock option disappears from settings. Items: `PRIVACY-13`.
 
 ## HELP · Help, feedback, and diagnostics
 
@@ -444,6 +457,7 @@ This file lists the sources behind the items in [checklist.md](checklist.md), ch
 - [Apple · Capturing screen content in macOS](https://developer.apple.com/documentation/screencapturekit/capturing-screen-content-in-macos): capture scope by window, application, or display. Items: `MEDIA-05`.
 - [mpv · Manual · --cursor-autohide](https://mpv.io/manual/stable/#options-cursor-autohide), [IrfanView · Full screen properties](https://www.irfanview.net/help/guida/hlp_propertiesx_full_screen.htm): hiding the pointer after a period of inactivity, optionally only in full screen; temporary display options in full screen do not change the saved option. Items: `MEDIA-07`, `SETTINGS-05`.
 - [KDE · #526246](https://bugs.kde.org/show_bug.cgi?id=526246), [OBS Studio · #14064](https://github.com/obsproject/obs-studio/pull/14064): after a captured window closes, capture can switch to another window that was never selected. Items: `MEDIA-05`.
+- [BigBlueButton · #25622](https://github.com/bigbluebutton/bigbluebutton/issues/25622), [Voxtype · #556](https://github.com/peteonrails/voxtype/issues/556): push-to-talk stays on after release when focus or modifier keys change, or when the input device re-enumerates. Items: `MEDIA-04`.
 
 ## TRANSFER · Delivering transfer results
 
@@ -457,6 +471,6 @@ This file lists the sources behind the items in [checklist.md](checklist.md), ch
 - **Tauri**: [Security](https://v2.tauri.app/security/), [Capabilities](https://v2.tauri.app/security/capabilities/). Items: `TRUST-07`.
 - **Qt**: [QSaveFile](https://doc.qt.io/qt-6/qsavefile.html), [QFileSystemWatcher](https://doc.qt.io/qt-6/qfilesystemwatcher.html), [Qt::TimerType](https://doc.qt.io/qt-6/qt.html#TimerType-enum). Items: `DATA-06`, `DATA-07`, `TASK-08`.
 - **Apple**: [Updating helper executables from earlier versions of macOS](https://developer.apple.com/documentation/servicemanagement/updating-helper-executables-from-earlier-versions-of-macos), [Configuring the hardened runtime](https://developer.apple.com/documentation/xcode/configuring-the-hardened-runtime), [NSApplication.helpMenu](https://developer.apple.com/documentation/appkit/nsapplication/helpmenu), [Mac keyboard shortcuts](https://support.apple.com/102650), [ProcessInfo](https://developer.apple.com/documentation/foundation/processinfo), [macOS 27 Release Notes](https://developer.apple.com/documentation/macos-release-notes/macos-27-release-notes). Items: `SYSTEM-01`, `INSTALL-09`, `INPUT-01`, `SYSTEM-02`, `TASK-19`, `INPUT-09`, `INPUT-10`, `INSTALL-11`.
-- **Node.js**: [Enterprise network configuration](https://nodejs.org/learn/http/enterprise-network-configuration#certificate-authority-configuration), [CLI v22.23.0](https://nodejs.org/download/release/v22.23.0/docs/api/cli.html#--use-system-ca). Items: `NETWORK-08`.
+- **Node.js**: [Enterprise network configuration](https://nodejs.org/learn/http/enterprise-network-configuration), [CLI v22.23.0](https://nodejs.org/download/release/v22.23.0/docs/api/cli.html#--use-system-ca). Items: `NETWORK-01`, `NETWORK-08`.
 - **Python**: [ssl](https://docs.python.org/3.14/library/ssl.html#ssl.SSLContext.load_default_certs), [truststore v0.10.4](https://github.com/sethmlarson/truststore/blob/v0.10.4/README.md). Items: `NETWORK-08`.
 - **Java**: [JSSE Reference Guide](https://docs.oracle.com/en/java/javase/25/security/java-secure-socket-extension-jsse-reference-guide.html). Items: `NETWORK-08`.
