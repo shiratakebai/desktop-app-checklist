@@ -8,7 +8,7 @@
 
 ## 目录
 
-26 个领域，259 个条目，其中基线 162 条、QoL 97 条。前 16 个是核心领域；后 10 个是条件领域，不符合适用条件的产品整节跳过。
+26 个领域，260 个条目，其中基线 163 条、QoL 97 条。前 16 个是核心领域；后 10 个是条件领域，不符合适用条件的产品整节跳过。
 
 | 领域 | 条目 | 基线 | 适用 |
 | --- | ---: | ---: | --- |
@@ -23,7 +23,7 @@
 | [DATA · 数据保护、保存与恢复](#data--数据保护保存与恢复-数据) | 19 | 12 | `数据` |
 | [FILE · 文件与资源](#file--文件与资源) | 9 | 6 | 所有；部分条目 `文本` |
 | [TASK · 任务、响应与资源](#task--任务响应与资源) | 19 | 9 | 所有 |
-| [NETWORK · 网络、离线与同步](#network--网络离线与同步-联网) | 11 | 8 | `联网` |
+| [NETWORK · 网络、离线与同步](#network--网络离线与同步-联网) | 12 | 9 | `联网` |
 | [SYSTEM · 系统集成](#system--系统集成) | 21 | 14 | 所有；部分条目 `后台` `浮窗` |
 | [INSTALL · 安装、更新与卸载](#install--安装更新与卸载-分发) | 14 | 14 | `分发`；部分条目 `联网` |
 | [PRIVACY · 权限、账号与隐私](#privacy--权限账号与隐私) | 15 | 13 | 所有；部分条目 `联网` |
@@ -41,7 +41,7 @@
 
 ## 阅读路径
 
-全文 259 条不需要一次读完。按下面的顺序，每一遍只看与产品相关的部分：
+全文 260 条不需要一次读完。按下面的顺序，每一遍只看与产品相关的部分：
 
 1. **核心领域中无标签的基线条目**，约 110 条。这是几乎所有桌面应用都该做到的部分。DATA、NETWORK、INSTALL 三个领域整节带标签，不持有用户数据、不联网、不关心分发方式的产品可以跳过，第一遍降到约 80 条。
 2. **与产品特征标签对应的条目**，约 30 条中与产品相关的部分。先在 [README.md](README.md) 的产品类型表里确定标签。
@@ -112,7 +112,7 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
 - [ ] **TYPO-04 排版参数** `文本` · QoL — 行高、字间距和连字可按需调整。代码场景可关闭连字，易混淆字符（0/O、1/l/I）可区分。长文阅读和写作区域可以限制行宽（例如窄、中、宽或不限），窗口变宽时每行不随之无限加长。OpenType 特性（风格集、字符变体、等宽数字、带斜线的零）可以按需开关。
 - [ ] **TYPO-05 字体的安装、缺失与回退** · 基线 — 用户所选字体被卸载，或所选字重、变体不可用时，应用正常启动和显示，设置中标明已回退。新安装的字体（包括 Windows 上按用户安装的字体）出现在字体列表中。不支持的字体格式说明原因。打开引用了本机所缺字体的文档时，标明缺失的字体和当前使用的替代字体。\
   常见问题：所选字体不存在时启动崩溃，用户只能手动删除配置文件。
-- [ ] **TYPO-06 文本可选择与复制** · 基线 — 路径、错误详情、日志、状态栏数值与版本号可以选择或一键复制。复制成功的反馈保持轻量，例如按钮短暂显示 ✓。\
+- [ ] **TYPO-06 文本可选择与复制** · 基线 — 路径、错误详情、日志、状态栏数值与版本号可以选择或一键复制。拖选或全选后复制，得到选中的全部内容，包括已滚出可见区域的部分。有内容尚未加载时，说明复制的范围。复制成功的反馈保持轻量，例如按钮短暂显示 ✓。\
   常见问题：错误对话框中的文本不可选择，用户只能通过截图报告问题。
 - [ ] **TYPO-07 不可见字符可辨认** `文本` · QoL — 编辑文本的产品可显示空格、制表符、行尾和控制字符的标记，显示范围可选全部或只在选区内。标记只影响显示，不改变内容。\
   常见问题：Markdown 行尾的两个空格和混用的 Tab 缩进影响结果，界面上无从定位。
@@ -150,7 +150,7 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
   常见问题：从文件管理器拖入文件可用，从邮件客户端拖入附件无响应。
 - [ ] **INPUT-10 剪贴板格式与生命周期** · QoL — 按内容提供含义一致的剪贴板格式（纯文本、富文本、图片、文件对象）。普通复制的内容在来源窗口关闭或应用退出后仍可粘贴。剪贴板同时含多种表示（矢量与位图、本地文件与网络原件）时，说明默认选用哪一种，可改为每次询问；需要联网取回原件的选项默认关闭并标明。编辑区域提供粘贴为纯文本，快捷键遵循平台惯例（Windows 和 Linux 常用 Ctrl + Shift + V，macOS 常用 ⌥⇧⌘V）。在终端、命令控制台等粘贴后可能直接执行的位置，粘贴多行或末尾带换行的内容时，执行前可检查和取消。敏感内容按 PRIVACY-07 说明的期限处理。粘贴的内容不被接受时说明原因。
 - [ ] **INPUT-11 多选与批量操作** · QoL — 列表支持 Shift / Ctrl（macOS 为 ⌘）多选和全选，并标明"全选"的范围是当前页、筛选结果还是全部数据。批量操作前可预览影响范围，替换类操作可预览前后差异。部分失败后列出成功项与失败项，可仅重试失败项。跨页或筛选后仍保留的选中项显示总数，说明其中包含当前看不见的对象，可一次清除。批量编辑时，取值不一致的属性显示为混合状态，只统一应用用户改过的属性。焦点所在项与选中项的外观可以区分。焦点移到其他区域后，原列表的选中项以非活动样式保留。
-- [ ] **INPUT-12 触控板、触摸屏、手写笔与鼠标附加键** · QoL — 触控板平滑滚动、双指缩放和惯性滚动正常。指针位于横向标签栏或宽表格上时，滚轮可横向滚动。触摸屏点击目标尺寸足够。鼠标侧键执行前进和后退，中键关闭或新建标签。遵循系统的滚动方向、滚动速度和双击间隔设置；滚轮经过数字框或下拉框时不意外改变其值。用触摸点按文本区域时弹出触摸键盘（Windows），键盘出现后当前输入位置仍可见。绘画、标注等依赖手写笔的产品，支持压感和笔按钮，笔与触控之间切换时不丢失笔画；设备仅被识别为鼠标时，提供诊断信息。压感缺失或多显示器下笔尖与指针错位时，可切换手写笔输入接口并校正映射区域。\
+- [ ] **INPUT-12 触控板、触摸屏、手写笔与鼠标附加键** · QoL — 触控板平滑滚动、双指缩放和惯性滚动正常。指针位于横向标签栏或宽表格上时，滚轮可横向滚动。触摸屏点击目标尺寸足够。鼠标侧键执行前进和后退，中键关闭或新建标签。遵循系统的鼠标主键、滚动方向、滚动速度和双击间隔设置；滚轮经过数字框或下拉框时不意外改变其值。用触摸点按文本区域时弹出触摸键盘（Windows），键盘出现后当前输入位置仍可见。绘画、标注等依赖手写笔的产品，支持压感和笔按钮，笔与触控之间切换时不丢失笔画；设备仅被识别为鼠标时，提供诊断信息。压感缺失或多显示器下笔尖与指针错位时，可切换手写笔输入接口并校正映射区域。\
   常见问题：Windows 上触控板双指滚动按固定步长跳动。
 - [ ] **INPUT-13 拖出** · QoL — 应用内的图片、生成的文件和导出项可直接拖到桌面、文件管理器或聊天窗口。拖到文件管理器得到的文件，本应用可以再次打开。拖到文本位置时得到标题、链接等可读内容，不是内部标识。
 - [ ] **INPUT-14 以撤销代替确认** · QoL — 高频且可逆的操作（归档、移除、关闭标签、切换配置）立即生效，并提供 Ctrl/Cmd + Z 或短暂显示的"撤销"提示条。仅不可逆操作弹出确认。不可逆操作的确认写明作用对象的名称，作用于多个对象时写明数量。退出和"全部关闭"这类一次结束多项工作的操作，可设为确认后或按住快捷键才执行，可只对键盘触发生效；有未保存更改时，该确认与 DATA-03 的提示合并为一次。撤销范围与历史规则见 DATA-04。\
@@ -323,7 +323,7 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
 - [ ] **NETWORK-05 代理与企业网络** · QoL — 可手动配置 HTTP / SOCKS5。自签名证书和受限网络有明确提示。代理设置可测试连接、可设不走代理的地址。多网卡环境下可指定出口网卡和 IP 协议族。帮助或管理员文档列出应用自身服务（更新、同步、遥测、扩展市场等）所用的域名及各自用途，并随版本更新。邮件服务器、接口地址等外部服务的设置同样可以当场测试连接，并显示具体的失败原因。跟随系统代理、各网络栈遵循代理和不改走直连见 NETWORK-01。
 - [ ] **NETWORK-06 流量与计费控制** · QoL — 大文件传输、后台更新和按流量计费的网络下，用户可控制触发条件。系统将网络标为按流量计费或低数据模式时，非紧急的后台同步、预加载和自动更新暂停或推迟，说明原因，用户可以选择仍然继续。调用按量计费的服务（包括用户自带密钥调用的云端接口）时，用量和费用可以查看。估算值的标注见 TASK-13。用量可设上限，逼近上限时预警。自动触发的计费请求可以单独关闭。自动下载可以按内容类型和大小上限分别设置。
 - [ ] **NETWORK-07 登录回调** · 基线 — 使用第三方账号或单点登录时，登录页在系统浏览器或系统提供的认证界面中打开，网址可以核验。应用窗口内不出现索取其他服务密码的网页表单。通过浏览器登录后，返回原窗口和原任务，保留此前的输入。只接受与当前授权请求匹配的回调。处理取消、超时、回调失败、重复回调、多实例和账号选择等情况。
-- [ ] **NETWORK-08 传输加密与服务身份验证** · 基线 — 账号、私密内容和受保护服务通过验证服务身份的加密连接传输。证书验证失败时停止敏感操作并说明原因，不自动关闭验证继续发送凭据。服务身份按操作系统的证书信任库验证，组织部署到系统中的根证书无需在应用内另行配置即可生效。对特定服务固定了证书的连接不受此限，被 TLS 检查拦截时说明原因。无法使用系统信任库时，可以在应用内导入额外的根证书。用户手动信任的证书和主机例外集中列出，可以查看和逐项撤销。忽略证书错误的选项只作用于指定的主机。服务端要求客户端证书时，应用可以使用系统证书库中的证书。有多张可用证书时由用户选择，之后可以更换。证书请求是可选的，而本机没有合适证书或用户取消选择时，不带证书继续连接。\
+- [ ] **NETWORK-08 传输加密与服务身份验证** · 基线 — 账号、私密内容和受保护服务通过验证服务身份的加密连接传输。证书验证失败时停止敏感操作并说明原因，不自动关闭验证继续发送凭据。服务身份按操作系统的证书信任库验证，组织部署到系统中的根证书无需在应用内另行配置即可生效。对特定服务固定了证书的连接不受此限，被 TLS 检查拦截时说明原因。无法使用系统信任库时，可以在应用内导入额外的根证书。用户手动信任的证书和主机例外集中列出，可以查看和逐项撤销。忽略证书错误的选项只作用于指定的主机。\
   常见问题：公司代理环境中连接失败，应用自动关闭证书验证，此后账号凭据也通过该连接发送。
 - [ ] **NETWORK-09 IPv6 网络可用性** · 基线 — 在只有 IPv6 的网络中，登录、核心请求和下载正常工作，没有硬编码的 IPv4 地址依赖。\
   常见问题：登录正常，应用内下载却因硬编码的 IPv4 地址永久失败。
@@ -331,6 +331,8 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
   常见问题：笔记在台式机上删除后，离线一周的笔记本联网时又把它上传回来。
 - [ ] **NETWORK-11 离线保留** · QoL — 只在本机保留部分在线资料的产品，用户可以把选定的内容设为离线保留。准备过程显示进度，完成后标明实际包含的范围（子页面、附件、数据库的行数）和未能准备的部分。自动清理缓存或回收空间时不移除这些内容。存储空间不足、授权撤销或远端删除导致无法继续保留时，标明受影响的内容和原因，不再显示为可离线。可以只移除本地副本以释放空间，远端内容不受影响，删除前的范围说明见 DATA-10。\
   常见问题：出发前笔记显示已下载，断网后才发现附件已被缓存清理回收，只剩正文。
+- [ ] **NETWORK-12 客户端证书** · 基线 — 服务端要求客户端证书时，应用可以使用系统证书库中的证书。有多张可用证书时由用户选择，之后可以更换。没有合适的证书或用户取消选择时，不带证书继续连接。服务端因此拒绝连接时，说明需要客户端证书，并可重新选择。界面、辅助进程和命令行入口的处理一致。\
+  常见问题：服务端的证书请求是可选的，浏览器能登录，桌面应用却在握手时直接失败，只显示连接错误。
 
 ## SYSTEM · 系统集成
 
@@ -385,7 +387,7 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
   常见问题：直接从 DMG 启动，应用试图在程序旁创建数据库，首次启动永久停在加载画面。
 - [ ] **INSTALL-11 处理器架构** · 基线 — 在 Apple Silicon、Windows on ARM 和 Linux aarch64 上原生运行，或明确声明通过模拟运行。安装程序和更新器选择与系统匹配的架构；随附的辅助程序同样原生运行，或明确声明通过模拟运行。加载到系统进程中的扩展（右键菜单项、缩略图、输入法）与系统架构一致。平台已宣布停用某个兼容层时，主程序、辅助程序、安装脚本和装入其他程序的插件在停用前提供原生版本。插件因架构不符而未加载时，标明是哪个插件和原因。\
   常见问题：主程序是 arm64，随附的 x64 FFmpeg 在 Windows on ARM 上通过模拟运行，转码速度只有原生的几分之一。
-- [ ] **INSTALL-12 签名、来源核验与系统拦截** · 基线 — 下载来源和发布者可核验。Windows 和 macOS 上所有可执行文件（包括辅助程序、更新器和卸载器）均已签名，Linux 上软件包或软件源已签名。SmartScreen、Gatekeeper 等系统拦截有说明和正确的处理方式，已签名的新版本在积累信誉前仍可能触发 SmartScreen 警告。组件被安全软件隔离时说明受影响的组件和修复路径。\
+- [ ] **INSTALL-12 签名、来源核验与系统拦截** · 基线 — 下载来源和发布者可核验。Windows 和 macOS 上所有可执行文件（包括辅助程序、更新器和卸载器）均已签名，Linux 上软件包或软件源已签名。SmartScreen、Gatekeeper 等系统拦截有说明和正确的处理方式，已签名的新版本在积累信誉前仍可能触发 SmartScreen 警告。组件被安全软件隔离时说明受影响的组件和修复路径。更新后，系统为应用及其辅助程序放行的防火墙规则和文件夹访问许可继续有效，用户改过的规则不被重置。\
   常见问题：主程序通过了 SmartScreen，首次调用未签名的转码辅助程序时弹出"未知发布者"警告。
 - [ ] **INSTALL-13 以普通权限运行，按需提权** · 基线 — 主程序默认以普通权限运行，只有需要管理员权限的操作才单独提权，入口上标出提权标记（Windows 为盾牌图标），操作完成后回到普通权限。需要持续系统权限的部分放在服务或辅助进程中。以管理员身份运行时提示其副作用：Windows 下从未提权的程序（如资源管理器）拖入会被阻止；以另一个管理员账户运行时，配置写入该账户的目录；标准权限下映射的网络驱动器在提权进程中不可见；从本应用启动的程序同样以管理员身份运行。在 Windows 管理员保护下，提权进程使用单独的用户配置，写入用户设置和按用户安装的操作以普通权限完成，结果在普通会话中生效。\
   常见问题：整个程序以管理员身份运行，用户无法把资源管理器中的文件拖进窗口。
@@ -394,7 +396,7 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
 ## PRIVACY · 权限、账号与隐私
 
 - [ ] **PRIVACY-01 按任务申请权限** · 基线 — 需要时才申请权限，说明访问的内容和用途。用户拒绝后其余功能仍可使用。系统权限请求中由应用提供的用途说明使用用户的界面语言，写明具体用途。
-- [ ] **PRIVACY-02 权限撤销后的处理** · 基线 — macOS 隐私设置、Linux 沙箱门户或目录授权被撤销后，给出提示并提供重新授权的方式。需要多项系统权限的产品，在一处列出各项权限的用途、当前状态和授权入口。系统设置中显示已授权、应用实际未获得权限时（常见于系统或应用升级之后），应用按实际状态显示为未生效，并给出与当前系统版本一致的恢复步骤。设备或服务无法使用时，区分系统隐私设置拒绝、授权尚待确认、设备被其他程序占用和设备不存在，分别说明并给出对应入口，不统一显示为"未找到设备"。用户在系统设置中授予权限后，应用自动识别并启用相关功能。平台要求重启才能生效时，说明这一点并提供重新启动的按钮。
+- [ ] **PRIVACY-02 权限撤销后的处理** · 基线 — macOS 隐私设置、Linux 沙箱门户或目录授权被撤销后，给出提示并提供重新授权的方式。需要多项系统权限的产品，在一处列出各项权限的用途、当前状态和授权入口。系统设置中显示已授权、应用实际未获得权限时（常见于系统或应用升级之后），应用按实际状态显示为未生效，并给出与当前系统版本一致的恢复步骤。只授权了部分文件夹或应用时，在该范围内正常工作并显示范围，超出范围时单独说明。设备或服务无法使用时，区分系统隐私设置拒绝、授权尚待确认、设备被其他程序占用和设备不存在，分别说明并给出对应入口。用户在系统设置中授予权限后，应用自动识别并启用相关功能。平台要求重启才能生效时，说明这一点并提供重新启动的按钮。
 - [ ] **PRIVACY-03 凭据存储** · 基线 — 密钥和登录状态存放在系统钥匙串或凭据管理器中（Windows Credential Manager、macOS Keychain、Linux Secret Service），不出现在日志、导出文件、截图和界面明文中。显示、复制、记录或在浏览器中打开含凭据的地址（仓库远程地址、代理地址、连接串）时，去掉其中的凭据部分。钥匙串被锁定、不存在或迁移后解密失败时，提供"仅本次会话使用"或重新登录，不静默改为写入普通配置文件。凭据不出现在辅助程序的命令行参数和错误回显中；保存的凭据只用于授权的服务，跟随重定向或切换镜像时不转发。应用保存的网站和服务凭据可以列出并逐条删除。
 - [ ] **PRIVACY-04 遥测透明、可关闭** · 基线 — 说明发送的内容和目的。默认值合理。当前状态可查看，可随时关闭。不携带用户内容的自发连接（更新检查、扩展列表、在线资源）同样列出用途和关闭方式，以本地工作为主的产品提供联网总开关。由服务端控制的功能实验与遥测分开说明，可查看当前生效的实验并退出。错误报告、使用统计和含用户内容的数据分别说明、分别开关，含用户内容的类别默认关闭。发送的数据可以在发送前预览或在发送后查看。采集范围扩大时重新征求同意，用户作出选择前不按扩大后的范围采集。支持扩展的产品，在联网总开关和遥测开关旁说明它们是否约束扩展。崩溃报告的内容与脱敏见 HELP-05。
 - [ ] **PRIVACY-05 退出与切换账号或工作区** `联网` · 基线 — 草稿、待同步内容、下载和本地缓存的归属明确。切换前可看到未完成的工作。退出或切换账号后，旧账号已安排的提醒被取消，已显示的通知被撤回，点击残留的旧通知不会打开旧账号的内容。小组件、系统控件和系统搜索中旧账号的内容一并移除，后台重建的索引不把它们写回。账号当前登录的设备和会话可以查看，显示设备名和最近活动时间。可从其他已登录的设备或账号网页结束某台设备上的登录。旧账号延迟响应的处理见 TASK-11。
@@ -517,7 +519,7 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
 
 ## MANAGED · 组织部署与受管环境
 
-适用：会被公司、学校或机房批量安装、锁定配置或统一管理更新的产品。仅支持个人安装的产品可跳过本节；普通多用户计算机上的会话隔离见 WINDOW-05。代理见 NETWORK-01、NETWORK-05，企业证书见 NETWORK-08。
+适用：会被公司、学校或机房批量安装、锁定配置或统一管理更新的产品。仅支持个人安装的产品可跳过本节；普通多用户计算机上的会话隔离见 WINDOW-05。代理见 NETWORK-01、NETWORK-05，企业证书见 NETWORK-08、NETWORK-12。
 
 - [ ] **MANAGED-01 无人值守部署** `分发` · 基线 — 支持批量部署的产品，安装、升级和卸载可通过有文档的非交互方式完成。管理员可获得结果、失败原因和重启要求。无人登录的会话中不显示对话框。\
   常见问题：管理系统显示命令已执行，安装程序实际在隐藏窗口中等待点击"下一步"。
@@ -607,6 +609,7 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
 - INPUT-09、INPUT-13：工具包在 Flatpak 沙箱应用之间拖放文件时使用 FileTransfer 门户（`application/vnd.portal.filetransfer`），会话默认（`autostop`）在第一次 `RetrieveFiles()` 后关闭。macOS `NSItemProvider.loadFileRepresentation` 写出的临时文件在回调返回时删除，需要在回调内复制。
 - INPUT-10：X11 上剪贴板内容由持有它的应用提供，应用退出后随之丢失。运行着剪贴板管理器时，应用在退出前按 freedesktop 的 Clipboard Manager 规范，经 `CLIPBOARD_MANAGER` 和 `SAVE_TARGETS` 把数据交给它。GTK 提供 `gtk_clipboard_store` 和 `gdk_clipboard_store_async`。
 - INPUT-12：Windows 上手写笔有 Windows Ink 与 WinTab 两套接口，驱动或应用只支持其一时压感丢失（Krita 的 Tablet Settings、Blender 的 Tablet API 均提供切换）；WinTab 坐标在多显示器下按虚拟桌面映射，需校正。
+- INPUT-12：Windows 上普通窗口消息已按系统的主键设置映射。`GetAsyncKeyState` 返回物理按键的状态，读取 `VK_LBUTTON` 或 `VK_RBUTTON` 前用 `GetSystemMetrics(SM_SWAPBUTTON)` 判断是否互换。
 - INPUT-19：`NSSecureTextField` 会自动启用安全输入。自绘的密码框在获得焦点时调用 `EnableSecureEventInput`，失去焦点或应用转入后台时调用 `DisableSecureEventInput`，两者成对出现；未解除时，通过事件监听读取按键的其他应用收不到键盘输入，用 `RegisterEventHotKey` 注册的热键仍然有效。Chromium 为网页中的密码框专门实现了这一机制。
 - INPUT-24、INPUT-07：macOS 上 ⌘C、⌘V、⌘A、⌘Z 经主菜单"编辑"菜单中的项分发给响应链。只有菜单栏图标、不显示主菜单的应用，需要安装含编辑项的主菜单，或在面板中把这些组合键转给主菜单。
 - INPUT-25：macOS 上除 ⌃K 外，⌃Y 取回删除的文字，用户的 `DefaultKeyBinding.dict` 同样生效。
@@ -673,11 +676,13 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
 - INSTALL-08：WebView2 的 Evergreen 运行时由系统单独更新，下载新版后，持续运行的应用仍使用旧版，释放所有旧环境的引用或重启应用后才采用新版。`NewBrowserVersionAvailable` 事件可用来提示用户重启。Chrome 的 `RelaunchNotification` 策略决定提示方式，提醒期限由 `RelaunchNotificationPeriod` 设定。macOS 上的 `UpdateOnZeroWindowEnabled`（Chrome 152 起）在有待安装的安全更新、所有窗口都已关闭而应用仍在运行时，于后台重新启动完成更新。
 - INSTALL-09：macOS 上启用 Hardened Runtime 时，按实际使用的能力配置 entitlement：摄像头为 `com.apple.security.device.camera`，音频输入为 `com.apple.security.device.audio-input`，JIT 为 `com.apple.security.cs.allow-jit`。配置之外仍需取得用户的隐私授权。缺少 entitlement 时的结果取决于所用 API，可能是拒绝访问、回退、崩溃或异常行为，因此用实际的发行签名和 entitlement 配置验证这些功能。Windows 11 在 2026 年 8 月和 9 月的更新中移除了 `wmic`，改用 WMI API 或 `Get-CimInstance`。
 - INSTALL-10：从 DMG 或下载目录直接运行时，macOS 对应用做路径随机化（App Translocation），更新器无法替换程序，登录项也会指向临时路径。
-- INSTALL-11：Windows on ARM 上，x64 的外壳扩展无法加载进 ARM64 的资源管理器，右键菜单项和缩略图随之消失；这类扩展需提供 ARM64 版本。macOS 27 是最后一个通过 Rosetta 运行 Intel 应用的版本，老游戏除外。升级前安装的 Rosetta 在升级到 macOS 27 后不会自动重新安装，未写 `hostArchitecture` 的安装包默认按 arm64 运行，设为使用 Rosetta 打开的应用改为原生启动。Intel 插件和加载器可能既不出现在系统设置中，也不触发不兼容提示，宿主应用自行检查插件架构，并报告无法加载的插件。启动参数 `nox86exec=1` 使所有会用到 Rosetta 的进程在启动时崩溃，可在测试机上找出残留的依赖。
+- INSTALL-11：Windows on ARM 上，x64 的外壳扩展无法加载进 ARM64 的资源管理器，右键菜单项和缩略图随之消失；这类扩展需提供 ARM64 版本。macOS 27 是最后一个通过 Rosetta 运行 Intel 应用的版本，老游戏除外。升级前安装的 Rosetta 在升级到 macOS 27 后不会自动重新安装，未写 `hostArchitecture` 的安装包默认按 arm64 运行，设为使用 Rosetta 打开的应用改为原生启动。Intel 插件和加载器可能既不出现在系统设置中，也不触发不兼容提示。macOS 27.3 起，使用依赖 Rosetta 的音频插件或打印对话框扩展时，系统会通知用户，并在"通用"设置的 Intel 应用列表中列出；其他插件仍可能没有提示。因此宿主应用自行检查插件架构，并报告无法加载的插件。启动参数 `nox86exec=1` 使所有会用到 Rosetta 的进程在启动时崩溃，可在测试机上找出残留的依赖。
 - INSTALL-12：macOS 15 起，对签名不正确或未公证的软件，按住 Control 点按不再能绕过 Gatekeeper，由用户在系统设置的"隐私与安全性"中点击"仍要打开"。Windows 上，Smart App Control 拦截来历不明的未签名代码，且不能为单个应用放行。应用智能服务无法判断时，它允许由 Microsoft 受信任根计划中的证书颁发机构签发证书签名的代码。
+- INSTALL-12：Windows 防火墙的程序规则和受控文件夹访问的允许列表按可执行文件的位置匹配，后者的路径可以用通配符。主程序和辅助程序装在带版本号的目录下时，每次更新后按固定路径放行的规则都会失效，因此安装路径保持不变。MSIX 包每个版本的目录都不同，在清单中用 `desktop2:FirewallRules` 声明防火墙规则。
 - INSTALL-13：启用管理员保护时，Windows 通过隐藏的、由系统生成的管理员账户提权，提权进程中的 `HKCU` 和用户目录属于该账户。普通会话中映射的网络驱动器和单点登录凭据在提权进程中不可用。
 - PRIVACY-01、SYSTEM-03：通知授权请求在无人操作时弹出，可能被系统记为拒绝，此后请求一直失败。只在用户触发相关功能时请求，并在设置中显示授权状态和打开系统通知设置的入口。
 - PRIVACY-02：macOS 的辅助功能、屏幕录制等授权按代码签名和安装路径记录。临时签名（ad hoc）每次构建都变，授权随之失效，而系统设置中的开关仍显示已开启；开发构建同样用固定证书签名，并安装到固定路径。开关显示已开启而接口仍失败时，从列表移除应用后重新添加。macOS 上唤醒后短时间内，辅助功能、屏幕录制等权限的检测可能误报未授权，连续两次检测到未授权才按撤销处理。
+- PRIVACY-02：macOS 27.3 起，完全磁盘访问可以只授予部分文件夹；"设备控制与数据访问"拆为 System & App Protection Override 和辅助功能两项，前者可以只授予部分应用。用户可以选择每次询问。升级前已有的授权继续有效。
 - PRIVACY-03：Linux 上凭据的实际保护程度取决于可用的 secret store 后端。
 - PRIVACY-05：用户退出后调用 WidgetKit 的 `reloadAllTimelines()`。Core Spotlight 中 `deleteAllSearchableItems` 的完成回调可能只表示请求已记录；使用 Core Data 的 Spotlight 委托时，先停止索引再删除索引，否则索引会立即重建。
 - PRIVACY-07：macOS 剪贴板约定中，`org.nspasteboard.TransientType` 和 `org.nspasteboard.AutoGeneratedType` 表示内容是临时或自动生成的，剪贴板历史工具不记录；`ConcealedType` 表示内容需要保密。临时写入剪贴板的做法见 WINDOW-10。
@@ -698,6 +703,7 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
 - AUTOMATE-04：App Actions 的 `allowedAppInvokers` 只限制哪些应用能发现动作，其他应用仍可能直接调用，权限在执行时校验。
 - MANAGED-02：Windows 上设置写入 `FOLDERID_RoamingAppData`，可重建的缓存、日志和索引写入 `FOLDERID_LocalAppData`。Linux 上可重建的缓存放在 `$XDG_CACHE_HOME`，不与配置放在一起。
 - COMPONENT-01：macOS 和 Linux 上从图形界面启动的进程不读取 shell 配置文件，PATH 只有系统默认值。可在启动时以交互登录 shell 运行一次取得用户环境（例如 `$SHELL -ilc env`），设置超时并缓存结果，同时允许用户指定工具路径。
+- COMPONENT-02：macOS 27.3 起，`CIRAWFilter` 依赖不随系统附带的资源，用它的 `downloadresources` 或 `downloadallresources` 方法下载。离线首次打开 RAW 文件的情形单独测试。
 - COMPONENT-03：Windows 用带 `JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE` 的作业对象管理子进程；Linux 用 `prctl(PR_SET_PDEATHSIG)` 配合进程组；macOS 没有等价机制，由子进程监视父进程退出。子进程不得继承作业对象自身的句柄，因为作业对象的句柄全部关闭后 `JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE` 才会触发。`PR_SET_PDEATHSIG` 在创建子进程的线程退出时就会触发，不等整个父进程退出，因此由长期存在的线程创建子进程。
 - MEDIA-05：Linux 上 ScreenCast 门户的恢复令牌只能用一次，每次会话后换用新令牌。用户在选择器中取消时按取消处理，不报错。PipeWire 的节点 ID 会被复用，被采集的窗口关闭后，按同一节点 ID 重新连接可能采集到另一个窗口。能取得节点的 serial 时，按 serial 选择流。
 
@@ -713,7 +719,7 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
 - INPUT-02：拖动区域不向网页派发指针事件，点击自绘标题栏不会自动关闭已打开的菜单，需要另行处理。
 - INPUT-06：`keydown` 处理中检查 `isComposing`（或 keyCode 229），组合期间不响应 Enter 等提交键。只拦截提交键；对 keyCode 229 一律直接返回会同时拦截 Ctrl 组合键和 Esc。Electron 在原生 Wayland 下需加 `--enable-wayland-ime` 才能使用输入法，以所用版本的说明为准。
 - INPUT-10：Wayland 下没有近期输入事件的 serial 时，写入剪贴板可能失败且不报错，之后读取到的一直是应用自己之前写入的内容。
-- INPUT-19：Web 技术栈在 `keydown` 和 `keyup` 上都读取 `getModifierState('CapsLock')`；macOS 关闭大写锁定时只产生 `keyup`，只监听 `keydown` 会让提示残留。macOS 上调用 `app.configureWebAuthn()` 之前没有平台认证器。Electron 44 起支持的 Touch ID 需要 `keychain-access-groups` 权限。45 起支持的系统通行密钥需要 Associated Domains 权限，且不服务跨源 iframe。
+- INPUT-19：Web 技术栈在 `keydown` 和 `keyup` 上都读取 `getModifierState('CapsLock')`；macOS 关闭大写锁定时只产生 `keyup`，只监听 `keydown` 会让提示残留。macOS 上调用 `app.configureWebAuthn()` 之前没有平台认证器。Electron 44 起支持的 Touch ID 需要 `keychain-access-groups` 权限。45 起支持的系统通行密钥需要 Associated Domains 和 `com.apple.application-identifier` 权限、应用包内嵌的描述文件（`Contents/embedded.provisionprofile`），以及目标域名上的 `apple-app-site-association` 文件，因此只适用于应用自己关联的域名，且不服务跨源 iframe。第三方登录走系统浏览器（见 NETWORK-07）。
 - INPUT-24：macOS 上在应用菜单中定义带 `role` 的编辑菜单（`role: 'editMenu'`，或逐项使用 `copy`、`paste` 等角色），否则文本框中的 ⌘C、⌘V 无效。不显示菜单栏的窗口同样需要这个菜单。
 - INPUT-25：Electron 不提供默认右键菜单。应用在 `context-menu` 事件中按参数自己构建菜单：`editFlags` 决定哪些编辑项可用，`dictionarySuggestions` 和 `misspelledWord` 提供拼写建议。macOS 的写作工具和服务需要关联到目标框架；第三方的 electron-context-menu 中 `showServices` 默认关闭。
 - WINDOW-02：自绘标题栏会失去 Windows 11 贴靠布局菜单，需使用 `titleBarOverlay` 或自行处理命中测试。macOS 上系统窗口标签页默认关闭。
@@ -723,18 +729,19 @@ AI 编程 Agent 按 [AUDIT.md](AUDIT.md) 审查时，由 Agent 自行判断适�
 - TASK-18：`BaseWindow` 关闭时不销毁其中 `WebContentsView` 的 `webContents`，需显式关闭，否则内存泄漏。
 - TASK-19：`powerMonitor` 提供 `on-battery`、`on-ac`、`speed-limit-change`（macOS、Windows）和 `thermal-state-change`（macOS）事件，Linux 上改读 Power Profile Monitor portal。用户发起的长任务在渲染进程中执行时，窗口隐藏后的计时器节流（`backgroundThrottling`）会使它变慢，长任务放到工作线程或辅助进程中执行。macOS 双显卡机型上，Chromium 创建 WebGL 上下文会切到独立显卡，上下文销毁后检查是否已切回。
 - NETWORK-01：`net.fetch` 使用 Chromium 网络栈并跟随系统代理，Node.js 的 `fetch` 不使用系统代理；两者混用时代理行为不一致。`net.fetch` 从默认会话发出请求，其他会话用 `ses.fetch()`。设置 `NODE_USE_ENV_PROXY` 或 `--use-env-proxy` 后，Node.js 读取代理环境变量（`fetch` 从 v22.21.0 和 v24.0.0 起），以所用 Electron 版本内嵌的 Node.js 为准。`app` 的 `login` 事件接收网页内容和设了 `respondToAuthRequestsFromMainProcess: true` 的 utility process 的认证请求。处理函数调用 `event.preventDefault()` 并把凭据传给回调，否则所有认证都被取消，包括代理认证（`authInfo.isProxy`）。`firstAuthAttempt` 为假表示上次的凭据已被拒绝。主进程用 `net.request` 发出的请求触发请求自身的 `login` 事件，该事件没有监听器时取消认证。`net.fetch` 没有 `login` 事件，无法向它提供需要用户输入的凭据。使用 Node.js 网络栈的辅助进程和命令行入口不经过以上任何事件。这些路径分别在需要认证的代理后测试。
-- NETWORK-08：`net` 和 `net.fetch` 走 Chromium 网络栈，主进程中 Node 的 `https` 和 `fetch` 走 Node 网络栈。两者的根证书来源分别核对，不假定相同。Node 一侧见通用一节的 NETWORK-08。未处理 `select-client-certificate` 时，Electron 发送证书库中的第一张证书。处理函数调用 `event.preventDefault()`，有多张符合条件的证书时让用户选择。Electron 44 之前，主进程的 `net.request` 和 `net.fetch` 遇到服务端请求客户端证书，即使请求是可选的，也以 `ERR_SSL_CLIENT_AUTH_CERT_NEEDED` 失败。未设 `respondToAuthRequestsFromMainProcess: true` 的 utility process 不带证书继续，也不触发该事件。
+- NETWORK-08：`net` 和 `net.fetch` 走 Chromium 网络栈，主进程中 Node 的 `https` 和 `fetch` 走 Node 网络栈。两者的根证书来源分别核对，不假定相同。Node 一侧见通用一节的 NETWORK-08。
+- NETWORK-12：未处理 `select-client-certificate` 时，Electron 发送第一张匹配的证书。处理函数调用 `event.preventDefault()`，有多张匹配的证书时让用户选择；用户取消时不带参数调用 `callback()`，不带证书继续。主进程的 `net` 请求和 utility process 触发该事件时，`webContents` 为 `null`。Electron 44 之前，主进程的 `net.request` 和 `net.fetch` 遇到服务端请求客户端证书，即使请求是可选的，也以 `ERR_SSL_CLIENT_AUTH_CERT_NEEDED` 失败。未设 `respondToAuthRequestsFromMainProcess: true` 的 utility process 不带证书继续，也不触发该事件。
 - SYSTEM-01：经 Squirrel 的 `Update.exe` 启动的 Electron 应用，给 `Update.exe` 设置名称、发布者和图标，否则启动项显示为"Update"。Windows 上查询登录项时，传入与 `setLoginItemSettings` 相同的 `path` 和 `args`。`openAtLogin` 只核对注册的命令。系统是否允许启动，看 `executableWillLaunchAtLogin` 或匹配项的 `launchItems[].enabled`。其中 `executableWillLaunchAtLogin` 忽略 `args`，同一可执行文件的其他启动项也会使它为真。
 - SYSTEM-02：Linux 托盘依赖 StatusNotifierItem，GNOME 默认不显示，需要 AppIndicator 扩展；提供无托盘时的替代入口。
 - SYSTEM-04：检查 `globalShortcut.register` 的返回值；快捷键已被占用时注册失败，且不抛出异常。Electron 应用的 `.desktop` 标识无效时，GNOME 会静默拒绝全部绑定，这与 SYSTEM-17 中的应用身份是同一项配置。
-- SYSTEM-09：`webContents.print` 的 `pageRanges` 页码从 0 开始，macOS 只采用一个范围。`printToPDF` 的 `pageRanges` 是字符串，空字符串表示全部页。
+- SYSTEM-09：`webContents.print` 的 `pageRanges` 页码从 0 开始，macOS 只采用一个范围。`printToPDF` 的 `pageRanges` 是从 1 开始的字符串，例如 `'1-5, 8'`，空字符串表示全部页。Linux 上有静默打印忽略 `pageRanges`、打印整份文档而回调仍报告成功的情况（Electron 44.4.5），按打印队列的实际输出核对。
 - SYSTEM-11：Linux 上全局菜单的注册服务（`com.canonical.AppMenu.Registrar`）消失后，Electron 窗口不恢复窗口内的菜单栏，按 Alt 也不显示。
 - SYSTEM-12：Chrome 在 `chrome/` 层调用 `RegisterApplicationRestart`，Electron 只在 MSIX 更新器中调用；其他 Electron 应用需要自行注册，系统更新重启后才会重新打开。
 - SYSTEM-21：Electron 没有直接的小组件方案，跨平台项目需要单独维护一个原生目标。
 - INSTALL-02：Electron 的 `userData` 默认路径由应用名决定，改名前用 `app.setPath('userData', …)` 固定原目录。
 - INSTALL-07：electron-updater 在 Windows 上通过 `verifyUpdateCodeSignature` 校验发布者名称；6.3.0-alpha.6 之前的默认校验可被篡改的清单绕过（CVE-2024-39698）。macOS 的 Squirrel.Mac 要求应用已签名。
 - PRIVACY-03：`safeStorage` 在 Linux 上的保护程度取决于 secret store 后端，`basic_text` 后端不提供有效保护；可用 `safeStorage.getSelectedStorageBackend()` 检测当前后端。
-- PRIVACY-07：`win.setContentProtection(true)` 在 Windows 上使用 `WDA_EXCLUDEFROMCAPTURE`，下一次桌面合成时才生效，紧接着开始的截屏仍可能包含窗口。在 Windows 远程会话中，靠截取桌面工作的远程访问软件也看不到窗口。macOS 上它设置 `NSWindowSharingNone`，通过 ScreenCaptureKit 截屏的应用不受其限制。
+- PRIVACY-07：`win.setContentProtection(true)` 在 Windows 上使用 `WDA_EXCLUDEFROMCAPTURE`，下一次桌面合成时才生效，紧接着开始的截屏仍可能包含窗口。在 Windows 远程会话中，靠截取桌面工作的远程访问软件也看不到窗口。macOS 上它设置 `NSWindowSharingNone`，通过 ScreenCaptureKit 截屏的应用不受其限制。Linux 上不支持。
 - PRIVACY-13：macOS 上 `systemPreferences.promptTouchID` 使用只接受生物识别或 Apple Watch 的策略，不回退到设备密码，回退由应用自行提供。
 - TRUST-07：保持开启 `contextIsolation` 和 `sandbox`，关闭 `nodeIntegration`，为渲染外来内容的视图设置内容安全策略（CSP）。Joplin 的 CVE-2024-49362 中，相反的设置加上没有沙箱的预览 iframe，使笔记中的一个链接变成了命令执行。
 - MANAGED-02、DATA-15：默认把 `sessionData` 放在 `userData` 下，在 Windows 上即 Roaming。它除了 Chromium 磁盘缓存，还存放 localStorage、Cookie、网络状态等会话数据。应用不靠浏览器存储保存用户数据时，可以在 `ready` 之前用 `app.setPath('sessionData', …)` 把它移到单独的缓存目录。否则只移到本机数据目录（Windows 的 Local），不当作可清理的缓存。

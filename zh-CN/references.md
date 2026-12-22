@@ -47,6 +47,7 @@
 - [VS Code · User and workspace settings](https://code.visualstudio.com/docs/configure/settings)：`editor.renderWhitespace`；`@modified` 筛选与单项重置；只在键盘触发时确认关闭；可关闭会话恢复；未命名编辑器以内容作标签。对应条目：`TYPO-07`、`SETTINGS-02`、`INPUT-14`、`WINDOW-06`。
 - [Obsidian · Readable line length](https://help.obsidian.md/Editing+and+formatting/Readable+line+length)、[Notion · Customize and style your content](https://www.notion.com/help/customize-and-style-your-content)：限制行宽，或全宽开关。对应条目：`TYPO-04`。
 - [VS Code · editorOptions.ts](https://github.com/microsoft/vscode/blob/03c265b1adee71ac88f833e065f7bb956b60550a/src/vs/editor/common/config/editorOptions.ts#L2089)：`editor.fontWeight` 接受 1 至 1000 的数值字重，经 `editor.fontVariations` 对应到可变字体的字重。对应条目：`TYPO-02`。
+- [Signal Desktop · #3860](https://github.com/signalapp/Signal-Desktop/issues/3860)、[Claude Code · #91179](https://github.com/anthropics/claude-code/issues/91179)：在对话中复制较长的选中内容时，只得到其中一部分。对应条目：`TYPO-06`。
 
 ## A11Y · 无障碍
 
@@ -66,7 +67,7 @@
 - [W3C · Understanding SC 2.1.4 Character Key Shortcuts](https://www.w3.org/WAI/WCAG21/Understanding/character-key-shortcuts.html)、[WCAG 2.1](https://www.w3.org/TR/2025/REC-WCAG21-20250506/#character-key-shortcuts)：由字符键构成的快捷键可以关闭、重新映射，或只在所属控件获得焦点时生效。对应条目：`A11Y-01`。
 - [bama · design-rules.md](https://github.com/daveebbelaar/bama/blob/22dc792ea040a35270c219c669f626594267aa1f/skills/design/mac-design/design-rules.md#L131)：用键盘一次展开树的全部层级。对应条目：`A11Y-01`。
 - [swiftui-macos-skill · accessibility.md](https://github.com/kageroumado/swiftui-macos-skill/blob/35dd9e51bc4223be7d7ea98733369e2054bcbd2f/skills/swiftui-macos/references/accessibility.md#L124-L126)：焦点移到新建的对象。对应条目：`A11Y-02`。
-- [cross-platform-app-checklist · display.md](https://github.com/agentx-icu/cross-platform-app-checklist/blob/4825c2398a4ffa6cd3507ac5295a76a07e7f71fd/references/display.md#L251-L280)：减少动效后，等待 `transitionend` 的流程停住不动。对应条目：`A11Y-07`。
+- [W3C · CSS Transitions Level 1](https://www.w3.org/TR/css-transitions-1/)：合计时长不大于 0 时过渡不启动，也不触发 `transitionend`，减少动效后等待该事件的流程停住不动。对应条目：`A11Y-07`。
 - [W3C · CSS Color Adjustment Level 1](https://www.w3.org/TR/css-color-adjust-1/)、[Microsoft · Contrast themes](https://learn.microsoft.com/en-us/windows/apps/design/accessibility/high-contrast-themes)、[GitHub Desktop · #22949](https://github.com/desktop/desktop/issues/22949)：强制颜色模式去掉阴影和大部分背景图，只靠它们表示的焦点和选中随之消失。对应条目：`A11Y-05`。
 - [Apple · accessibilityDisplayShouldIncreaseContrast](https://developer.apple.com/documentation/appkit/nsworkspace/accessibilitydisplayshouldincreasecontrast)、[XDG Desktop Portal · Settings](https://flatpak.github.io/xdg-desktop-portal/docs/doc-org.freedesktop.portal.Settings.html)：macOS 和 Linux 向应用提供高对比度和减少动态效果的设置。对应条目：`A11Y-05`、`A11Y-07`。
 - [Apple · AXAnimatedImagesEnabled()](https://developer.apple.com/documentation/accessibility/axanimatedimagesenabled())、[Electron · systemPreferences v45.5.0](https://github.com/electron/electron/blob/v45.5.0/docs/api/system-preferences.md)：macOS 14 新增动态图像的系统设置，应用可以读取并遵循。对应条目：`A11Y-07`。
@@ -124,6 +125,7 @@
 - [Audacity · Errors FAQ](https://manual.audacityteam.org/man/faq_errors.html)：不同类型的音轨之间不能粘贴。对应条目：`INPUT-10`。
 - [freedesktop · Clipboard Manager](https://www.freedesktop.org/wiki/ClipboardManager/)、[Electron · #54645](https://github.com/electron/electron/issues/54645)：X11 上剪贴板内容要交给剪贴板管理器才能在应用退出后保留，Wayland 下写入可能失败且不报错。对应条目：`INPUT-10`。
 - [Electron · app.configureWebAuthn v45.7.0](https://github.com/electron/electron/blob/v45.7.0/docs/api/app.md)、[Atlassian · TRELLO-1899](https://jira.atlassian.com/browse/TRELLO-1899)、[Microsoft Entra · Passkeys from external identity providers](https://techcommunity.microsoft.com/blog/microsoft-entra-blog/sign-in-to-microsoft-apps-with-passkeys-from-external-identity-providers/4556448)：没有平台认证器的内嵌登录视图停在通行密钥验证，改在系统浏览器中登录后解决。对应条目：`INPUT-19`。
+- [Microsoft Learn · GetAsyncKeyState](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getasynckeystate)、[PowerToys · #30714](https://github.com/microsoft/PowerToys/issues/30714)：交换鼠标主键后，物理按键与映射后的按键不同。对应条目：`INPUT-12`。
 
 ## WINDOW · 窗口
 
@@ -279,7 +281,7 @@
 - [Zotero · Zotero data](https://www.zotero.org/support/zotero_data)：远端较新的变更可能覆盖本地恢复的数据。对应条目：`NETWORK-10`。
 - [mpv · Manual · --tls-ca-file](https://mpv.io/manual/stable/#options-tls-ca-file)、[Raycast · Settings](https://manual.raycast.com/settings)：添加证书颁发机构，而不是关闭证书验证。对应条目：`NETWORK-08`。
 - [Electron · app `login` event](https://github.com/electron/electron/blob/v45.5.0/docs/api/app.md#event-login)、[VS Code · #241683](https://github.com/microsoft/vscode/issues/241683)、[Claude Code · #98631](https://github.com/anthropics/claude-code/issues/98631)：未处理时包括代理认证在内的认证一律取消，命令行入口或打包的桌面应用在需要认证的代理后无法连接。对应条目：`NETWORK-01`。
-- [IETF · RFC 8446 §4.4.2](https://www.rfc-editor.org/rfc/rfc8446#section-4.4.2)、[Electron · app `select-client-certificate` event](https://github.com/electron/electron/blob/v45.7.0/docs/api/app.md#event-select-client-certificate)、[VS Code · #349895](https://github.com/microsoft/vscode/issues/349895)、[Mattermost Desktop · #3570](https://github.com/mattermost/desktop/issues/3570)：没有合适的证书时，客户端不带证书继续握手；不处理客户端证书请求的桌面应用无法连接，即使请求是可选的。对应条目：`NETWORK-08`。
+- [IETF · RFC 9846 §4.5.1](https://www.rfc-editor.org/rfc/rfc9846.html#section-4.5.1)、[Electron · app `select-client-certificate` event](https://github.com/electron/electron/blob/v45.7.0/docs/api/app.md#event-select-client-certificate)、[VS Code · #349895](https://github.com/microsoft/vscode/issues/349895)、[Mattermost Desktop · #3570](https://github.com/mattermost/desktop/issues/3570)、[Electron · Breaking changes v45.8.2](https://github.com/electron/electron/blob/v45.8.2/docs/breaking-changes.md)：没有合适的证书时，客户端不带证书继续握手；不处理客户端证书请求的桌面应用无法连接，即使请求是可选的。对应条目：`NETWORK-12`。
 - [GLib · GNetworkMonitor:network-metered](https://docs.gtk.org/gio/property.NetworkMonitor.network-metered.html)、[Microsoft Learn · OneDrive group policy](https://learn.microsoft.com/en-us/sharepoint/use-group-policy)、[Nextcloud Desktop · #6611](https://github.com/nextcloud/desktop/issues/6611)：系统会报告按流量计费的网络，同步客户端在这类网络上暂停并通知用户，用户可以选择继续。对应条目：`NETWORK-06`。
 
 ## SYSTEM · 系统集成
@@ -318,7 +320,7 @@
 - [XDG Desktop Portal · GlobalShortcuts](https://flatpak.github.io/xdg-desktop-portal/docs/doc-org.freedesktop.portal.GlobalShortcuts.html)：桌面返回实际绑定的快捷键。对应条目：`SYSTEM-04`。
 - [Microsoft · Message duration](https://learn.microsoft.com/en-us/windows/win32/winauto/message-duration)：通知显示时长的系统设置。对应条目：`SYSTEM-16`。
 - [Apple HIG · App icons](https://developer.apple.com/design/human-interface-guidelines/app-icons)、[Microsoft Learn · Construct your Windows app's icon](https://learn.microsoft.com/en-us/windows/apps/design/style/iconography/app-icon-construction)、[heise · Icons in macOS 26](https://heise.de/-11075561)：不符合平台外形或缺少主题变体的图标会被系统垫上底板。对应条目：`SYSTEM-07`。
-- [KDE · #436388](https://bugs.kde.org/show_bug.cgi?id=436388)、[Electron · webContents](https://github.com/electron/electron/blob/main/docs/api/web-contents.md)：所选的页码范围被忽略，打印出整份文档。对应条目：`SYSTEM-09`。
+- [KDE · #436388](https://bugs.kde.org/show_bug.cgi?id=436388)、[Electron · webContents v45.8.2](https://github.com/electron/electron/blob/v45.8.2/docs/api/web-contents.md)、[Electron · PrintToPDFOptions v45.8.2](https://github.com/electron/electron/blob/v45.8.2/docs/api/structures/print-to-pdf-options.md)、[Electron · #54326](https://github.com/electron/electron/issues/54326)：所选的页码范围被忽略，打印出整份文档。对应条目：`SYSTEM-09`。
 - [Electron · #56066](https://github.com/electron/electron/issues/56066)：Linux 上全局菜单服务消失后，窗口菜单栏没有恢复。对应条目：`SYSTEM-11`。
 
 ## INSTALL · 安装、更新与卸载
@@ -348,6 +350,7 @@
 - [Apple · Upcoming changes to Rosetta support](https://developer.apple.com/news/?id=w5ngl9k2)、[macOS 26 Release Notes](https://developer.apple.com/documentation/macos-release-notes/macos-26-release-notes)、[Microsoft · WMIC removal](https://support.microsoft.com/en-us/topic/windows-management-instrumentation-command-line-wmic-removal-from-windows-e9e83c7f-4992-477f-ba1d-96f694b8665d)：兼容层的停用与系统自带工具的移除。对应条目：`INSTALL-11`、`INSTALL-09`。
 - [Microsoft · Smart App Control](https://learn.microsoft.com/en-us/windows/apps/develop/smart-app-control/overview)、[What is Smart App Control](https://support.microsoft.com/en-us/topic/what-is-smart-app-control-285ea03d-fa88-4d56-882e-6698afdb7003)、[Apple · Safely open apps on your Mac](https://support.apple.com/en-us/102445)、[Updates to runtime protection in macOS Sequoia](https://developer.apple.com/news/?id=saqachfa)：系统如何拦截未签名的代码，以及用户如何放行。对应条目：`INSTALL-12`。
 - [Windows IT Pro Blog · A unified future for app updates](https://techcommunity.microsoft.com/blog/windows-itpro-blog/introducing-a-unified-future-for-app-updates-on-windows/4416354)、[microsoft/windows-uop](https://github.com/microsoft/windows-uop/blob/8278913d76a077dd82dd04db843f89b044e7a8c1/README.md)：自行更新的 Windows 应用可以把更新的安排交给系统。对应条目：`INSTALL-03`。
+- [Hermes Agent · #166430](https://github.com/NousResearch/hermes-agent/issues/166430)、[GitHub Desktop · #14139](https://github.com/desktop/desktop/issues/14139)、[Microsoft Learn · desktop2:FirewallRules](https://learn.microsoft.com/en-us/uwp/schemas/appxpackage/uapmanifestschema/element-desktop2-firewallrules)、[Microsoft Learn · Controlled folder access](https://learn.microsoft.com/en-us/defender-endpoint/controlled-folders)：安装路径随更新变化，每次更新后防火墙提示和文件夹访问拦截再次出现。对应条目：`INSTALL-12`。
 
 ## PRIVACY · 权限、账号与隐私
 
@@ -371,6 +374,7 @@
 - [Quicker · 常见问题](https://getquicker.net/KC/Manual/Doc/faq)、[秀丸エディタ · トラブル対策](https://help.maruo.co.jp/hidemaru/html/070_Env_Trouble.html)：与其他剪贴板监视程序的冲突，以及切换监视方式。对应条目：`PRIVACY-10`。
 - [Microsoft Learn · Recall for developers](https://learn.microsoft.com/en-us/windows/apps/develop/windows-integration/recall/)、[Microsoft Learn · SetWindowDisplayAffinity](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setwindowdisplayaffinity)、[Signal · By default, Signal doesn't Recall](https://signal.org/blog/signal-doesnt-recall/)、[Brave · Blocking Recall](https://brave.com/privacy-updates/35-block-recall/)、[Electron · setContentProtection v45.7.0](https://github.com/electron/electron/blob/v45.7.0/docs/api/browser-window.md)：把窗口排除在截屏之外也能挡住 Recall，但可能影响辅助软件和远程协助，各平台能做到的范围也不同。对应条目：`PRIVACY-07`。
 - [Apple · builtInSensorInaccessible](https://developer.apple.com/documentation/localauthentication/laenvironment/mechanismbiometry/builtinsensorinaccessible)、[Cryptomator · #4220](https://github.com/cryptomator/cryptomator/issues/4220)、[Electron · #37889](https://github.com/electron/electron/issues/37889)：合盖时内置生物识别传感器不可用，只用生物识别的解锁选项从设置中消失。对应条目：`PRIVACY-13`。
+- [Apple · macOS 27.3 Release Notes](https://developer.apple.com/documentation/macos-release-notes/macos-27_3-release-notes)：受保护文件夹和应用的部分授权，另行下载的 `CIRAWFilter` 资源，以及依赖 Rosetta 的插件的提示。对应条目：`PRIVACY-02`、`COMPONENT-02`、`INSTALL-11`。
 
 ## HELP · 帮助、反馈与诊断
 
