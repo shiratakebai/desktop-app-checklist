@@ -67,6 +67,7 @@
 - [W3C · Understanding SC 2.1.4 Character Key Shortcuts](https://www.w3.org/WAI/WCAG21/Understanding/character-key-shortcuts.html)、[WCAG 2.1](https://www.w3.org/TR/2025/REC-WCAG21-20250506/#character-key-shortcuts)：由字符键构成的快捷键可以关闭、重新映射，或只在所属控件获得焦点时生效。对应条目：`A11Y-01`。
 - [bama · design-rules.md](https://github.com/daveebbelaar/bama/blob/22dc792ea040a35270c219c669f626594267aa1f/skills/design/mac-design/design-rules.md#L131)：用键盘一次展开树的全部层级。对应条目：`A11Y-01`。
 - [swiftui-macos-skill · accessibility.md](https://github.com/kageroumado/swiftui-macos-skill/blob/35dd9e51bc4223be7d7ea98733369e2054bcbd2f/skills/swiftui-macos/references/accessibility.md#L124-L126)：焦点移到新建的对象。对应条目：`A11Y-02`。
+- [GitHub Copilot app · #1220](https://github.com/github/app/issues/1220)、[Kiro · #12486](https://github.com/kirodotdev/Kiro/issues/12486)、[Proton · #462](https://github.com/moonbit-community/proton/issues/462)：切换到其他应用再返回后键盘焦点丢失，包括屏幕阅读器运行时。对应条目：`A11Y-02`。
 - [W3C · CSS Transitions Level 1](https://www.w3.org/TR/css-transitions-1/)：合计时长不大于 0 时过渡不启动，也不触发 `transitionend`，减少动效后等待该事件的流程停住不动。对应条目：`A11Y-07`。
 - [W3C · CSS Color Adjustment Level 1](https://www.w3.org/TR/css-color-adjust-1/)、[Microsoft · Contrast themes](https://learn.microsoft.com/en-us/windows/apps/design/accessibility/high-contrast-themes)、[GitHub Desktop · #22949](https://github.com/desktop/desktop/issues/22949)：强制颜色模式去掉阴影和大部分背景图，只靠它们表示的焦点和选中随之消失。对应条目：`A11Y-05`。
 - [Apple · accessibilityDisplayShouldIncreaseContrast](https://developer.apple.com/documentation/appkit/nsworkspace/accessibilitydisplayshouldincreasecontrast)、[XDG Desktop Portal · Settings](https://flatpak.github.io/xdg-desktop-portal/docs/doc-org.freedesktop.portal.Settings.html)：macOS 和 Linux 向应用提供高对比度和减少动态效果的设置。对应条目：`A11Y-05`、`A11Y-07`。
@@ -230,6 +231,7 @@
 ## FILE · 文件与资源
 
 - [Apple · Accessing files from the macOS App Sandbox](https://developer.apple.com/documentation/security/accessing-files-from-the-macos-app-sandbox)：沙箱下的持久授权与安全作用域书签。对应条目：`FILE-01`。
+- [ZapFast · #1754](https://github.com/crmne/zapfast/issues/1754)、[Sawhorse · #31](https://github.com/sawhorse3d/sawhorse/issues/31)、[Wordcraft · #6867](https://github.com/storytold/wordcraft/issues/6867)：保存的文件缺少扩展名，或扩展名与所选类型不符。对应条目：`FILE-01`。
 - [Microsoft · Build a Cloud Sync Engine that Supports Placeholder Files](https://learn.microsoft.com/en-us/windows/win32/cfapi/build-a-cloud-file-sync-engine)：仅联机的占位文件。对应条目：`FILE-05`。
 - [KDE HIG · Simple by default](https://develop.kde.org/hig/simple_by_default/)：不经打开对话框的文件同样进入最近文件；撤销提示期间推迟不可逆删除。对应条目：`FILE-02`、`INPUT-14`、`DATA-04`。
 - [OBS · Standard Recording Output Guide](https://obsproject.com/kb/standard-recording-output-guide)：录制文件名模板，含来源与时间变量。对应条目：`FILE-03`。
@@ -281,7 +283,7 @@
 - [Zotero · Zotero data](https://www.zotero.org/support/zotero_data)：远端较新的变更可能覆盖本地恢复的数据。对应条目：`NETWORK-10`。
 - [mpv · Manual · --tls-ca-file](https://mpv.io/manual/stable/#options-tls-ca-file)、[Raycast · Settings](https://manual.raycast.com/settings)：添加证书颁发机构，而不是关闭证书验证。对应条目：`NETWORK-08`。
 - [Electron · app `login` event](https://github.com/electron/electron/blob/v45.5.0/docs/api/app.md#event-login)、[VS Code · #241683](https://github.com/microsoft/vscode/issues/241683)、[Claude Code · #98631](https://github.com/anthropics/claude-code/issues/98631)：未处理时包括代理认证在内的认证一律取消，命令行入口或打包的桌面应用在需要认证的代理后无法连接。对应条目：`NETWORK-01`。
-- [IETF · RFC 9846 §4.5.1](https://www.rfc-editor.org/rfc/rfc9846.html#section-4.5.1)、[Electron · app `select-client-certificate` event](https://github.com/electron/electron/blob/v45.7.0/docs/api/app.md#event-select-client-certificate)、[VS Code · #349895](https://github.com/microsoft/vscode/issues/349895)、[Mattermost Desktop · #3570](https://github.com/mattermost/desktop/issues/3570)、[Electron · Breaking changes v45.8.2](https://github.com/electron/electron/blob/v45.8.2/docs/breaking-changes.md)：没有合适的证书时，客户端不带证书继续握手；不处理客户端证书请求的桌面应用无法连接，即使请求是可选的。对应条目：`NETWORK-12`。
+- [IETF · RFC 9846 §4.5.1](https://www.rfc-editor.org/rfc/rfc9846.html#section-4.5.1)、[Electron · app `select-client-certificate` event](https://github.com/electron/electron/blob/v45.7.0/docs/api/app.md#event-select-client-certificate)、[VS Code · #349895](https://github.com/microsoft/vscode/issues/349895)、[Mattermost Desktop · #3570](https://github.com/mattermost/desktop/issues/3570)、[Electron · Breaking changes v45.8.2](https://github.com/electron/electron/blob/v45.8.2/docs/breaking-changes.md)、[Electron · #21172](https://github.com/electron/electron/issues/21172)、[Chromium · ssl_client_auth_cache.h](https://github.com/chromium/chromium/blob/156.0.8078.159/net/ssl/ssl_client_auth_cache.h)：没有合适的证书时，客户端不带证书继续握手；不处理客户端证书请求的桌面应用无法连接，即使请求是可选的；所选证书按主机记住。对应条目：`NETWORK-12`。
 - [GLib · GNetworkMonitor:network-metered](https://docs.gtk.org/gio/property.NetworkMonitor.network-metered.html)、[Microsoft Learn · OneDrive group policy](https://learn.microsoft.com/en-us/sharepoint/use-group-policy)、[Nextcloud Desktop · #6611](https://github.com/nextcloud/desktop/issues/6611)：系统会报告按流量计费的网络，同步客户端在这类网络上暂停并通知用户，用户可以选择继续。对应条目：`NETWORK-06`。
 
 ## SYSTEM · 系统集成
@@ -341,6 +343,7 @@
 - [Electron · app](https://www.electronjs.org/docs/latest/api/app)：`userData` 与 `sessionData` 的默认位置。对应条目：`INSTALL-02`、`MANAGED-02`。
 - [VS Code · FAQ](https://code.visualstudio.com/docs/supporting/faq)：旧系统可用的最后版本。对应条目：`INSTALL-02`。
 - [Sparkle · Publishing an update](https://sparkle-project.org/documentation/publishing/)：按最低系统版本和硬件要求筛选更新。对应条目：`INSTALL-04`。
+- [Apple · Managing ongoing background processes in your Mac](https://developer.apple.com/documentation/appkit/managing-ongoing-background-processes-in-your-mac)、[VS Code · #338942](https://github.com/microsoft/vscode/issues/338942)：后台活动被关闭后，没有可见窗口或菜单栏图标的应用会被系统终止，更新可能因此中断。对应条目：`INSTALL-04`。
 - [UiPath · Auto-updating client components](https://docs.uipath.com/orchestrator/standalone/2022.10/user-guide/auto-updating-client-components)、[Microsoft · Install Office on a custom VHD image](https://learn.microsoft.com/en-us/azure/virtual-desktop/install-office-on-wvd-master-image)：多人共用的机器上等产品空闲时再更新，强制更新前先提示。对应条目：`INSTALL-03`。
 - [Obsidian · Settings](https://help.obsidian.md/settings)：分别显示应用版本和安装器版本。对应条目：`INSTALL-02`。
 - [JetBrains Toolbox · FAQ](https://www.jetbrains.com/help/toolbox-app/frequently-asked-questions.html)：保留旧版本以便即时回滚。对应条目：`INSTALL-05`。
@@ -374,7 +377,7 @@
 - [Quicker · 常见问题](https://getquicker.net/KC/Manual/Doc/faq)、[秀丸エディタ · トラブル対策](https://help.maruo.co.jp/hidemaru/html/070_Env_Trouble.html)：与其他剪贴板监视程序的冲突，以及切换监视方式。对应条目：`PRIVACY-10`。
 - [Microsoft Learn · Recall for developers](https://learn.microsoft.com/en-us/windows/apps/develop/windows-integration/recall/)、[Microsoft Learn · SetWindowDisplayAffinity](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setwindowdisplayaffinity)、[Signal · By default, Signal doesn't Recall](https://signal.org/blog/signal-doesnt-recall/)、[Brave · Blocking Recall](https://brave.com/privacy-updates/35-block-recall/)、[Electron · setContentProtection v45.7.0](https://github.com/electron/electron/blob/v45.7.0/docs/api/browser-window.md)：把窗口排除在截屏之外也能挡住 Recall，但可能影响辅助软件和远程协助，各平台能做到的范围也不同。对应条目：`PRIVACY-07`。
 - [Apple · builtInSensorInaccessible](https://developer.apple.com/documentation/localauthentication/laenvironment/mechanismbiometry/builtinsensorinaccessible)、[Cryptomator · #4220](https://github.com/cryptomator/cryptomator/issues/4220)、[Electron · #37889](https://github.com/electron/electron/issues/37889)：合盖时内置生物识别传感器不可用，只用生物识别的解锁选项从设置中消失。对应条目：`PRIVACY-13`。
-- [Apple · macOS 27.3 Release Notes](https://developer.apple.com/documentation/macos-release-notes/macos-27_3-release-notes)：受保护文件夹和应用的部分授权，另行下载的 `CIRAWFilter` 资源，以及依赖 Rosetta 的插件的提示。对应条目：`PRIVACY-02`、`COMPONENT-02`、`INSTALL-11`。
+- [Apple · macOS 27.3 Release Notes](https://developer.apple.com/documentation/macos-release-notes/macos-27_3-release-notes)：受保护文件夹和应用的部分授权，停用的"完全磁盘访问"设置链接，另行下载的 `CIRAWFilter` 资源，以及依赖 Rosetta 的插件的提示。对应条目：`PRIVACY-02`、`COMPONENT-02`、`INSTALL-11`。
 
 ## HELP · 帮助、反馈与诊断
 
@@ -461,6 +464,7 @@
 - [Apple · Capturing screen content in macOS](https://developer.apple.com/documentation/screencapturekit/capturing-screen-content-in-macos)：窗口、应用与显示器的采集范围。对应条目：`MEDIA-05`。
 - [mpv · 手册 · --cursor-autohide](https://mpv.io/manual/stable/#options-cursor-autohide)、[IrfanView · Full screen properties](https://www.irfanview.net/help/guida/hlp_propertiesx_full_screen.htm)：一段无操作后隐藏指针，可只在全屏时隐藏；全屏中临时切换的显示选项不改写保存的设置。对应条目：`MEDIA-07`、`SETTINGS-05`。
 - [KDE · #526246](https://bugs.kde.org/show_bug.cgi?id=526246)、[OBS Studio · #14064](https://github.com/obsproject/obs-studio/pull/14064)：被采集的窗口关闭后，采集可能转到另一个从未选择的窗口。对应条目：`MEDIA-05`。
+- [W3C · Screen Capture](https://www.w3.org/TR/2026/WD-screen-capture-20260827/)、[Microsoft Teams · Share sound from your computer](https://support.microsoft.com/en-us/teams/meetings/share-sound-from-your-computer-in-microsoft-teams-meetings-or-live-events)：共享声音需要用户同意，声音的范围可能大于所共享的窗口。对应条目：`MEDIA-05`。
 - [BigBlueButton · #25622](https://github.com/bigbluebutton/bigbluebutton/issues/25622)、[Voxtype · #556](https://github.com/peteonrails/voxtype/issues/556)：焦点或修饰键变化、输入设备重新枚举后，松开按住说话键麦克风仍然开着。对应条目：`MEDIA-04`。
 
 ## TRANSFER · 传输结果的交付
