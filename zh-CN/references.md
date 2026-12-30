@@ -39,6 +39,7 @@
 - [Microsoft · Text scaling](https://learn.microsoft.com/en-us/windows/apps/develop/input/text-scaling)、[Flutter · settings_plugin.cc](https://github.com/flutter/flutter/blob/e36b37012875b78fd8636d46b2ca68747d3b5800/engine/src/flutter/shell/platform/windows/settings_plugin.cc#L117-L130)：Windows 的文字大小设置独立于显示缩放，DirectWrite 和 GDI 不会自动跟随。对应条目：`DISPLAY-06`。
 - [Qt Forum · Windows text size](https://forum.qt.io/post/604360)：Qt Widgets 中只有标题栏和菜单随 Windows 的文字大小设置变大。对应条目：`DISPLAY-06`。
 - [Microsoft Learn · ICC profile behavior with Advanced Color](https://learn.microsoft.com/en-us/windows/win32/wcs/advanced-color-icc-profiles)、[ImageGlass · #2385](https://github.com/d2phap/ImageGlass/issues/2385)、[mpv · 62f1494](https://github.com/mpv-player/mpv/commit/62f1494661b362eac02e7d6c2f9173f53c0f278f)：开启自动颜色管理后，显示器配置文件的行为改变，做色彩管理的看图和播放软件因此被限制在 sRGB 或被重复色调映射。对应条目：`DISPLAY-10`。
+- [OBS Studio · #7970](https://github.com/obsproject/obs-studio/issues/7970)、[Flameshot · #3151](https://github.com/flameshot-org/flameshot/issues/3151)：开启 HDR 时采集的画面过暗或过亮。对应条目：`DISPLAY-10`。
 
 ## TYPO · 字体与文本
 
@@ -54,6 +55,7 @@
 - [W3C · ARIA Authoring Practices Guide · Patterns](https://www.w3.org/WAI/ARIA/apg/patterns/)、[Developing a Keyboard Interface](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/)：复合控件的键盘模型、单一 Tab 停靠、焦点与选中的区分。对应条目：`A11Y-03`、`A11Y-01`、`INPUT-11`。
 - [W3C · Understanding Label in Name](https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html)：无障碍名称与可见文字一致。对应条目：`A11Y-03`。
 - [W3C · WCAG 2.2 · Three Flashes or Below Threshold](https://www.w3.org/TR/WCAG22/#three-flashes-or-below-threshold)、[Understanding Pause, Stop, Hide](https://w3c.github.io/wcag/understanding/pause-stop-hide.html)：闪烁与持续动态内容的控制。对应条目：`A11Y-10`、`A11Y-07`。
+- [Apple · accessibilityDisplayShouldDifferentiateWithoutColor](https://developer.apple.com/documentation/appkit/nsworkspace/accessibilitydisplayshoulddifferentiatewithoutcolor)、[Apple · Flashing lights](https://developer.apple.com/documentation/mediaaccessibility/flashing-lights)：macOS 的"不以颜色区分"和"调暗闪烁灯光"设置。对应条目：`A11Y-06`、`A11Y-10`。
 - [Apple HIG · Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility)、[GNOME HIG · Accessibility](https://developer.gnome.org/hig/guidelines/accessibility.html)：平台的无障碍要求。
 - [Microsoft · Win32 UX Guide · Keyboard](https://learn.microsoft.com/en-us/windows/win32/uxguide/inter-keyboard)：Tab 顺序与初始焦点；非用户发起的窗口不设默认按钮。对应条目：`A11Y-02`、`A11Y-01`、`WINDOW-08`。
 - [Microsoft · Accessibility Insights for Windows](https://accessibilityinsights.io/docs/windows/overview/)：UI Automation 语义与 Tab 停靠的检查工具。对应条目：`A11Y-03`、`A11Y-02`。
@@ -76,6 +78,7 @@
 ## INPUT · 键盘、鼠标、输入法与剪贴板
 
 - [W3C · UI Events](https://www.w3.org/TR/uievents/)：组合输入期间的按键事件与 `isComposing`。对应条目：`INPUT-06`。
+- [Chromium · ui_base_features.cc](https://github.com/chromium/chromium/blob/156.0.8078.159/ui/base/ui_base_features.cc)、[Chromium · wayland_input_method_context.cc](https://github.com/chromium/chromium/blob/156.0.8078.159/ui/ozone/platform/wayland/host/wayland_input_method_context.cc)：Wayland 下默认启用 text-input-v3，可用命令行参数改用 v1。对应条目：`INPUT-06`。
 - [VS Code · Keyboard layouts in keybindings](https://code.visualstudio.com/docs/configure/keybindings#keyboard-layouts)：按当前键盘布局显示快捷键。对应条目：`INPUT-26`。
 - [Apple HIG · Keyboards](https://developer.apple.com/design/human-interface-guidelines/keyboards)、[The menu bar](https://developer.apple.com/design/human-interface-guidelines/the-menu-bar)：macOS 标准快捷键与完整菜单栏。对应条目：`INPUT-01`、`INPUT-03`。
 - [W3C APG · Dialog (Modal)](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)、[Combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/)：嵌套浮层的关闭顺序与候选列表中的 Enter。对应条目：`INPUT-02`。
@@ -99,6 +102,7 @@
 - [LibreOffice · Security Options and Warnings](https://help.libreoffice.org/latest/en-US/text/shared/optionen/securityoptionsdialog.html)：需按住 Ctrl 单击才跟随超链接。对应条目：`INPUT-07`。
 - [Microsoft · Text Services Framework](https://learn.microsoft.com/en-us/windows/win32/tsf/what-is-text-services-framework)、[Apple · Writing Tools](https://developer.apple.com/documentation/appkit/writing-tools)：语音、手写和系统写作工具通过平台文本接口进入文本区；自定义文本视图需要接入。对应条目：`INPUT-06`。
 - [Windows Terminal · Interaction](https://learn.microsoft.com/en-us/windows/terminal/customize-settings/interaction)、[iTerm2 · Menu Items](https://iterm2.com/documentation-menu-items.html)：粘贴多行或末尾带换行的内容前给出警告。对应条目：`INPUT-10`。
+- [ShareX · #9395](https://github.com/ShareX/ShareX/issues/9395)、[Ardia · #12552](https://github.com/ardia-browser/ardia/issues/12552)：24 位位图粘贴后变为全透明，或只写 PNG 时其他程序取不到图片。对应条目：`INPUT-10`。
 - [Blender · Fields](https://docs.blender.org/manual/en/latest/interface/controls/buttons/fields.html)：数值框中的数学表达式与单位。对应条目：`INPUT-18`。
 - [Microsoft Teams · Check your spelling in multiple languages](https://support.microsoft.com/en-us/teams/chat/check-your-spelling-in-multiple-languages-in-microsoft-teams)、[LibreOffice · Selecting the Document Language](https://help.libreoffice.org/latest/en-US/text/shared/guide/language_select.html)：校对语言独立于界面语言设置，可细到段落和选中文字。对应条目：`INPUT-20`。
 - [Microsoft · Win32 UX Guide · Dialog Boxes](https://learn.microsoft.com/en-us/windows/win32/uxguide/win-dialog-box)：提交按钮用具体的动作命名，而不是"确定"或"是/否"。对应条目：`INPUT-02`。
@@ -114,6 +118,7 @@
 - [VS Code · Release notes 1.96](https://code.visualstudio.com/updates/v1_96)、[Microsoft · Type over text in Word](https://support.microsoft.com/en-us/word/type-over-text-in-word-for-windows)：改写模式的标识与停用 Insert 键。对应条目：`INPUT-23`。
 - [Microsoft · Win32 UX Guide · Menus](https://learn.microsoft.com/en-us/windows/win32/uxguide/cmd-menus)：右键菜单不作为命令的唯一入口。对应条目：`INPUT-08`。
 - [Electron · Context Menu](https://www.electronjs.org/docs/latest/tutorial/context-menu)：网页内容默认没有右键菜单。对应条目：`INPUT-25`。
+- [VS Code · #337675](https://github.com/microsoft/vscode/issues/337675)、[Microsoft Learn · ITextProvider2::GetCaretRange](https://learn.microsoft.com/en-us/windows/win32/api/uiautomationcore/nf-uiautomationcore-itextprovider2-getcaretrange)：选择文字时 Windows 放大镜跳回行首。对应条目：`INPUT-25`。
 - [GTK · gtk-enable-primary-paste](https://docs.gtk.org/gtk4/property.Settings.gtk-enable-primary-paste.html)：中键粘贴主选区及其开关。对应条目：`INPUT-25`。
 - [Flutter · Issue #99074](https://github.com/flutter/flutter/issues/99074)：桌面文本框不支持主选区。对应条目：`INPUT-25`。
 - [Flutter · Issue #145122](https://github.com/flutter/flutter/issues/145122)：macOS 系统文本替换在文本框中不生效。对应条目：`INPUT-25`。
@@ -208,10 +213,13 @@
 - [Slack · Send and read messages](https://slack.com/help/articles/201457107-Send-and-read-messages)、[Telegram · Drafts](https://telegram.org/blog/drafts)：草稿与定时消息的集中入口，会话列表中的草稿标记。对应条目：`DATA-14`、`TASK-17`。
 - [Zotero · General preferences](https://www.zotero.org/support/preferences/general)、[Joplin · Attachments](https://joplinapp.org/help/apps/attachments/)：导入时是否附加标签可选；不再被任何笔记引用的附件在笔记历史保留期过后清理；回收站中的条目默认在 30 天后自动清除。对应条目：`DATA-18`、`DATA-15`、`FILE-04`。
 - [JetBrains · Invalidate caches](https://www.jetbrains.com/help/idea/invalidate-caches.html)、[Thunderbird · Rebuilding the Global Database](https://support.mozilla.org/en-US/kb/rebuilding-global-database)：从界面重建派生索引，不改动原始数据。对应条目：`DATA-15`、`HELP-07`。
+- [FreeFileSync · Variable drive letters](https://freefilesync.org/manual.php?topic=variable-drive-letters)、[Microsoft Learn · Naming a volume](https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-volume)：按卷而不是盘符识别备份目标。对应条目：`DATA-19`。
+- [Apple · isExcludedFromBackupKey](https://developer.apple.com/documentation/foundation/urlresourcekey/isexcludedfrombackupkey)、[Cache Directory Tagging Specification](https://bford.info/cachedir/)、[container · #404](https://github.com/apple/container/issues/404)：把缓存排除在系统备份之外。对应条目：`DATA-15`。
 - [Bandizip · 如何通过安全备份来防止数据损坏](https://cn.bandisoft.com/bandizip/help/backup/)：删除源文件前先测试压缩文件。对应条目：`DATA-06`、`TASK-16`。
 - [CLaunch · その他](https://pyonky.github.io/CLaunch-Help/ja/optOther.htm)：便携到 U 盘使用的单用户模式，以相对路径登记项目。对应条目：`DATA-09`。
 - [Microsoft · Save a copy before editing](https://support.microsoft.com/en-us/office/collab-files/save-a-copy-before-editing-to-prevent-changing-the-original-file)：自动保存写回原件时，编辑前转到副本。对应条目：`DATA-02`。
 - [Microsoft · Data import and analysis options in Excel](https://support.microsoft.com/en-us/excel/data-import-and-analysis-options-in-excel)、[LibreOffice · Text Import](https://help.libreoffice.org/latest/en-US/text/shared/00/00000208.html)：导入时控制类型转换，包括前导零、长数字、日期和解释所用的地区。对应条目：`DATA-18`。
+- [Microsoft · File format and extension mismatch in Excel](https://support.microsoft.com/en-us/excel/a-file-is-in-a-different-format-than-its-extension-indicates-in-excel)：扩展名与实际格式不符时给出提示。对应条目：`DATA-18`。
 - [Mozilla · Update Infrastructure](https://firefox-source-docs.mozilla.org/update-infrastructure/index.html)、[Tauri · SQL plugin](https://v2.tauri.app/plugin/sql/)：分阶段迁移所用的过渡版本，以及可安全重跑的迁移。对应条目：`DATA-10`。
 - [LibreOffice · Security Advisories](https://www.libreoffice.org/security/)：CVE-2020-12801：恢复的加密文档再次保存时失去加密。对应条目：`DATA-02`。
 - [Microsoft · Skype is retiring](https://support.microsoft.com/en-us/skype/skype-is-retiring-in-may-2025-what-you-need-to-know)、[Export or delete Skype data](https://support.microsoft.com/en-us/skype/how-do-i-export-or-delete-my-skype-data)：服务退役时的迁移提示与导出范围。对应条目：`DATA-08`。
@@ -232,11 +240,14 @@
 
 - [Apple · Accessing files from the macOS App Sandbox](https://developer.apple.com/documentation/security/accessing-files-from-the-macos-app-sandbox)：沙箱下的持久授权与安全作用域书签。对应条目：`FILE-01`。
 - [ZapFast · #1754](https://github.com/crmne/zapfast/issues/1754)、[Sawhorse · #31](https://github.com/sawhorse3d/sawhorse/issues/31)、[Wordcraft · #6867](https://github.com/storytold/wordcraft/issues/6867)：保存的文件缺少扩展名，或扩展名与所选类型不符。对应条目：`FILE-01`。
+- [XDG Desktop Portal · Documents](https://flatpak.github.io/xdg-desktop-portal/docs/doc-org.freedesktop.portal.Documents.html)、[org.chromium.Chromium · #233](https://github.com/flathub/org.chromium.Chromium/issues/233)：沙箱中保存文件时只授权一个文件名。对应条目：`FILE-01`。
 - [Microsoft · Build a Cloud Sync Engine that Supports Placeholder Files](https://learn.microsoft.com/en-us/windows/win32/cfapi/build-a-cloud-file-sync-engine)：仅联机的占位文件。对应条目：`FILE-05`。
 - [KDE HIG · Simple by default](https://develop.kde.org/hig/simple_by_default/)：不经打开对话框的文件同样进入最近文件；撤销提示期间推迟不可逆删除。对应条目：`FILE-02`、`INPUT-14`、`DATA-04`。
+- [Microsoft Learn · RemoveAllDestinations](https://learn.microsoft.com/en-us/windows/win32/api/shobjidl_core/nf-shobjidl_core-iapplicationdestinations-removealldestinations)、[AppendCategory](https://learn.microsoft.com/en-us/windows/win32/api/shobjidl_core/nf-shobjidl_core-icustomdestinationlist-appendcategory)：清除跳转列表时固定的项保留，用户移除的项不能重新加入。对应条目：`FILE-02`。
 - [OBS · Standard Recording Output Guide](https://obsproject.com/kb/standard-recording-output-guide)：录制文件名模板，含来源与时间变量。对应条目：`FILE-03`。
 - [Syncthing · FAQ](https://docs.syncthing.net/users/faq.html)、[Joplin · FAQ](https://joplinapp.org/help/faq/)：目录标记缺失时停止同步而不传播删除；把 WebDAV 地址改到空目录后笔记丢失。对应条目：`FILE-05`。
 - [JetBrains · Read-only files](https://www.jetbrains.com/help/idea/read-only-files.html)：状态栏显示只读状态，并列出无法解除只读的原因。对应条目：`FILE-08`。
+- [Notepad++ · #3020](https://github.com/notepad-plus-plus/notepad-plus-plus/issues/3020)、[FileExplorer · #75](https://github.com/conaticus/FileExplorer/issues/75)、[Microsoft Learn · DBT_DEVICEQUERYREMOVE](https://learn.microsoft.com/en-us/windows/win32/devio/dbt-devicequeryremove)、[Apple · willUnmountNotification](https://developer.apple.com/documentation/appkit/nsworkspace/willunmountnotification)：应用占用可移动介质，使其无法弹出。对应条目：`FILE-08`。
 - [mpv · 手册 · --autocreate-playlist](https://mpv.io/manual/stable/#options-autocreate-playlist)、[IrfanView · Browsing properties](https://www.irfanview.net/help/guida/hlp_propertiesx_others_1.htm)：浏览同目录的相邻文件、按类型过滤、到达目录首尾时的行为、删除后跳到下一个文件。对应条目：`FILE-09`。
 - [Microsoft · Taskbar](https://learn.microsoft.com/en-us/windows/win32/uxguide/winenv-taskbar)：清除最近项目时一并清除跳转列表。对应条目：`FILE-02`。
 - [Bandizip · 如何解决无法自动检测代码页](https://cn.bandisoft.com/bandizip/help/codepage-autodetect-problem/)：压缩包中文件名编码的自动检测可能出错。对应条目：`FILE-03`。
@@ -267,13 +278,13 @@
 
 ## NETWORK · 网络、离线与同步
 
-- [RFC 8252 · OAuth 2.0 for Native Apps](https://www.rfc-editor.org/rfc/rfc8252.html)：通过系统浏览器登录并返回应用。对应条目：`NETWORK-07`。
 - [Electron · Security](https://www.electronjs.org/docs/latest/tutorial/security)：安全传输与证书验证。对应条目：`NETWORK-08`、`TRUST-07`。
 - [Apple · App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/)：2.5.5 要求在 IPv6-only 网络中正常工作。对应条目：`NETWORK-09`。
 - [JetBrains · HTTP Proxy](https://www.jetbrains.com/help/idea/settings-http-proxy.html)：测试经代理的连接、不走代理的地址，以及代理设置影响哪些连接。对应条目：`NETWORK-05`、`NETWORK-01`。
 - [OBS · Stream Connection Troubleshooting](https://obsproject.com/kb/stream-connection-troubleshooting)、[Syncthing · Configuration](https://docs.syncthing.net/users/config.html)：绑定出口网卡与 IP 协议族；`disableFsync`、`ignoreDelete` 等选项旁的风险说明。对应条目：`NETWORK-05`、`SETTINGS-01`。
-- [IETF · RFC 8252 OAuth 2.0 for Native Apps](https://datatracker.ietf.org/doc/html/rfc8252)、[Google · Blocking sign-in from embedded browser frameworks](https://developers.googleblog.com/2020/08/guidance-for-our-effort-to-block-less-secure-browser-and-apps.html)：通过外部浏览器而非内嵌视图登录。对应条目：`NETWORK-07`。
+- [IETF · RFC 8252 OAuth 2.0 for Native Apps](https://www.rfc-editor.org/rfc/rfc8252.html)、[Google · Blocking sign-in from embedded browser frameworks](https://developers.googleblog.com/2020/08/guidance-for-our-effort-to-block-less-secure-browser-and-apps.html)：通过系统浏览器登录并返回应用；服务提供方会拦截内嵌视图。对应条目：`NETWORK-07`。
 - [WinSCP · Endurance preferences](https://winscp.net/eng/docs/ui_pref_resume)：重连间隔、时限与不限时重连。对应条目：`NETWORK-02`。
+- [Claude Code · #112726](https://github.com/anthropics/claude-code/issues/112726)、[Tona · #1093](https://github.com/tobias-nawa/tona/issues/1093)：在需要门户登录的网络中丢失已保存的登录。对应条目：`NETWORK-02`。
 - [Dropbox · Over storage limit](https://help.dropbox.com/storage-space/over-storage-limit)、[Microsoft · Storage quotas](https://support.microsoft.com/en-us/onedrive/microsoft-storage-quotas)、[Apple · iCloud Drive file status on Mac](https://support.apple.com/guide/mac-help/mchlc994344b/mac)、[Obsidian · Sync storage limits](https://obsidian.md/help/Obsidian%2BSync/Plans%2Band%2Bstorage%2Blimits)：达到存储配额或文件大小上限时的同步行为。对应条目：`NETWORK-04`。
 - [Microsoft · Refresh stock quotes automatically in Excel](https://techcommunity.microsoft.com/blog/microsoft365insiderblog/refresh-stock-quotes-automatically-in-excel/4213516)、[Apple · Locate a device in Find My on Mac](https://support.apple.com/guide/findmy-mac/fmmc6c7ef383/mac)：显示数据最后更新的时间。对应条目：`NETWORK-03`。
 - [Notion · Use pages offline](https://www.notion.com/help/use-pages-offline)：离线下载显示进度，子页面不随父页面下载，数据库只下载部分行。对应条目：`NETWORK-11`。
@@ -282,13 +293,18 @@
 - [Jan · Settings](https://docs.jan.ai/desktop/settings)：把关闭证书验证作为企业代理下的办法。对应条目：`NETWORK-08`。
 - [Zotero · Zotero data](https://www.zotero.org/support/zotero_data)：远端较新的变更可能覆盖本地恢复的数据。对应条目：`NETWORK-10`。
 - [mpv · Manual · --tls-ca-file](https://mpv.io/manual/stable/#options-tls-ca-file)、[Raycast · Settings](https://manual.raycast.com/settings)：添加证书颁发机构，而不是关闭证书验证。对应条目：`NETWORK-08`。
+- [Nextcloud Desktop · #5396](https://github.com/nextcloud/desktop/issues/5396)、[#5967](https://github.com/nextcloud/desktop/issues/5967)、[#6896](https://github.com/nextcloud/desktop/issues/6896)：不受信任证书的提示反复弹出。对应条目：`NETWORK-08`。
 - [Electron · app `login` event](https://github.com/electron/electron/blob/v45.5.0/docs/api/app.md#event-login)、[VS Code · #241683](https://github.com/microsoft/vscode/issues/241683)、[Claude Code · #98631](https://github.com/anthropics/claude-code/issues/98631)：未处理时包括代理认证在内的认证一律取消，命令行入口或打包的桌面应用在需要认证的代理后无法连接。对应条目：`NETWORK-01`。
 - [IETF · RFC 9846 §4.5.1](https://www.rfc-editor.org/rfc/rfc9846.html#section-4.5.1)、[Electron · app `select-client-certificate` event](https://github.com/electron/electron/blob/v45.7.0/docs/api/app.md#event-select-client-certificate)、[VS Code · #349895](https://github.com/microsoft/vscode/issues/349895)、[Mattermost Desktop · #3570](https://github.com/mattermost/desktop/issues/3570)、[Electron · Breaking changes v45.8.2](https://github.com/electron/electron/blob/v45.8.2/docs/breaking-changes.md)、[Electron · #21172](https://github.com/electron/electron/issues/21172)、[Chromium · ssl_client_auth_cache.h](https://github.com/chromium/chromium/blob/156.0.8078.159/net/ssl/ssl_client_auth_cache.h)：没有合适的证书时，客户端不带证书继续握手；不处理客户端证书请求的桌面应用无法连接，即使请求是可选的；所选证书按主机记住。对应条目：`NETWORK-12`。
+- [Microsoft Learn · ClientCertificateRequested](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/winrt/microsoft_web_webview2_core/corewebview2clientcertificaterequestedeventargs)、[Qt · QWebEngineClientCertificateSelection](https://doc.qt.io/qtwebengine/qwebengineclientcertificateselection.html)：用户取消后不带证书继续。对应条目：`NETWORK-12`。
 - [GLib · GNetworkMonitor:network-metered](https://docs.gtk.org/gio/property.NetworkMonitor.network-metered.html)、[Microsoft Learn · OneDrive group policy](https://learn.microsoft.com/en-us/sharepoint/use-group-policy)、[Nextcloud Desktop · #6611](https://github.com/nextcloud/desktop/issues/6611)：系统会报告按流量计费的网络，同步客户端在这类网络上暂停并通知用户，用户可以选择继续。对应条目：`NETWORK-06`。
+- [Microsoft Learn · NetworkCostType](https://learn.microsoft.com/en-us/uwp/api/windows.networking.connectivity.networkcosttype)、[NetworkConnectivityLevel](https://learn.microsoft.com/en-us/uwp/api/windows.networking.connectivity.networkconnectivitylevel)、[Apple · isConstrained](https://developer.apple.com/documentation/network/nwpath/isconstrained)、[isExpensive](https://developer.apple.com/documentation/network/nwpath/isexpensive)、[GLib · GNetworkConnectivity](https://docs.gtk.org/gio/enum.NetworkConnectivity.html)：系统报告的按流量计费网络、低数据模式和门户网络。对应条目：`NETWORK-06`、`NETWORK-01`。
 
 ## SYSTEM · 系统集成
 
-- [XDG Desktop Portal](https://flatpak.github.io/xdg-desktop-portal/docs/)：[Background](https://flatpak.github.io/xdg-desktop-portal/docs/doc-org.freedesktop.portal.Background.html)、[Global Shortcuts](https://flatpak.github.io/xdg-desktop-portal/docs/doc-org.freedesktop.portal.GlobalShortcuts.html)，沙箱中的登录启动与全局快捷键；Global Shortcuts 的 `Activated` 信号可携带激活令牌。对应条目：`SYSTEM-01`、`SYSTEM-04`、`SYSTEM-11`、`WINDOW-08`、`WINDOW-10`。
+- [XDG Desktop Portal](https://flatpak.github.io/xdg-desktop-portal/docs/)：[Background](https://flatpak.github.io/xdg-desktop-portal/docs/doc-org.freedesktop.portal.Background.html)、[Global Shortcuts](https://flatpak.github.io/xdg-desktop-portal/docs/doc-org.freedesktop.portal.GlobalShortcuts.html)，沙箱中的登录启动与全局快捷键；桌面返回实际绑定的快捷键；Global Shortcuts 的 `Activated` 信号可携带激活令牌。对应条目：`SYSTEM-01`、`SYSTEM-04`、`SYSTEM-11`、`WINDOW-08`、`WINDOW-10`。
+- [EnviousWispr · #5060](https://github.com/saurabhav88/EnviousWispr/issues/5060)、[PowerToys · #27612](https://github.com/microsoft/PowerToys/issues/27612)、[Cinnamon · #11773](https://github.com/linuxmint/cinnamon/issues/11773)：开启粘滞键后快捷键失效，或修饰键停在按下状态。对应条目：`SYSTEM-04`。
+- [Coder Desktop · #119](https://github.com/coder/coder-desktop-windows/issues/119)：托盘面板的位置没有考虑任务栏所在的一边。对应条目：`SYSTEM-02`。
 - [Microsoft · Win32 UX Guide · Notifications](https://learn.microsoft.com/en-us/windows/win32/uxguide/mess-notif)、[GNOME HIG · Notifications](https://developer.gnome.org/hig/patterns/feedback/notifications.html)：通知的撤回、前台行为与重提节奏。对应条目：`SYSTEM-03`。
 - [Slack · Troubleshoot Slack notifications](https://slack.com/help/articles/360001559367-Troubleshoot-Slack-notifications)：已读会话仍显示徽标的失步情况。对应条目：`SYSTEM-14`。
 - [Microsoft · WM_QUERYENDSESSION](https://learn.microsoft.com/en-us/windows/win32/shutdown/wm-queryendsession)、[WM_ENDSESSION](https://learn.microsoft.com/en-us/windows/win32/shutdown/wm-endsession)、[ShutdownBlockReasonCreate](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-shutdownblockreasoncreate)、[RegisterApplicationRestart](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-registerapplicationrestart)：关机前保存、说明阻止原因、系统更新后自动重启。对应条目：`SYSTEM-12`、`DATA-03`。
@@ -296,6 +312,7 @@
 - [PowerToys · PowerToys Run](https://learn.microsoft.com/en-us/windows/powertoys/run)、[Keyboard Manager](https://learn.microsoft.com/en-us/windows/powertoys/keyboard-manager)、[Awake](https://learn.microsoft.com/en-us/windows/powertoys/awake)、[mpv · 手册 · --stop-screensaver](https://mpv.io/manual/stable/#options-stop-screensaver)：全屏时忽略快捷键、选择显示器；被其他钩子干扰后重新启用；保持唤醒与保持屏幕点亮分开；不在播放时恢复屏保；Keyboard Manager 按物理键位重新映射按键。对应条目：`SYSTEM-08`、`SYSTEM-15`、`SYSTEM-04`、`WINDOW-13`、`INPUT-26`、`INPUT-04`。
 - [Listary · Hotkey](https://help.listary.com/options-hotkey)、[Integration](https://help.listary.com/options-integration)：在全屏游戏和指定应用中禁用热键；再按一次热键的行为。对应条目：`SYSTEM-15`、`WINDOW-13`。
 - [Clibor · 設定画面](https://chigusa-web.com/clibor/howto/settings/)、[CLaunch · 無効化](https://pyonky.github.io/CLaunch-Help/ja/optDisable.htm)、[CLaunchの機能を一時的に無効化する](https://pyonky.github.io/CLaunch-Help/ja/extSuspend.htm)：操作远程桌面时禁用热键；按应用和全屏禁用；托盘图标可辨认的暂停模式；双击间隔；粘贴按键与粘贴前等待；退出时删除历史。对应条目：`SYSTEM-15`、`SYSTEM-04`、`WINDOW-10`、`PRIVACY-07`。
+- [Apple · NSPasteboard.AccessBehavior](https://developer.apple.com/documentation/appkit/nspasteboard/accessbehavior-swift.enum)：程序自行读取剪贴板需要授权，用户发起的粘贴始终允许。对应条目：`PRIVACY-10`。
 - [VS Code · User interface](https://code.visualstudio.com/docs/getstarted/userinterface)、[JetBrains · Notifications](https://www.jetbrains.com/help/idea/notifications.html)：可回看已消失通知的集中入口。对应条目：`SYSTEM-16`。
 - [Microsoft · Application User Model IDs](https://learn.microsoft.com/en-us/windows/win32/shell/appids)、[Electron · Notifications](https://www.electronjs.org/docs/latest/tutorial/notifications)：Windows 系统通知显示的来源身份。对应条目：`SYSTEM-03`。
 - [Apple · SMAppService](https://developer.apple.com/documentation/servicemanagement/smappservice)：需要用户批准的登录项。对应条目：`SYSTEM-01`。
@@ -319,7 +336,6 @@
 - [Apple · Widgets](https://developer.apple.com/design/human-interface-guidelines/widgets)：小组件的内容、刷新与占位。对应条目：`SYSTEM-21`。
 - [Microsoft · Widget states and UI](https://learn.microsoft.com/en-us/windows/apps/design/widgets/widgets-states-and-ui)：小组件的缓存、错误与未登录状态。对应条目：`SYSTEM-21`。
 - [exelban/stats · Issue #2807](https://github.com/exelban/stats/issues/2807)：桌面小组件停在旧值，菜单栏正常。对应条目：`SYSTEM-21`。
-- [XDG Desktop Portal · GlobalShortcuts](https://flatpak.github.io/xdg-desktop-portal/docs/doc-org.freedesktop.portal.GlobalShortcuts.html)：桌面返回实际绑定的快捷键。对应条目：`SYSTEM-04`。
 - [Microsoft · Message duration](https://learn.microsoft.com/en-us/windows/win32/winauto/message-duration)：通知显示时长的系统设置。对应条目：`SYSTEM-16`。
 - [Apple HIG · App icons](https://developer.apple.com/design/human-interface-guidelines/app-icons)、[Microsoft Learn · Construct your Windows app's icon](https://learn.microsoft.com/en-us/windows/apps/design/style/iconography/app-icon-construction)、[heise · Icons in macOS 26](https://heise.de/-11075561)：不符合平台外形或缺少主题变体的图标会被系统垫上底板。对应条目：`SYSTEM-07`。
 - [KDE · #436388](https://bugs.kde.org/show_bug.cgi?id=436388)、[Electron · webContents v45.8.2](https://github.com/electron/electron/blob/v45.8.2/docs/api/web-contents.md)、[Electron · PrintToPDFOptions v45.8.2](https://github.com/electron/electron/blob/v45.8.2/docs/api/structures/print-to-pdf-options.md)、[Electron · #54326](https://github.com/electron/electron/issues/54326)：所选的页码范围被忽略，打印出整份文档。对应条目：`SYSTEM-09`。
@@ -369,7 +385,9 @@
 - [LM Studio · Authentication](https://lmstudio.ai/docs/developer/core/authentication)：本地 API 服务的令牌验证。对应条目：`PRIVACY-09`。
 - [nspasteboard.org](http://nspasteboard.org/)：剪贴板管理器不记录的机密与临时内容标记。对应条目：`PRIVACY-10`。
 - [Keyboard Maestro · Accessibility Permission Problem](https://wiki.keyboardmaestro.com/assistance/Accessibility_Permission_Problem)：显示已授权却不生效的权限。对应条目：`PRIVACY-02`。
+- [Apple · TN3179](https://developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy)、[TN3178](https://developer.apple.com/documentation/technotes/tn3178-checking-for-and-resolving-build-uuid-problems)、[Electron · #55101](https://github.com/electron/electron/issues/55101)：macOS 的本地网络授权，以及多个应用共用一个构建 UUID。对应条目：`PRIVACY-02`。
 - [Microsoft · Share OneDrive files and folders](https://support.microsoft.com/en-us/office/share-onedrive-files-and-folders-9fcc2f7d-de0c-4cec-93b0-a82024800c07)、[Dropbox · Shared link permissions](https://help.dropbox.com/share/set-link-permissions)、[Notion · Public pages and web publishing](https://www.notion.com/help/public-pages-and-web-publishing)：分享的受众、期限，以及同一内容的多条访问途径。对应条目：`PRIVACY-14`。
+- [Apple · iCloud sharing](https://support.apple.com/en-ca/guide/icloud/mmf736cbb463/icloud)、[Google Drive · Shared folders](https://support.google.com/drive/answer/13045066)、[Dropbox · Moving shared content](https://help.dropbox.com/delete-restore/delete-move-error)：移动内容会改变访问权限，继承的权限与直接授予的权限分开显示。对应条目：`PRIVACY-14`。
 - [Signal · Read Receipts](https://support.signal.org/hc/en-us/articles/360007059812-Read-Receipts)、[Microsoft · Read receipts in Teams](https://support.microsoft.com/en-US/teams/chat/use-read-receipts-for-messages-in-microsoft-teams)、[Change your status in Teams](https://support.microsoft.com/en-us/teams/notifications-settings/change-your-status-in-microsoft-teams)、[Google · Docs activity dashboard](https://support.google.com/docs/answer/7378739)：关闭活动状态、对等影响、例外，以及自动离开的判断。对应条目：`PRIVACY-15`。
 - [LibreOffice · Options › Security](https://help.libreoffice.org/latest/en-US/text/shared/optionen/01030300.html)：已保存的网络连接密码可以列出和删除。对应条目：`PRIVACY-03`。
 - [Telegram · FAQ](https://telegram.org/faq)：活动会话可以查看，并可从其他设备结束。对应条目：`PRIVACY-05`。
@@ -408,6 +426,7 @@
 - [Microsoft 365 · What is Protected View?](https://support.microsoft.com/en-us/office/collab-files/what-is-protected-view)、[VS Code · Workspace Trust](https://code.visualstudio.com/docs/editing/workspaces/workspace-trust)、[LibreOffice · Macro Security](https://help.libreoffice.org/latest/en-GB/text/shared/optionen/macrosecurity.html)：受限模式查看与放行范围。对应条目：`TRUST-01`、`TRUST-02`。
 - [Mozilla · Remote Content in Messages](https://support.mozilla.org/en-US/kb/remote-content-in-messages)、[Thunderbird's Scam Detection](https://support.mozilla.org/en-US/kb/thunderbirds-scam-detection)：外来内容的网络请求与链接目标核验。对应条目：`TRUST-03`、`TRUST-04`。
 - [MITRE · CWE-22 Path Traversal](https://cwe.mitre.org/data/definitions/22.html)：归档导入越界写入。对应条目：`TRUST-05`。
+- [Klenba · #7](https://github.com/klenba/klenba/issues/7)、[Drop · #246](https://github.com/essefsina/Drop/issues/246)、[Dropbox · Symlinks](https://help.dropbox.com/sync/symlinks)、[Syncthing · FAQ](https://docs.syncthing.net/users/faq.html#what-things-are-synced)：同步或分享含有外部链接的文件夹。对应条目：`TRUST-05`。
 - [Microsoft · IAttachmentExecute::Save](https://learn.microsoft.com/en-us/windows/win32/api/shobjidl_core/nf-shobjidl_core-iattachmentexecute-save)：保存下载内容时附加来源标记。对应条目：`TRUST-06`。
 - [Unicode · UTS #39 Security Mechanisms](https://www.unicode.org/reports/tr39/)、[Chromium · IDN in Google Chrome](https://chromium.googlesource.com/chromium/src/+/main/docs/idn.md)：混合字母与易混淆字符的域名，以及何时以 Punycode 显示。对应条目：`TRUST-04`。
 - [Joplin · GHSA-hff8-hjwv-j9q7](https://github.com/laurent22/joplin/security/advisories/GHSA-hff8-hjwv-j9q7)：笔记中的图表生成的链接，在预览中导致了命令执行。对应条目：`TRUST-07`。
@@ -461,11 +480,14 @@
 
 - [Microsoft · System Media Transport Controls](https://learn.microsoft.com/en-us/windows/apps/develop/media-playback/integrate-with-systemmediatransportcontrols)、[freedesktop · MPRIS](https://specifications.freedesktop.org/mpris/latest/)、[Apple HIG · Playing audio](https://developer.apple.com/design/human-interface-guidelines/playing-audio)：系统媒体控制。对应条目：`MEDIA-01`。
 - [Microsoft · User-Mode Audio Components](https://learn.microsoft.com/en-us/windows/win32/coreaudio/user-mode-audio-components)：共享与独占访问对其他应用的影响。对应条目：`MEDIA-02`。
+- [Microsoft Learn · ERole](https://learn.microsoft.com/en-us/windows/win32/api/mmdeviceapi/ne-mmdeviceapi-erole)、[Telegram Desktop · #27465](https://github.com/telegramdesktop/tdesktop/issues/27465)：Windows 单独的默认通信设备。对应条目：`MEDIA-02`。
 - [Apple · Capturing screen content in macOS](https://developer.apple.com/documentation/screencapturekit/capturing-screen-content-in-macos)：窗口、应用与显示器的采集范围。对应条目：`MEDIA-05`。
 - [mpv · 手册 · --cursor-autohide](https://mpv.io/manual/stable/#options-cursor-autohide)、[IrfanView · Full screen properties](https://www.irfanview.net/help/guida/hlp_propertiesx_full_screen.htm)：一段无操作后隐藏指针，可只在全屏时隐藏；全屏中临时切换的显示选项不改写保存的设置。对应条目：`MEDIA-07`、`SETTINGS-05`。
 - [KDE · #526246](https://bugs.kde.org/show_bug.cgi?id=526246)、[OBS Studio · #14064](https://github.com/obsproject/obs-studio/pull/14064)：被采集的窗口关闭后，采集可能转到另一个从未选择的窗口。对应条目：`MEDIA-05`。
 - [W3C · Screen Capture](https://www.w3.org/TR/2026/WD-screen-capture-20260827/)、[Microsoft Teams · Share sound from your computer](https://support.microsoft.com/en-us/teams/meetings/share-sound-from-your-computer-in-microsoft-teams-meetings-or-live-events)：共享声音需要用户同意，声音的范围可能大于所共享的窗口。对应条目：`MEDIA-05`。
+- [Apple · SCContentSharingPicker](https://developer.apple.com/documentation/screencapturekit/sccontentsharingpicker)、[Electron · Breaking changes](https://github.com/electron/electron/blob/v45.8.2/docs/breaking-changes.md)：系统的共享内容选择器，以及屏幕采集的权限名称。对应条目：`MEDIA-05`。
 - [BigBlueButton · #25622](https://github.com/bigbluebutton/bigbluebutton/issues/25622)、[Voxtype · #556](https://github.com/peteonrails/voxtype/issues/556)：焦点或修饰键变化、输入设备重新枚举后，松开按住说话键麦克风仍然开着。对应条目：`MEDIA-04`。
+- [Signal Desktop · #5755](https://github.com/signalapp/Signal-Desktop/issues/5755)、[Microsoft Learn · CameraOcclusionInfo](https://learn.microsoft.com/en-us/uwp/api/windows.media.devices.cameraocclusioninfo)：通话开始前耳机已切换到通话音质；检测摄像头盖板是否合上。对应条目：`MEDIA-04`。
 
 ## TRANSFER · 传输结果的交付
 
